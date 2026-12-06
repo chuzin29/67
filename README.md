@@ -45,6 +45,11 @@ Se agregó un equipo de mascotas que ayudan en los tres años. Cheuscita se mant
 > **Regla del proyecto:** cada vez que alguien (con o sin Claude) cambie algo, debe dejar anotado el cambio en esta sección «Cambios», con fecha, quién lo hizo, qué archivos tocó y qué quedó pendiente. Así el resto del equipo siempre sabe qué hay de nuevo. Las entradas nuevas van arriba.
 
 
+### Cambios del 05/12/2026 · Gráficas y exámenes mejorados (Brandon y Claude)
+- Gráficas: cursor con coordenadas `(x ; y)` sobre la curva, botón «↺ Restablecer», curva que se dibuja al abrirse, controles con valor visible (`assets/js/mejoras.js` nuevo, `primero-graf.js`, `tercero-graf.js`).
+- Exámenes (los 4 años): puntos de progreso, solución en pizarra tras cada respuesta, tiempo y récord, repaso de respuestas y «Repetir solo las falladas» (`primero-ui.js`, `tercero-ui.js`, `noveno-ui.js`, `segundo.js`, `style.css`, `index.html`).
+- Pendiente: probar 2.º, 3.er y 9.º en navegador; rendimiento, rediseño y app (PWA/APK).
+
 ### Cambios del 26/11/2026 (noche) · Las mascotas hablan y suenan como su animal (Brandon y Claude)
 - **Voz:** al abrir una respuesta, la mascota la lee en voz alta (Web Speech API, español), cada una con su tono: Pugsito grave, Rovin muy grave, Manchita aguda, Rockytos rápido y agudo, Mamoi muy aguda. Fórmulas, fracciones y potencias se leen con palabras («x al cuadrado», «6 sobre 2»). Botón **🔊 Escuchar otra vez** en cada panel; también hablan las frases de la casa y del dúo.
 - **Sonidos de animal:** al pedir ayuda siempre suena el animal de la mascota (Pugsito ladra, Rockytos/Rovin/Manchita maúllan con distinto tono, Mamoi hace chillidos de conejo con golpecito de pata); antes sonaban sirena, campana, lupa y martillo.

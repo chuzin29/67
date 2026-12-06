@@ -64,7 +64,7 @@
   PR.txt = function (x, y, s, col, o) { this.out.push('<text x="' + this.X(x) + '" y="' + this.Y(y) + '" class="lb" style="fill:' + (col || 'hsl(var(--foreground))') + '"' + (o && o.mid ? ' text-anchor="middle"' : '') + '>' + s + '</text>'); };
   PR.legend = function (items) { var h = '', i; for (i = 0; i < items.length; i++) h += '<rect x="' + (W - 188) + '" y="' + (12 + i * 18) + '" width="14" height="4" rx="2" style="fill:' + items[i][0] + '"/><text x="' + (W - 168) + '" y="' + (18 + i * 18) + '" class="tk" text-anchor="start">' + items[i][1] + '</text>'; this.out.push(h); };
   PR.svg = function () {
-    return '<svg class="t3g" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Gráfica interactiva">' + this.out.join('') + '</svg>';
+    return '<svg class="t3g" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Gráfica interactiva" data-xr="' + this.xr[0] + ',' + this.xr[1] + '" data-yr="' + this.yr[0] + ',' + this.yr[1] + '" data-pad="' + PAD + '">' + this.out.join('') + '</svg>';
   };
   function yrange(fs, xr, pad) {
     var lo = Infinity, hi = -Infinity, i, j, y;

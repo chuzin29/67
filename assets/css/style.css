@@ -2394,3 +2394,41 @@ details.nav-group > summary { list-style: none; cursor: pointer; } details.nav-g
 .masc-txt.pz-board .masc-fila { margin-top: .6rem; color: #f4f6ef; }
 .masc-txt.pz-board .masc-accion { background: #f4f6ef; color: #1b3a2e; border-color: transparent; text-shadow: none; }
 .masc-x { color: #fff; }
+
+/* ---- Gráficos: mejoras ---- */
+.s2-explora { box-shadow: 0 10px 28px -18px rgb(0 0 0 / .35); }
+.s2-sliders .s2-field { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .15rem .6rem; padding: .55rem .8rem .35rem; border-radius: 14px; background: hsl(var(--primary) / .06); border: 1px solid hsl(var(--primary) / .15); }
+.s2-sliders .s2-field > span { grid-area: 1 / 1; font-weight: 700; color: hsl(var(--foreground)); }
+.s2-sliders .s2-field > .s2-rval, .s2-sliders .s2-field > b { grid-area: 1 / 2; min-width: 3.2rem; text-align: center; padding: .1rem .6rem; border-radius: 999px; background: hsl(var(--primary)); color: #fff; font-size: .9rem; }
+.s2-sliders .s2-field > input[type=range] { grid-area: 2 / 1 / 3 / 3; padding: 0; border: 0; box-shadow: none; background: none; }
+.s2-plot, .t3-plot { border-radius: 16px; border: 1px solid hsl(var(--line)); background: radial-gradient(ellipse at 30% 0%, hsl(var(--primary) / .06), transparent 60%), hsl(var(--background)); padding: .6rem .6rem 0; overflow: hidden; }
+.s2-plot figcaption, .t3-plot figcaption { position: relative; margin: .6rem -.6rem 0; padding: .8rem 1.1rem .9rem 3.2rem; background: hsl(var(--primary) / .08); border-top: 1px solid hsl(var(--primary) / .2); font-size: .92rem; line-height: 1.55; }
+.s2-plot figcaption::before, .t3-plot figcaption::before { content: '💡'; position: absolute; left: 1.1rem; top: .8rem; font-size: 1.2rem; }
+.mj-live { cursor: crosshair; }
+.mj-l { stroke: hsl(var(--muted-foreground)); stroke-width: 1; stroke-dasharray: 4 4; opacity: .7; }
+.mj-dot { fill: hsl(var(--background)); stroke: hsl(var(--primary)); stroke-width: 3; }
+.mj-bg { fill: hsl(var(--foreground)); opacity: .92; }
+.mj-tx { fill: hsl(var(--background)); font: 700 12px system-ui, sans-serif; }
+.mj-draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: mj-draw 1.2s ease var(--mj-d, 0s) forwards; }
+@keyframes mj-draw { to { stroke-dashoffset: 0; } }
+.mj-draw.dash { stroke-dasharray: 1; }
+@media (prefers-reduced-motion: reduce) { .mj-draw { animation: none; stroke-dashoffset: 0; } }
+
+/* ---- Exámenes: mejoras ---- */
+.ex-dots { display: flex; gap: .35rem; justify-content: center; margin: .6rem 0 .2rem; flex-wrap: wrap; }
+.ex-dots i { width: .8rem; height: .8rem; border-radius: 50%; background: hsl(var(--muted)); border: 2px solid hsl(var(--line)); transition: all .25s; }
+.ex-dots i.now { border-color: hsl(var(--primary)); background: hsl(var(--primary) / .25); transform: scale(1.25); }
+.ex-dots i.ok { background: hsl(var(--success, 145 60% 40%)); border-color: transparent; }
+.ex-dots i.no { background: hsl(0 70% 55%); border-color: transparent; }
+.ex-pz { margin-top: .8rem; } .ex-pz > summary { cursor: pointer; font-weight: 700; margin-bottom: .5rem; }
+.ex-pz .pz-lesson { margin: 0; } .ex-pz .pz-head { display: none; }
+.ex-revwrap { width: 100%; margin-top: .8rem; } .ex-revwrap > summary { cursor: pointer; font-weight: 700; }
+.ex-rev { list-style: none; padding: 0; margin: .6rem 0 0; display: grid; gap: .35rem; }
+.ex-rev li { display: flex; gap: .6rem; align-items: baseline; padding: .4rem .7rem; border-radius: 10px; font-size: .9rem; }
+.ex-rev li b { width: 1.2rem; text-align: center; }
+.ex-rev li.ok { background: hsl(145 60% 40% / .12); } .ex-rev li.ok b { color: hsl(145 60% 32%); }
+.ex-rev li.no { background: hsl(0 70% 55% / .12); } .ex-rev li.no b { color: hsl(0 70% 45%); }
+.s2-opt { transition: transform .15s ease, box-shadow .15s ease; } .s2-opt:not(:disabled):hover { transform: translateY(-2px); box-shadow: 0 8px 18px -10px rgb(0 0 0 / .35); }
+.s2-opt.right { animation: ex-bien .5s ease; } .s2-opt.wrong { animation: ex-mal .4s ease; }
+@keyframes ex-bien { 40% { transform: scale(1.03); } } @keyframes ex-mal { 20%, 60% { transform: translateX(-5px); } 40%, 80% { transform: translateX(5px); } }
+@media (prefers-reduced-motion: reduce) { .s2-opt.right, .s2-opt.wrong { animation: none; } }

@@ -1,0 +1,73 @@
+/* mejoras.js — Mejoras compartidas para los gráficos interactivos de todos los años.
+   · Cursor con coordenadas (ratón y dedo) que se pega a la curva.
+   · Las curvas se dibujan solas la primera vez que aparece el gráfico.
+   · Botón «Restablecer» que devuelve los deslizadores a su valor inicial.
+   No depende de nada: observa el DOM y se activa solo cuando aparece una figura con datos. */
+(function () {
+  'use strict';
+  var NS = 'http://www.w3.org/2000/svg';
+  function fmt(x) { var a = Math.abs(x), d = a >= 100 ? 0 : a >= 10 ? 1 : 2; return (Math.round(x * Math.pow(10, d)) / Math.pow(10, d)).toString().replace('-', '−').replace('.', ','); }
+  function mk(tag, attrs) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); return e; }
+
+  /* ---------- cursor con coordenadas ---------- */
+  function cursor(svg) {
+    if (svg.getAttribute('data-cur')) return; var xr = (svg.getAttribute('data-xr') || '').split(',').map(Number), yr = (svg.getAttribute('data-yr') || '').split(',').map(Number), pad = +svg.getAttribute('data-pad');
+    if (xr.length !== 2 || yr.length !== 2 || !(pad >= 0) || xr.some(isNaN) || yr.some(isNaN)) return;
+    svg.setAttribute('data-cur', '1'); svg.classList.add('mj-live');
+    var vb = svg.viewBox.baseVal, W = vb.width, H = vb.height;
+    var g = mk('g', { class: 'mj-cur', 'pointer-events': 'none', visibility: 'hidden' });
+    var vl = mk('line', { class: 'mj-l', y1: pad, y2: H - pad }), hl = mk('line', { class: 'mj-l', x1: pad, x2: W - pad });
+    var dot = mk('circle', { class: 'mj-dot', r: 6 }), bg = mk('rect', { class: 'mj-bg', rx: 6, height: 22 }), tx = mk('text', { class: 'mj-tx' });
+    [vl, hl, dot, bg, tx].forEach(function (n) { g.appendChild(n); }); svg.appendChild(g);
+    var path = null;
+    function curva() { var ps = svg.querySelectorAll('path.cv'); path = ps.length ? ps[0] : null; }
+    function mover(ev) {
+      var r = svg.getBoundingClientRect(), px = (ev.clientX - r.left) / r.width * W;
+      if (px < pad || px > W - pad) { g.setAttribute('visibility', 'hidden'); return; }
+      var X = xr[0] + (px - pad) / (W - 2 * pad) * (xr[1] - xr[0]), sx = px, sy;
+      curva();
+      if (path && path.getTotalLength) {
+        var L = path.getTotalLength(), lo = 0, hi = L, i, p;
+        for (i = 0; i < 24; i++) { var mid = (lo + hi) / 2; p = path.getPointAtLength(mid); if (p.x < px) lo = mid; else hi = mid; }
+        p = path.getPointAtLength((lo + hi) / 2); if (Math.abs(p.x - px) < 14 && p.y > -50 && p.y < H + 50) { sx = p.x; sy = p.y; }
+      }
+      if (sy == null) { sy = Math.min(Math.max((ev.clientY - r.top) / r.height * H, pad), H - pad); }
+      var xv = xr[0] + (sx - pad) / (W - 2 * pad) * (xr[1] - xr[0]), yv = yr[0] + (H - pad - sy) / (H - 2 * pad) * (yr[1] - yr[0]);
+      g.setAttribute('visibility', 'visible');
+      vl.setAttribute('x1', sx); vl.setAttribute('x2', sx); hl.setAttribute('y1', sy); hl.setAttribute('y2', sy); dot.setAttribute('cx', sx); dot.setAttribute('cy', sy);
+      var t = '(' + fmt(xv) + ' ; ' + fmt(yv) + ')'; tx.textContent = t;
+      var w = t.length * 7.4 + 14, bx = sx + 12 + w > W - 4 ? sx - 12 - w : sx + 12, by = sy - 30 < 4 ? sy + 10 : sy - 30;
+      bg.setAttribute('x', bx); bg.setAttribute('y', by); bg.setAttribute('width', w); tx.setAttribute('x', bx + 7); tx.setAttribute('y', by + 15);
+    }
+    svg.addEventListener('pointermove', mover); svg.addEventListener('pointerdown', mover);
+    svg.addEventListener('pointerleave', function () { g.setAttribute('visibility', 'hidden'); });
+    svg.style.touchAction = 'pan-y';
+  }
+
+  /* ---------- las curvas se dibujan solas la primera vez ---------- */
+  function dibujar(fig) {
+    var host = fig.parentNode; if (!host || host.getAttribute('data-mj-vista')) return; host.setAttribute('data-mj-vista', '1');
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    Array.prototype.forEach.call(fig.querySelectorAll('path.cv, line.cv, polygon.cv'), function (p, k) {
+      p.setAttribute('pathLength', '1'); p.classList.add('mj-draw'); p.style.setProperty('--mj-d', (k * 0.18) + 's');
+    });
+  }
+
+  /* ---------- restablecer deslizadores ---------- */
+  function restablecer(box) {
+    if (box.querySelector('.mj-reset')) return;
+    var sl = box.querySelectorAll('.s2-sliders input[type=range]'); if (!sl.length) return;
+    var row = box.querySelector('.s2-toolrow') || (function () { var r = document.createElement('div'); r.className = 's2-toolrow'; var s = box.querySelector('.s2-sliders'); s.parentNode.insertBefore(r, s.nextSibling); return r; })();
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'btn btn-ghost btn-sm mj-reset'; b.textContent = '↺ Restablecer';
+    b.onclick = function () { Array.prototype.forEach.call(sl, function (i) { i.value = i.defaultValue; i.dispatchEvent(new Event('input', { bubbles: true })); }); };
+    row.appendChild(b);
+  }
+
+  function revisar() {
+    Array.prototype.forEach.call(document.querySelectorAll('.s2-explora'), restablecer);
+    Array.prototype.forEach.call(document.querySelectorAll('figure.s2-plot'), function (f) { dibujar(f); var s = f.querySelector('svg'); if (s) cursor(s); });
+  }
+  var pend = 0;
+  new MutationObserver(function () { if (pend) return; pend = setTimeout(function () { pend = 0; revisar(); }, 30); }).observe(document.body, { childList: true, subtree: true });
+  revisar();
+})();

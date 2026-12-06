@@ -84,6 +84,12 @@
     var r = 26, c = 2 * Math.PI * r, o = c * (1 - pct / 100);
     return '<div class="s2-ring" role="img" aria-label="' + label + ' ' + pct + '%"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="' + r + '" class="bg"/><circle cx="32" cy="32" r="' + r + '" class="fg" stroke-dasharray="' + c.toFixed(1) + '" stroke-dashoffset="' + o.toFixed(1) + '"/></svg><b>' + pct + '%</b></div>';
   }
+  function dots() { return '<div class="ex-dots" aria-hidden="true">' + exam.qs.map(function (_, k) { var r = exam.res[k]; return '<i class="' + (r === true ? 'ok' : r === false ? 'no' : k === exam.i ? 'now' : '') + '"></i>'; }).join('') + '</div>'; }
+  function plainQ(h) { var t = String(h || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(); return t.length > 95 ? t.slice(0, 92).replace(/\s+\S*$/, '') + '…' : t; }
+  function solucion(q) {
+    if (!global.Pizarra || !global.Pizarra.auto) return '<ol class="s2-steps">' + q.pasos.map(function (s) { return '<li class="s2-step">' + M(s) + '</li>'; }).join('') + '</ol>';
+    return '<details class="ex-pz" open><summary>Mira la solución en la pizarra</summary>' + global.Pizarra.auto({ titulo: 'Solución paso a paso', enunciado: q.q, pasos: q.pasos, respuesta: correctText(q) }) + '</details>';
+  }
   function bar(pct) { return '<div class="progress s2-prog"><div class="progress-fill" style="width:' + pct + '%"></div></div>'; }
 
   function topicCard(id, i) {
@@ -341,7 +347,7 @@
 
   /* ---------- examen ---------- */
   function startExam(box, qs, o) {
-    exam = { box: box, qs: qs, i: 0, ok: 0, miss: [], o: o, done: false };
+    exam = { box: box, qs: qs, i: 0, ok: 0, miss: [], res: [], t0: Date.now(), o: o, done: false };
     if (o.intro) { examIntro(); } else renderQ();
     box.onclick = onExamClick; box.onkeydown = function (e) { if (e.key === 'Enter' && e.target.matches('.s2-q-input')) { e.preventDefault(); answer(); } };
   }
@@ -354,7 +360,7 @@
   }
   function renderQ() {
     var q = exam.qs[exam.i], n = exam.qs.length, h = '';
-    h += '<div class="s2-qhead"><span>Pregunta ' + (exam.i + 1) + ' de ' + n + (q._t ? ' · tema ' + q._t : '') + '</span><span>Aciertos: ' + exam.ok + '</span></div>' + bar(Math.round(100 * exam.i / n));
+    h += '<div class="s2-qhead"><span>Pregunta ' + (exam.i + 1) + ' de ' + n + (q._t ? ' · tema ' + q._t : '') + '</span><span>Aciertos: ' + exam.ok + '</span></div>' + bar(Math.round(100 * exam.i / n)) + dots();
     h += '<div class="s2-q" role="group"><div class="s2-stmt">' + M(q.q) + '</div>';
     if (q.tipo === 'opt') h += '<div class="s2-opts">' + q.opciones.map(function (o, k) { return '<button class="s2-opt" data-opt="' + k + '"><i>' + 'ABCD'[k] + '</i><span>' + M(o) + '</span></button>'; }).join('') + '</div>';
     else h += '<div class="s2-answer-row"><input class="s2-q-input" type="text" inputmode="text" autocomplete="off" aria-label="Tu respuesta" placeholder="' + (q.tipo === 'lista' ? 'Ej.: -2, 1, 3' : q.tipo === 'par' ? 'Ej.: (3, -2)' : 'Ej.: 3.5 o 7/2') + '"><button class="btn btn-primary" data-check>Comprobar</button></div>';
@@ -368,10 +374,11 @@
     if (q.tipo === 'opt') raw = optIdx; else { raw = ($('.s2-q-input', exam.box) || {}).value; if (!String(raw || '').trim()) return; }
     var ok = check(q, raw);
     exam.locked = true; if (ok) exam.ok++; else exam.miss.push(exam.i);
+    exam.res[exam.i] = !!ok; var dd = $('.ex-dots', exam.box); if (dd) dd.outerHTML = dots();
     if (q.tipo === 'opt') $$('.s2-opt', exam.box).forEach(function (b, k) { b.disabled = true; if (k === q.correcta) b.classList.add('right'); else if (k === +raw) b.classList.add('wrong'); });
     else { var i2 = $('.s2-q-input', exam.box); i2.disabled = true; i2.classList.add(ok ? 'right' : 'wrong'); var cb = $('[data-check]', exam.box); if (cb) cb.hidden = true; }
     $('#s3Fb').innerHTML = '<div class="s2-fb ' + (ok ? 'ok' : 'no') + '"><strong>' + (ok ? '¡Correcto!' : 'Todavía no') + '</strong>' + (ok ? '' : '<p>La respuesta era: ' + M(correctText(q)) + '</p>') +
-      '<ol class="s2-steps">' + q.pasos.map(function (s) { return '<li class="s2-step">' + M(s) + '</li>'; }).join('') + '</ol>' +
+      solucion(q) +
       '<button class="btn btn-primary" data-next>' + (exam.i === exam.qs.length - 1 ? 'Ver resultado' : 'Siguiente pregunta') + '</button></div>';
     var nb = $('[data-next]', exam.box); if (nb) nb.focus({ preventScroll: true });
   }
@@ -382,11 +389,14 @@
   }
   function finishExam() {
     var n = exam.qs.length, pct = Math.round(100 * exam.ok / n), prev = store.best[exam.o.key];
-    if (prev == null || exam.ok > prev) { store.best[exam.o.key] = exam.ok; save(); }
+    var rec = prev != null && exam.ok > prev;
+    if (!exam.o.nobest && (prev == null || exam.ok > prev)) { store.best[exam.o.key] = exam.ok; save(); }
+    var seg = Math.round((Date.now() - exam.t0) / 1000), tm = Math.floor(seg / 60) + ':' + ('0' + seg % 60).slice(-2);
+    var rev = '<ol class="ex-rev">' + exam.qs.map(function (q, k) { return '<li class="' + (exam.res[k] ? 'ok' : 'no') + '"><b>' + (exam.res[k] ? '✓' : '✗') + '</b><span>' + esc(plainQ(q.q)) + '</span></li>'; }).join('') + '</ol>';
     var msg = pct >= 90 ? '¡Excelente! Dominas este contenido.' : pct >= 70 ? 'Muy bien. Repasa lo que fallaste y lo tendrás.' : pct >= 50 ? 'Vas por buen camino: vuelve a los ejemplos y a la práctica.' : 'Sin presión: revisa la teoría y los ejemplos y vuelve a intentarlo.';
-    exam.box.innerHTML = '<div class="s2-result-card">' + ring(pct, 'Resultado') + '<div><h3>' + exam.ok + ' de ' + n + ' correctas</h3><p>' + msg + '</p>' +
-      (exam.miss.length ? '<p class="muted small">Preguntas falladas: ' + exam.miss.map(function (i) { return i + 1; }).join(', ') + '.</p>' : '') +
-      '<div class="hero-actions"><button class="btn btn-primary" data-exam-again>Repetir con preguntas nuevas</button>' + (exam.o.back ? '<button class="btn btn-ghost" data-t1="examenes">Otros exámenes</button>' : '<button class="btn btn-ghost" data-tab="practica">Ir a practicar</button>') + '</div></div></div>';
+    exam.box.innerHTML = '<div class="s2-result-card">' + ring(pct, 'Resultado') + '<div><h3>' + exam.ok + ' de ' + n + ' correctas</h3><p class="muted small">⏱ ' + tm + (rec ? ' · 🏆 ¡Nuevo récord!' : '') + '</p><p>' + msg + '</p>' +
+      '<details class="ex-revwrap"' + (exam.miss.length ? ' open' : '') + '><summary>Revisión pregunta por pregunta</summary>' + rev + '</details>' +
+      '<div class="hero-actions"><button class="btn btn-primary" data-exam-again>Repetir con preguntas nuevas</button>' + (exam.miss.length ? '<button class="btn btn-ghost" data-exam-miss>Repetir solo las falladas</button>' : '') + (exam.o.back ? '<button class="btn btn-ghost" data-t1="examenes">Otros exámenes</button>' : '<button class="btn btn-ghost" data-tab="practica">Ir a practicar</button>') + '</div></div></div>';
     exam.done = true;
   }
   function onExamClick(e) {
@@ -395,6 +405,7 @@
     else if (b.hasAttribute('data-opt')) answer(b.getAttribute('data-opt'));
     else if (b.hasAttribute('data-check')) answer();
     else if (b.hasAttribute('data-next')) nextQ();
+    else if (b.hasAttribute('data-exam-miss')) { var o2 = exam.o, bx = exam.box, ms = exam.miss.map(function (i) { return exam.qs[i]; }); startExam(bx, ms, Object.assign({}, o2, { intro: false, nobest: true })); }
     else if (b.hasAttribute('data-exam-again')) { var o = exam.o, box = exam.box, again = o.again ? o.again() : null; startExam(box, again || shuffle(exam.qs), Object.assign({}, o, { intro: false })); }
   }
 
