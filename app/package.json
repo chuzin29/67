@@ -1,0 +1,11 @@
+{
+  "name": "precalculo67-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Envoltorio Android (Capacitor) de Precálculo 67",
+  "dependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/cli": "^6.1.2",
+    "@capacitor/core": "^6.1.2"
+  }
+}
