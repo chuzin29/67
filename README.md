@@ -45,6 +45,12 @@ Se agregó un equipo de mascotas que ayudan en los tres años. Cheuscita se mant
 > **Regla del proyecto:** cada vez que alguien (con o sin Claude) cambie algo, debe dejar anotado el cambio en esta sección «Cambios», con fecha, quién lo hizo, qué archivos tocó y qué quedó pendiente. Así el resto del equipo siempre sabe qué hay de nuevo. Las entradas nuevas van arriba.
 
 
+### Cambios del 06/12/2026 · Rendimiento y portada (Brandon y Claude)
+- `cheuscita.png` (1,3 MB) pasó a `cheuscita.webp` (17 KB) con carga diferida; ahorra ~1,3 MB en la primera visita. `sw.js` subió a `p67-v2`.
+- Cifras de la portada corregidas (84 temas, 1375 ejercicios y ejemplos, 840 preguntas de examen, 84 calculadoras).
+- Nuevo panel «Para ti hoy» en la portada: seguir donde quedaste, reto del día, tarjetas y racha (`herramientas.js`, `style.css`).
+- Pendiente: proyecto APK (Capacitor), rediseño de las vistas de cada año.
+
 ### Cambios del 05/12/2026 (noche, 2) · Soporte iPhone (Brandon y Claude)
 - Ícono `apple-touch-icon.png`, título y barra de estado para iOS, `viewport-fit=cover`, y guía de instalación con Safari en la pestaña «App» del Kit. Archivos: `index.html`, `herramientas.js`, `assets/img/app/`.
 - Un `.ipa` real requiere Mac con Xcode y cuenta Apple Developer; pendiente si se quiere publicar en la App Store.

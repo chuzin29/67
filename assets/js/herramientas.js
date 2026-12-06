@@ -338,7 +338,31 @@
   }
   try { if (localStorage.getItem('app67.letra')) document.documentElement.classList.add('kit-big-font'); } catch (e) {}
 
-  function init() { construir(); }
+
+  /* ---------- portada: cifras reales y panel «Para ti hoy» ---------- */
+  function portada() {
+    var ix = indice(), ej = 0, ex = 0;
+    ix.forEach(function (r) { ej += (r.t.ejercicios || []).length + (r.t.ejemplos || []).length; ex += (r.t.examen || []).length; });
+    var vals = [ix.length, ej, ex, ix.length];
+    [].forEach.call(document.querySelectorAll('.stat-num'), function (el, i) { if (vals[i] != null) { el.setAttribute('data-count', vals[i]); if (+el.textContent > 0) el.textContent = vals[i]; } });
+    var st = document.querySelector('.stat-num'); st = st && st.parentNode && st.parentNode.parentNode;
+    if (!st || document.getElementById('kitHome')) return;
+    var ult = Object.keys(S.vistos).sort(function (a, b) { return S.vistos[b] - S.vistos[a]; })[0];
+    var r = ult && ix.filter(function (x) { return x.ref === ult; })[0];
+    var h = document.createElement('div'); h.id = 'kitHome';
+    h.innerHTML = '<h3>Para ti hoy</h3><div class="kh-grid">' +
+      (r ? '<button data-kh="abrir" data-ref="' + r.ref + '"><span>▶ Seguir donde quedaste</span><b>' + r.id + ' ' + esc(r.t.titulo) + '</b><small>' + r.año.n + '</small></button>' : '<button data-kh="kit" data-t="buscar"><span>🔎 Empieza por aquí</span><b>Busca cualquier tema</b><small>Ctrl+K</small></button>') +
+      '<button data-kh="kit" data-t="reto"><span>🎯 Reto del día</span><b>' + (S.reto[hoy()] ? '¡Cumplido! ✅' : 'Un ejercicio nuevo te espera') + '</b><small>con solución en pizarra</small></button>' +
+      '<button data-kh="kit" data-t="tarj"><span>🃏 Repasa con tarjetas</span><b>Memoriza lo importante</b><small>repetición espaciada</small></button>' +
+      '<button data-kh="kit" data-t="prog"><span>🔥 Tu racha</span><b>' + racha() + ' día' + (racha() === 1 ? '' : 's') + '</b><small>' + Object.keys(S.vistos).length + ' temas vistos</small></button></div>';
+    st.parentNode.insertBefore(h, st.nextSibling);
+    h.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-kh]'); if (!b) return;
+      if (b.getAttribute('data-kh') === 'abrir') abrir(b.getAttribute('data-ref')); else abrirKit(b.getAttribute('data-t'));
+    });
+  }
+
+  function init() { construir(); try { portada(); } catch (e) {} }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
   window.Kit67 = { abrir: abrirKit };
 })();

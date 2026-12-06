@@ -229,7 +229,7 @@
       var t = temaDe(v); if (!t) return;
       var marco = v.querySelector('.s2-vframe'), vid = marco && (global.RESUMENES_VIDEO || {})[marco.getAttribute('data-vid')];
       var delVideo = vid ? '<h4>🎬 Lo que explica el video</h4>' + lista(vid) : '<p><b>🎬 Resumen del video:</b> todavía no está disponible. Abajo tienes el resumen del tema.</p>';
-      var caja = el('div', 'masc-resumen'), cab = el('button', 'masc-resumen-cab', '<img src="cheuscita.png" alt=""><span><b>Resumen de Cheuscita</b><small>Toca para ver los puntos importantes de «' + t.titulo + '»</small></span>');
+      var caja = el('div', 'masc-resumen'), cab = el('button', 'masc-resumen-cab', '<img src="cheuscita.webp" alt=""><span><b>Resumen de Cheuscita</b><small>Toca para ver los puntos importantes de «' + t.titulo + '»</small></span>');
       var cuerpo = el('div', 'masc-txt', delVideo + '<h4>📘 El tema</h4><p>' + M(t.resumen) + '</p><h4>⭐ Puntos importantes</h4>' + lista(t.objetivos) +
         '<h4>📌 Fórmulas clave</h4>' + lista(t.formulas.map(function (f) { return '<b>' + f.label + ':</b> <span class="math">' + f.html + '</span>'; })) +
         '<h4>⚠️ Cuidado con</h4>' + lista(t.errores) +

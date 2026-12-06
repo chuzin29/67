@@ -2472,3 +2472,16 @@ details.nav-group > summary { list-style: none; cursor: pointer; } details.nav-g
 .kit-set hr{border:0;border-top:1px solid var(--k-bd);margin:14px 0}
 html.kit-big-font{font-size:118%}
 @media(min-width:760px){.kit-sheet{bottom:16px;border-radius:20px}}
+
+/* ===== Portada: panel «Para ti hoy» ===== */
+#kitHome{margin:26px 0 8px;max-width:1100px}
+#kitHome h3{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted,#6b7280);margin:0 0 10px}
+#kitHome .kh-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+#kitHome button{text-align:left;border:1px solid var(--line,#e6e1d6);background:var(--card,#fffdf8);color:inherit;border-radius:16px;padding:14px 16px;font:inherit;cursor:pointer;display:flex;flex-direction:column;gap:4px;transition:transform .2s,box-shadow .2s,border-color .2s}
+#kitHome button:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(63,79,217,.16);border-color:#3f4fd9}
+#kitHome button span{font-size:.8rem;color:#3f4fd9;font-weight:700}
+#kitHome button b{font-size:1.02rem;line-height:1.25}
+#kitHome button small{color:#8a8f9c}
+[data-theme=dark] #kitHome button{background:#1b1e27;border-color:#313646}
+[data-theme=dark] #kitHome button span{color:#8b97ff}
+@media(prefers-reduced-motion:reduce){#kitHome button,.kit-fab{transition:none}}

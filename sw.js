@@ -1,5 +1,5 @@
 /* Service worker: precarga todo el sitio y lo sirve sin conexión. Sube VERSION al publicar cambios. */
-var VERSION = 'p67-v1';
+var VERSION = 'p67-v2';
 var CORE = ['./', './index.html', './manifest.webmanifest'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(VERSION).then(function (c) { return c.addAll(CORE); }).then(function () { return self.skipWaiting(); }));
@@ -11,7 +11,7 @@ self.addEventListener('activate', function (e) {
 self.addEventListener('message', function (e) {
   if (e.data !== 'precache') return;
   e.waitUntil(fetch('./index.html').then(function (r) { return r.text(); }).then(function (h) {
-    var urls = [], re = /(?:src|href)="(assets\/[^"]+)"/g, m;
+    var urls = ['cheuscita.webp'], re = /(?:src|href)="(assets\/[^"]+)"/g, m;
     while ((m = re.exec(h))) urls.push(m[1]);
     return caches.open(VERSION).then(function (c) { return Promise.all(urls.map(function (u) { return c.add(u).catch(function () {}); })); });
   }));
