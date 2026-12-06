@@ -267,7 +267,7 @@
   window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); pwaEv = e; });
   V.ajus = function () {
     var inst = window.matchMedia('(display-mode: standalone)').matches;
-    return '<div class="kit-set"><p>' + (inst ? '✅ Estás usando la app instalada.' : (pwaEv ? '<button class="kit-big" data-aj="inst">📲 Instalar la app</button>' : '📲 Para instalar: menú del navegador → «Instalar app» / «Añadir a pantalla de inicio».')) + '</p>' +
+    return '<div class="kit-set"><p>' + (inst ? '✅ Estás usando la app instalada.' : (/iphone|ipad|ipod/i.test(navigator.userAgent) ? '📲 <b>En iPhone/iPad:</b> abre esta página en <b>Safari</b>, toca el botón Compartir (⬆️) y elige <b>«Añadir a pantalla de inicio»</b>. Luego pulsa «Descargar todo para usar sin internet» aquí abajo.' : pwaEv ? '<button class="kit-big" data-aj="inst">📲 Instalar la app</button>' : '📲 Para instalar: menú del navegador → «Instalar app» / «Añadir a pantalla de inicio».')) + '</p>' +
       '<p id="kitOff">📶 Modo sin conexión: ' + ('serviceWorker' in navigator ? 'comprobando…' : 'no disponible en este navegador') + '</p>' +
       '<button class="kit-big" data-aj="cache">⬇️ Descargar todo para usar sin internet</button>' +
       '<hr><button class="kit-big" data-aj="exp">💾 Guardar copia de mi progreso</button><button class="kit-big" data-aj="imp">📂 Restaurar copia</button>' +
