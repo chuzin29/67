@@ -45,6 +45,12 @@ Se agregó un equipo de mascotas que ayudan en los tres años. Cheuscita se mant
 > **Regla del proyecto:** cada vez que alguien (con o sin Claude) cambie algo, debe dejar anotado el cambio en esta sección «Cambios», con fecha, quién lo hizo, qué archivos tocó y qué quedó pendiente. Así el resto del equipo siempre sabe qué hay de nuevo. Las entradas nuevas van arriba.
 
 
+### Cambios del 05/12/2026 (noche) · Versión app: PWA + Kit de herramientas (Brandon y Claude)
+- La página ahora es instalable y funciona sin internet: `manifest.webmanifest`, `sw.js` (service worker; sube `VERSION` al publicar cambios), iconos en `assets/img/app/`.
+- Botón 🧰 (abajo a la izquierda) con el **Kit**: buscador de temas y fórmulas (Ctrl+K), favoritos, progreso con racha y gráfica semanal, fórmulas de los 84 temas, tarjetas con repetición espaciada, reto del día con solución en pizarra, calculadora científica, pomodoro, notas, copia de seguridad del progreso, modo claro/oscuro y letra grande (`assets/js/herramientas.js`, estilos al final de `style.css`).
+- Archivos: `index.html` (manifest, registro del SW, script), `sw.js`, `manifest.webmanifest`, `assets/js/herramientas.js`, `assets/css/style.css`.
+- Pendiente: proyecto del APK (Capacitor/TWA), rendimiento (carga diferida por año) y rediseño visual.
+
 ### Cambios del 05/12/2026 · Gráficas y exámenes mejorados (Brandon y Claude)
 - Gráficas: cursor con coordenadas `(x ; y)` sobre la curva, botón «↺ Restablecer», curva que se dibuja al abrirse, controles con valor visible (`assets/js/mejoras.js` nuevo, `primero-graf.js`, `tercero-graf.js`).
 - Exámenes (los 4 años): puntos de progreso, solución en pizarra tras cada respuesta, tiempo y récord, repaso de respuestas y «Repetir solo las falladas» (`primero-ui.js`, `tercero-ui.js`, `noveno-ui.js`, `segundo.js`, `style.css`, `index.html`).

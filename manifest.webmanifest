@@ -1,0 +1,23 @@
+{
+  "name": "Precálculo 67",
+  "short_name": "Precálculo 67",
+  "description": "9.º grado, Precálculo y Cálculo con pizarra, práctica y examen. Funciona sin internet.",
+  "lang": "es",
+  "start_url": "./index.html?app=1",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f7f4ed",
+  "theme_color": "#3f4fd9",
+  "categories": ["education"],
+  "icons": [
+    {"src": "assets/img/app/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "assets/img/app/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "assets/img/app/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "Buscar tema", "url": "./index.html?app=1&kit=buscar"},
+    {"name": "Reto del día", "url": "./index.html?app=1&kit=reto"},
+    {"name": "Tarjetas", "url": "./index.html?app=1&kit=tarj"}
+  ]
+}
