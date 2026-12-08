@@ -2485,3 +2485,8 @@ html.kit-big-font{font-size:118%}
 [data-theme=dark] #kitHome button{background:#1b1e27;border-color:#313646}
 [data-theme=dark] #kitHome button span{color:#8b97ff}
 @media(prefers-reduced-motion:reduce){#kitHome button,.kit-fab{transition:none}}
+.kit-hbtn{font-size:18px;line-height:1;display:inline-flex;align-items:center;justify-content:center}
+.kit-hbtn:hover span{display:inline-block;animation:kitWig .5s}
+@keyframes kitWig{30%{transform:rotate(-14deg)}70%{transform:rotate(14deg)}}
+a.kit-apk{text-decoration:none;box-sizing:border-box;background:#1f9d55!important;color:#fff!important}
+a.kit-apk[hidden]{display:none}

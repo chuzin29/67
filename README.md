@@ -45,6 +45,11 @@ Se agregó un equipo de mascotas que ayudan en los tres años. Cheuscita se mant
 > **Regla del proyecto:** cada vez que alguien (con o sin Claude) cambie algo, debe dejar anotado el cambio en esta sección «Cambios», con fecha, quién lo hizo, qué archivos tocó y qué quedó pendiente. Así el resto del equipo siempre sabe qué hay de nuevo. Las entradas nuevas van arriba.
 
 
+### Cambios del 07/12/2026 · Caja de herramientas en el encabezado y APK descargable (Brandon y Claude)
+- El botón 🧰 pasó de flotante (tapaba las pestañas del tema y la mascota) al encabezado, junto al botón de tema (`herramientas.js`, `style.css`).
+- El flujo `apk.yml` ahora guarda el APK en `descargas/precalculo67.apk` (lo sirve la propia página); la pestaña «App» del Kit muestra el botón de descarga cuando el archivo existe.
+- Pendiente: confirmar que la primera compilación del APK termine bien.
+
 ### Cambios del 06/12/2026 (2) · APK de Android por GitHub Actions (Brandon y Claude)
 - Nuevo `app/` (Capacitor) y `.github/workflows/apk.yml`: en Actions → «Compilar APK (Android)» → Run workflow se genera `app-debug.apk`. Instrucciones en `app/LEEME.md`. No se pudo probar aquí (sin Android SDK): la primera ejecución puede necesitar ajustes.
 

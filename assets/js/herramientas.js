@@ -72,13 +72,17 @@
   ];
   function construir() {
     root = document.createElement('div'); root.id = 'kit67';
-    root.innerHTML = '<button class="kit-fab" aria-label="Abrir herramientas" title="Herramientas">🧰</button>' +
+    root.innerHTML = '""' +
       '<div class="kit-sheet" hidden role="dialog" aria-label="Herramientas de estudio"><div class="kit-head"><b>🧰 Herramientas</b><button class="kit-x" aria-label="Cerrar">✕</button></div>' +
       '<nav class="kit-tabs">' + TABS.map(function (t) { return '<button data-kt="' + t[0] + '">' + t[1] + ' <span>' + t[2] + '</span></button>'; }).join('') + '</nav>' +
       '<div class="kit-body"></div></div>';
     document.body.appendChild(root);
     body = $('.kit-body', root);
-    $('.kit-fab', root).onclick = function () { abrirKit(); };
+    var tg = document.getElementById('themeToggle'), hb = document.createElement('button');
+    hb.className = 'icon-btn kit-hbtn'; hb.id = 'kitBtn'; hb.type = 'button'; hb.title = 'Herramientas (Ctrl+K)'; hb.setAttribute('aria-label', 'Abrir herramientas');
+    hb.innerHTML = '<span aria-hidden="true">🧰</span>';
+    if (tg && tg.parentNode) tg.parentNode.insertBefore(hb, tg); else { hb.className += ' kit-fab'; root.appendChild(hb); }
+    hb.onclick = function () { abrirKit(); };
     $('.kit-x', root).onclick = close;
     $('.kit-tabs', root).onclick = function (e) { var b = e.target.closest('[data-kt]'); if (b) ir(b.getAttribute('data-kt')); };
     body.addEventListener('click', clics);
@@ -269,12 +273,14 @@
     var inst = window.matchMedia('(display-mode: standalone)').matches;
     return '<div class="kit-set"><p>' + (inst ? '✅ Estás usando la app instalada.' : (/iphone|ipad|ipod/i.test(navigator.userAgent) ? '📲 <b>En iPhone/iPad:</b> abre esta página en <b>Safari</b>, toca el botón Compartir (⬆️) y elige <b>«Añadir a pantalla de inicio»</b>. Luego pulsa «Descargar todo para usar sin internet» aquí abajo.' : pwaEv ? '<button class="kit-big" data-aj="inst">📲 Instalar la app</button>' : '📲 Para instalar: menú del navegador → «Instalar app» / «Añadir a pantalla de inicio».')) + '</p>' +
       '<p id="kitOff">📶 Modo sin conexión: ' + ('serviceWorker' in navigator ? 'comprobando…' : 'no disponible en este navegador') + '</p>' +
+      '<a class="kit-big kit-apk" id="kitApk" href="descargas/precalculo67.apk" download hidden>🤖 Descargar la app para Android (APK)</a>' +
       '<button class="kit-big" data-aj="cache">⬇️ Descargar todo para usar sin internet</button>' +
       '<hr><button class="kit-big" data-aj="exp">💾 Guardar copia de mi progreso</button><button class="kit-big" data-aj="imp">📂 Restaurar copia</button>' +
       '<hr><button class="kit-big" data-aj="tema">🌓 Cambiar claro / oscuro</button><button class="kit-big" data-aj="letra">🔠 Letra más grande</button>' +
       '<p class="kit-hint">Atajo: Ctrl+K abre el buscador.</p></div>';
   };
   VI.ajus = function () {
+    fetch('descargas/precalculo67.apk', { method: 'HEAD' }).then(function (r) { var a = $('#kitApk', root); if (r.ok && a) a.hidden = false; }).catch(function () {});
     if (navigator.serviceWorker && navigator.serviceWorker.getRegistration) navigator.serviceWorker.getRegistration().then(function (r) {
       var o = $('#kitOff', root); if (o) o.textContent = r && r.active ? '📶 Modo sin conexión: listo ✅ (la página funciona sin internet)' : '📶 Modo sin conexión: se activará en la próxima visita.';
     });
