@@ -45,6 +45,10 @@ Se agregó un equipo de mascotas que ayudan en los tres años. Cheuscita se mant
 > **Regla del proyecto:** cada vez que alguien (con o sin Claude) cambie algo, debe dejar anotado el cambio en esta sección «Cambios», con fecha, quién lo hizo, qué archivos tocó y qué quedó pendiente. Así el resto del equipo siempre sabe qué hay de nuevo. Las entradas nuevas van arriba.
 
 
+### Cambios del 11/12/2026 · Commits siempre a nombre de Brandon (Brandon y Claude)
+- `apk.yml` ahora guarda el APK con el autor `chuzin29` (antes salía como `github-actions` y no sumaba a la racha de contribuciones).
+- Regla: todo commit se hace con `-c user.name=chuzin29 -c user.email=brandonespinoza562@gmail.com`, sin trailers de Claude.
+
 ### Cambios del 07/12/2026 · Caja de herramientas en el encabezado y APK descargable (Brandon y Claude)
 - El botón 🧰 pasó de flotante (tapaba las pestañas del tema y la mascota) al encabezado, junto al botón de tema (`herramientas.js`, `style.css`).
 - El flujo `apk.yml` ahora guarda el APK en `descargas/precalculo67.apk` (lo sirve la propia página); la pestaña «App» del Kit muestra el botón de descarga cuando el archivo existe.
