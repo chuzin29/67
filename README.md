@@ -45,6 +45,11 @@ Se agregó un equipo de mascotas que ayudan en los tres años. Cheuscita se mant
 > **Regla del proyecto:** cada vez que alguien (con o sin Claude) cambie algo, debe dejar anotado el cambio en esta sección «Cambios», con fecha, quién lo hizo, qué archivos tocó y qué quedó pendiente. Así el resto del equipo siempre sabe qué hay de nuevo. Las entradas nuevas van arriba.
 
 
+### Cambios del 14/12/2026 · Navegación entre temas (Brandon y Claude)
+- Al final de cada tema (9.º, 1.º, 2.º y 3.er año) aparece la barra «← Anterior / Siguiente →» con el título del tema vecino (`mejoras.js`, `style.css`, `index.html` con versiones nuevas).
+- El zip `67-rediseno.zip` adjunto era una versión antigua del sitio (122 recursos); no se usó.
+- Pendiente: más mejoras de diseño por vista de año.
+
 ### Cambios del 11/12/2026 · Commits siempre a nombre de Brandon (Brandon y Claude)
 - `apk.yml` ahora guarda el APK con el autor `chuzin29` (antes salía como `github-actions` y no sumaba a la racha de contribuciones).
 - Regla: todo commit se hace con `-c user.name=chuzin29 -c user.email=brandonespinoza562@gmail.com`, sin trailers de Claude.

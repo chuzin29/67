@@ -63,7 +63,32 @@
     row.appendChild(b);
   }
 
+
+  /* ---------- navegación entre temas (anterior / siguiente) ---------- */
+  var CUR = { noveno: 'CURSO_9', primero: 'CURSO_1A', segundo: 'CURSO_2A', tercero: 'CURSO_3A' }, actual = {};
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-open]'), sec = b && b.closest('section.view');
+    if (b && sec) actual[sec.id] = b.getAttribute('data-open');
+  }, true);
+  function navTemas() {
+    Object.keys(CUR).forEach(function (y) {
+      var sec = document.getElementById(y), root = sec && sec.querySelector('.wrap[id$="Root"]');
+      if (!root || !root.querySelector('.s2-tabs')) return;
+      var T = window[CUR[y]] && window[CUR[y]].temas, ids = T ? Object.keys(T) : [], id = actual[y], i = ids.indexOf(id);
+      var old = root.querySelector('.mj-nav'); if (old && old.getAttribute('data-id') === id) return; if (old) old.remove();
+      if (i < 0) return;
+      var n = document.createElement('nav'); n.className = 'mj-nav'; n.setAttribute('data-id', id); n.setAttribute('aria-label', 'Cambiar de tema');
+      function btn(j, dir) {
+        if (j < 0 || j >= ids.length) return '<span></span>';
+        return '<button type="button" class="mj-nb ' + dir + '" data-open="' + ids[j] + '"><small>' + (dir === 'prev' ? '← Anterior' : 'Siguiente →') + '</small><b>' + ids[j] + ' · ' + String(T[ids[j]].titulo).replace(/</g, '&lt;') + '</b></button>';
+      }
+      n.innerHTML = btn(i - 1, 'prev') + btn(i + 1, 'next');
+      root.appendChild(n);
+    });
+  }
+
   function revisar() {
+    navTemas();
     Array.prototype.forEach.call(document.querySelectorAll('.s2-explora'), restablecer);
     Array.prototype.forEach.call(document.querySelectorAll('figure.s2-plot'), function (f) { dibujar(f); var s = f.querySelector('svg'); if (s) cursor(s); });
   }

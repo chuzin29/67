@@ -2490,3 +2490,12 @@ html.kit-big-font{font-size:118%}
 @keyframes kitWig{30%{transform:rotate(-14deg)}70%{transform:rotate(14deg)}}
 a.kit-apk{text-decoration:none;box-sizing:border-box;background:#1f9d55!important;color:#fff!important}
 a.kit-apk[hidden]{display:none}
+
+/* ===== Navegación entre temas ===== */
+.mj-nav{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:28px 0 8px}
+.mj-nb{display:flex;flex-direction:column;gap:3px;text-align:left;border:1px solid var(--line,#e6e1d6);background:var(--card,#fffdf8);color:inherit;border-radius:14px;padding:12px 16px;font:inherit;cursor:pointer;transition:transform .2s,border-color .2s,box-shadow .2s}
+.mj-nb.next{text-align:right;grid-column:2;align-items:flex-end}
+.mj-nb small{color:#3f4fd9;font-weight:700}
+.mj-nb:hover{transform:translateY(-2px);border-color:#3f4fd9;box-shadow:0 8px 20px rgba(63,79,217,.15)}
+[data-theme=dark] .mj-nb{background:#1b1e27;border-color:#313646}
+@media(max-width:560px){.mj-nav{grid-template-columns:1fr}.mj-nb.next{grid-column:auto}}
