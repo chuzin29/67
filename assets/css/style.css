@@ -2499,3 +2499,10 @@ a.kit-apk[hidden]{display:none}
 .mj-nb:hover{transform:translateY(-2px);border-color:#3f4fd9;box-shadow:0 8px 20px rgba(63,79,217,.15)}
 [data-theme=dark] .mj-nb{background:#1b1e27;border-color:#313646}
 @media(max-width:560px){.mj-nav{grid-template-columns:1fr}.mj-nb.next{grid-column:auto}}
+
+/* ===== Menos "plantilla": sin cristal, sin entradas animadas, sin cifras gigantes ===== */
+.topbar,.hero-card,.topic-card{-webkit-backdrop-filter:none;backdrop-filter:none}
+.topbar{background:hsl(var(--background))}
+.reveal{opacity:1!important;transform:none!important;transition:none!important}
+.hero-note{margin:22px 0 0;max-width:46ch;color:hsl(var(--muted-foreground,var(--foreground)) / .8);font-size:.95rem;line-height:1.5;border-top:1px solid hsl(var(--line));padding-top:14px}
+.kit-tabs button span{display:none}

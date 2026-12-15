@@ -98,7 +98,7 @@
       '<span class="s2-topic-body"><strong>' + esc(t.titulo) + '</strong><span class="s2-sub">' + M(t.resumen) + '</span>' +
       '<span class="s2-meta"><span>' + t.ejemplos.length + ' ejemplos</span><span>' + n + ' ejercicios</span><span>10 preguntas de examen</span></span>' +
       bar(Math.round(100 * d / n)) +
-      '<span class="s2-flags">' + (store.seen[id] ? '<i class="s2-flag ok"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg> Visto</i>' : '<i class="s2-flag">Nuevo</i>') + (d ? '<i class="s2-flag">' + d + '/' + n + ' dominados</i>' : '') + (best != null ? '<i class="s2-flag gold">Examen ' + best + '/10</i>' : '') + '</span>' +
+      '<span class="s2-flags">' + (store.seen[id] ? '<i class="s2-flag ok"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg> Visto</i>' : '') + (d ? '<i class="s2-flag">' + d + '/' + n + ' dominados</i>' : '') + (best != null ? '<i class="s2-flag gold">Examen ' + best + '/10</i>' : '') + '</span>' +
       '</span></button>';
   }
 
@@ -389,7 +389,7 @@
     var seg = Math.round((Date.now() - exam.t0) / 1000), tm = Math.floor(seg / 60) + ':' + ('0' + seg % 60).slice(-2);
     var rev = '<ol class="ex-rev">' + exam.qs.map(function (q, k) { return '<li class="' + (exam.res[k] ? 'ok' : 'no') + '"><b>' + (exam.res[k] ? '✓' : '✗') + '</b><span>' + esc(plainQ(q.q)) + '</span></li>'; }).join('') + '</ol>';
     var msg = pct >= 90 ? '¡Excelente! Dominas este contenido.' : pct >= 70 ? 'Muy bien. Repasa lo que fallaste y lo tendrás.' : pct >= 50 ? 'Vas por buen camino: vuelve a los ejemplos y a la práctica.' : 'Sin presión: revisa la teoría y los ejemplos y vuelve a intentarlo.';
-    exam.box.innerHTML = '<div class="s2-result-card">' + ring(pct, 'Resultado') + '<div><h3>' + exam.ok + ' de ' + n + ' correctas</h3><p class="muted small">⏱ ' + tm + (rec ? ' · 🏆 ¡Nuevo récord!' : '') + '</p><p>' + msg + '</p>' +
+    exam.box.innerHTML = '<div class="s2-result-card">' + ring(pct, 'Resultado') + '<div><h3>' + exam.ok + ' de ' + n + ' correctas</h3><p class="muted small">Tiempo ' + tm + (rec ? ' · Nuevo récord' : '') + '</p><p>' + msg + '</p>' +
       '<details class="ex-revwrap"' + (exam.miss.length ? ' open' : '') + '><summary>Revisión pregunta por pregunta</summary>' + rev + '</details>' +
       '<div class="hero-actions"><button class="btn btn-primary" data-exam-again>Repetir con preguntas nuevas</button>' + (exam.miss.length ? '<button class="btn btn-ghost" data-exam-miss>Repetir solo las falladas</button>' : '') + (exam.o.back ? '<button class="btn btn-ghost" data-t3="examenes">Otros exámenes</button>' : '<button class="btn btn-ghost" data-tab="practica">Ir a practicar</button>') + '</div></div></div>';
     exam.done = true;

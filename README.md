@@ -45,6 +45,15 @@ Se agregó un equipo de mascotas que ayudan en los tres años. Cheuscita se mant
 > **Regla del proyecto:** cada vez que alguien (con o sin Claude) cambie algo, debe dejar anotado el cambio en esta sección «Cambios», con fecha, quién lo hizo, qué archivos tocó y qué quedó pendiente. Así el resto del equipo siempre sabe qué hay de nuevo. Las entradas nuevas van arriba.
 
 
+### Cambios del 14/12/2026 (2) · Menos aspecto de «plantilla de IA» (Brandon y Claude)
+Se revisó el sitio contra la lista de señales de webs hechas con IA y se corrigió:
+- Cifras gigantes de la portada → una frase sobria; titular y textos de marketing («Aprende y domina», «Gratis y sin instalar nada») reescritos y específicos.
+- Etiquetas «Nuevo» en todas las tarjetas (actividad ficticia) → quitadas; solo se muestra «Visto».
+- Emojis genéricos (herramientas, resultados de examen) → texto e ícono de línea propio.
+- Efecto cristal (blur) en encabezado y tarjetas → fondos sólidos; entradas animadas `.reveal` desactivadas.
+- Archivos: `index.html`, `style.css`, `herramientas.js`, `primero-ui.js`, `segundo.js`, `tercero-ui.js`, `noveno-ui.js`.
+- Pendiente: variar radios de esquina y revisar las franjas de color en tarjetas.
+
 ### Cambios del 14/12/2026 · Navegación entre temas (Brandon y Claude)
 - Al final de cada tema (9.º, 1.º, 2.º y 3.er año) aparece la barra «← Anterior / Siguiente →» con el título del tema vecino (`mejoras.js`, `style.css`, `index.html` con versiones nuevas).
 - El zip `67-rediseno.zip` adjunto era una versión antigua del sitio (122 recursos); no se usó.

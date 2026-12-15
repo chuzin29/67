@@ -66,21 +66,21 @@
   /* ---------- UI base ---------- */
   var root, body, tabActual = 'buscar';
   var TABS = [
-    ['buscar', '🔎', 'Buscar'], ['fav', '⭐', 'Favoritos'], ['prog', '📊', 'Mi progreso'], ['form', '∑', 'Fórmulas'],
-    ['tarj', '🃏', 'Tarjetas'], ['reto', '🎯', 'Reto del día'], ['calc', '🧮', 'Calculadora'], ['pomo', '⏱', 'Pomodoro'],
-    ['notas', '📝', 'Notas'], ['ajus', '⚙️', 'App']
+    ['buscar', '', 'Buscar'], ['fav', '', 'Favoritos'], ['prog', '', 'Mi progreso'], ['form', '', 'Fórmulas'],
+    ['tarj', '', 'Tarjetas'], ['reto', '', 'Reto del día'], ['calc', '', 'Calculadora'], ['pomo', '', 'Pomodoro'],
+    ['notas', '', 'Notas'], ['ajus', '', 'App']
   ];
   function construir() {
     root = document.createElement('div'); root.id = 'kit67';
     root.innerHTML = '""' +
-      '<div class="kit-sheet" hidden role="dialog" aria-label="Herramientas de estudio"><div class="kit-head"><b>🧰 Herramientas</b><button class="kit-x" aria-label="Cerrar">✕</button></div>' +
-      '<nav class="kit-tabs">' + TABS.map(function (t) { return '<button data-kt="' + t[0] + '">' + t[1] + ' <span>' + t[2] + '</span></button>'; }).join('') + '</nav>' +
+      '<div class="kit-sheet" hidden role="dialog" aria-label="Herramientas de estudio"><div class="kit-head"><b>Herramientas</b><button class="kit-x" aria-label="Cerrar">✕</button></div>' +
+      '<nav class="kit-tabs">' + TABS.map(function (t) { return '<button data-kt="' + t[0] + '">' + t[2] + '</button>'; }).join('') + '</nav>' +
       '<div class="kit-body"></div></div>';
     document.body.appendChild(root);
     body = $('.kit-body', root);
     var tg = document.getElementById('themeToggle'), hb = document.createElement('button');
     hb.className = 'icon-btn kit-hbtn'; hb.id = 'kitBtn'; hb.type = 'button'; hb.title = 'Herramientas (Ctrl+K)'; hb.setAttribute('aria-label', 'Abrir herramientas');
-    hb.innerHTML = '<span aria-hidden="true">🧰</span>';
+    hb.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/></svg>';
     if (tg && tg.parentNode) tg.parentNode.insertBefore(hb, tg); else { hb.className += ' kit-fab'; root.appendChild(hb); }
     hb.onclick = function () { abrirKit(); };
     $('.kit-x', root).onclick = close;
@@ -139,7 +139,7 @@
     var d = new Date();
     for (var i = 6; i >= 0; i--) { var x = new Date(d); x.setDate(d.getDate() - i); var k = x.getFullYear() + '-' + (x.getMonth() + 1) + '-' + x.getDate(); dias.push([['D', 'L', 'M', 'M', 'J', 'V', 'S'][x.getDay()], S.dias[k] || 0]); }
     var mx = Math.max.apply(null, dias.map(function (a) { return a[1]; }).concat([5]));
-    h += '<div class="kit-cards"><div><b>🔥 ' + racha() + '</b><small>días de racha</small></div><div><b>📖 ' + v + '/' + tot + '</b><small>temas vistos</small></div><div><b>⏱ ' + Math.round(S.dias[hoy()] || 0) + ' min</b><small>hoy</small></div></div>';
+    h += '<div class="kit-cards"><div><b>' + racha() + '</b><small>días de racha</small></div><div><b>' + v + '/' + tot + '</b><small>temas vistos</small></div><div><b>' + Math.round(S.dias[hoy()] || 0) + ' min</b><small>hoy</small></div></div>';
     h += '<h4>Esta semana</h4><div class="kit-bars">' + dias.map(function (a) { return '<div><i style="height:' + Math.max(4, Math.round(a[1] / mx * 80)) + 'px"></i><small>' + a[0] + '</small></div>'; }).join('') + '</div>';
     h += '<h4>Por año</h4>' + AÑOS.map(function (a) {
       var n = indice().filter(function (r) { return r.año === a; }).length, m = Object.keys(S.vistos).filter(function (k) { return k.indexOf(a.k + '|') === 0; }).length;
@@ -175,9 +175,9 @@
   }
   V.tarj = function () {
     tj = siguienteTarjeta();
-    if (!tj) return '<p class="kit-vacio">🎉 No tienes tarjetas pendientes por hoy. ¡Vuelve mañana!</p>';
+    if (!tj) return '<p class="kit-vacio">No tienes tarjetas pendientes por hoy. ¡Vuelve mañana!</p>';
     return '<small class="kit-sub">' + tj.r.año.n + ' · ' + tj.r.id + ' ' + esc(tj.r.t.titulo) + '</small><div class="kit-card" data-flip><div class="kit-q">' + tj.c.q + '</div><div class="kit-a" hidden>' + tj.c.a + '</div></div>' +
-      '<p class="kit-hint">Toca la tarjeta para ver la respuesta</p><div class="kit-btns" id="kitBt" hidden><button data-tk="0">😕 No la sabía</button><button data-tk="1">🙂 Más o menos</button><button data-tk="2">😎 ¡Fácil!</button></div>';
+      '<p class="kit-hint">Toca la tarjeta para ver la respuesta</p><div class="kit-btns" id="kitBt" hidden><button data-tk="0">No la sabía</button><button data-tk="1">Más o menos</button><button data-tk="2">¡Fácil!</button></div>';
   };
   /* reto del día */
   function retoDelDia() {
@@ -190,7 +190,7 @@
     var hecho = S.reto[hoy()];
     return '<small class="kit-sub">' + x.r.año.n + ' · ' + x.r.id + ' ' + esc(x.r.t.titulo) + ' · nivel ' + x.e.nivel + '</small><div class="kit-card static"><div class="kit-q">' + x.e.enunciado + '</div></div>' +
       '<div id="kitSol" hidden>' + (window.Pizarra && Pizarra.auto ? Pizarra.auto({ titulo: 'Solución paso a paso', enunciado: x.e.enunciado, pasos: x.e.pasos, respuesta: x.e.respuesta }) : '<ol>' + x.e.pasos.map(function (p) { return '<li>' + p + '</li>'; }).join('') + '</ol><p><b>Respuesta:</b> ' + x.e.respuesta + '</p>') + '</div>' +
-      '<div class="kit-btns"><button data-reto="ver">👀 Ver solución</button><button data-reto="ok"' + (hecho ? ' disabled' : '') + '>' + (hecho ? '✅ Reto cumplido' : '✔ Lo resolví') + '</button></div>';
+      '<div class="kit-btns"><button data-reto="ver">Ver solución</button><button data-reto="ok"' + (hecho ? ' disabled' : '') + '>' + (hecho ? 'Reto cumplido' : 'Lo resolví') + '</button></div>';
   };
 
   /* calculadora científica (analizador propio, sin eval) */
@@ -249,8 +249,8 @@
   /* pomodoro */
   var pm = { t: 25 * 60, run: false, foco: true, id: 0 };
   V.pomo = function () {
-    return '<div class="kit-pm"><div id="kitT" class="kit-time">' + tiempo() + '</div><p id="kitPL">' + (pm.foco ? '📚 Concéntrate' : '☕ Descanso') + '</p>' +
-      '<div class="kit-btns"><button data-pm="go">' + (pm.run ? '⏸ Pausar' : '▶ Empezar') + '</button><button data-pm="reset">↺ Reiniciar</button><button data-pm="skip">⏭ Cambiar</button></div>' +
+    return '<div class="kit-pm"><div id="kitT" class="kit-time">' + tiempo() + '</div><p id="kitPL">' + (pm.foco ? 'Concéntrate' : 'Descanso') + '</p>' +
+      '<div class="kit-btns"><button data-pm="go">' + (pm.run ? '⏸ Pausar' : 'Empezar') + '</button><button data-pm="reset">↺ Reiniciar</button><button data-pm="skip">⏭ Cambiar</button></div>' +
       '<p class="kit-hint">Pomodoros completados hoy: <b id="kitPN">' + (S.pomos[hoy()] || 0) + '</b></p></div>';
   };
   function tiempo() { var m = Math.floor(pm.t / 60), s = pm.t % 60; return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s; }
@@ -271,18 +271,18 @@
   window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); pwaEv = e; });
   V.ajus = function () {
     var inst = window.matchMedia('(display-mode: standalone)').matches;
-    return '<div class="kit-set"><p>' + (inst ? '✅ Estás usando la app instalada.' : (/iphone|ipad|ipod/i.test(navigator.userAgent) ? '📲 <b>En iPhone/iPad:</b> abre esta página en <b>Safari</b>, toca el botón Compartir (⬆️) y elige <b>«Añadir a pantalla de inicio»</b>. Luego pulsa «Descargar todo para usar sin internet» aquí abajo.' : pwaEv ? '<button class="kit-big" data-aj="inst">📲 Instalar la app</button>' : '📲 Para instalar: menú del navegador → «Instalar app» / «Añadir a pantalla de inicio».')) + '</p>' +
-      '<p id="kitOff">📶 Modo sin conexión: ' + ('serviceWorker' in navigator ? 'comprobando…' : 'no disponible en este navegador') + '</p>' +
-      '<a class="kit-big kit-apk" id="kitApk" href="descargas/precalculo67.apk" download hidden>🤖 Descargar la app para Android (APK)</a>' +
-      '<button class="kit-big" data-aj="cache">⬇️ Descargar todo para usar sin internet</button>' +
-      '<hr><button class="kit-big" data-aj="exp">💾 Guardar copia de mi progreso</button><button class="kit-big" data-aj="imp">📂 Restaurar copia</button>' +
-      '<hr><button class="kit-big" data-aj="tema">🌓 Cambiar claro / oscuro</button><button class="kit-big" data-aj="letra">🔠 Letra más grande</button>' +
+    return '<div class="kit-set"><p>' + (inst ? 'Estás usando la app instalada.' : (/iphone|ipad|ipod/i.test(navigator.userAgent) ? '<b>En iPhone/iPad:</b> abre esta página en <b>Safari</b>, toca el botón Compartir (⬆️) y elige <b>«Añadir a pantalla de inicio»</b>. Luego pulsa «Descargar todo para usar sin internet» aquí abajo.' : pwaEv ? '<button class="kit-big" data-aj="inst">Instalar la app</button>' : 'Para instalar: menú del navegador → «Instalar app» / «Añadir a pantalla de inicio».')) + '</p>' +
+      '<p id="kitOff">Modo sin conexión: ' + ('serviceWorker' in navigator ? 'comprobando…' : 'no disponible en este navegador') + '</p>' +
+      '<a class="kit-big kit-apk" id="kitApk" href="descargas/precalculo67.apk" download hidden>Descargar la app para Android (APK)</a>' +
+      '<button class="kit-big" data-aj="cache">Descargar todo para usar sin internet</button>' +
+      '<hr><button class="kit-big" data-aj="exp">Guardar copia de mi progreso</button><button class="kit-big" data-aj="imp">Restaurar copia</button>' +
+      '<hr><button class="kit-big" data-aj="tema">Cambiar claro / oscuro</button><button class="kit-big" data-aj="letra">Letra más grande</button>' +
       '<p class="kit-hint">Atajo: Ctrl+K abre el buscador.</p></div>';
   };
   VI.ajus = function () {
     fetch('descargas/precalculo67.apk', { method: 'HEAD' }).then(function (r) { var a = $('#kitApk', root); if (r.ok && a) a.hidden = false; }).catch(function () {});
     if (navigator.serviceWorker && navigator.serviceWorker.getRegistration) navigator.serviceWorker.getRegistration().then(function (r) {
-      var o = $('#kitOff', root); if (o) o.textContent = r && r.active ? '📶 Modo sin conexión: listo ✅ (la página funciona sin internet)' : '📶 Modo sin conexión: se activará en la próxima visita.';
+      var o = $('#kitOff', root); if (o) o.textContent = r && r.active ? 'Modo sin conexión: listo (la página funciona sin internet)' : 'Modo sin conexión: se activará en la próxima visita.';
     });
   };
 
@@ -331,7 +331,7 @@
     if (a === 'inst' && pwaEv) { pwaEv.prompt(); pwaEv = null; }
     else if (a === 'cache') {
       var o = $('#kitOff', root);
-      if (navigator.serviceWorker && navigator.serviceWorker.controller) { navigator.serviceWorker.controller.postMessage('precache'); o.textContent = '⬇️ Descargando… en unos segundos todo estará disponible sin internet.'; }
+      if (navigator.serviceWorker && navigator.serviceWorker.controller) { navigator.serviceWorker.controller.postMessage('precache'); o.textContent = 'Descargando… en unos segundos todo estará disponible sin internet.'; }
       else o.textContent = 'Recarga la página una vez y vuelve a intentarlo.';
     } else if (a === 'exp') {
       var d = {}; Object.keys(localStorage).forEach(function (k) { d[k] = localStorage.getItem(k); });
@@ -350,17 +350,17 @@
     var ix = indice(), ej = 0, ex = 0;
     ix.forEach(function (r) { ej += (r.t.ejercicios || []).length + (r.t.ejemplos || []).length; ex += (r.t.examen || []).length; });
     var vals = [ix.length, ej, ex, ix.length];
-    [].forEach.call(document.querySelectorAll('.stat-num'), function (el, i) { if (vals[i] != null) { el.setAttribute('data-count', vals[i]); if (+el.textContent > 0) el.textContent = vals[i]; } });
-    var st = document.querySelector('.stat-num'); st = st && st.parentNode && st.parentNode.parentNode;
+    [].forEach.call([], function (el, i) { if (vals[i] != null) { el.setAttribute('data-count', vals[i]); if (+el.textContent > 0) el.textContent = vals[i]; } });
+    var st = document.querySelector('.hero-actions');
     if (!st || document.getElementById('kitHome')) return;
     var ult = Object.keys(S.vistos).sort(function (a, b) { return S.vistos[b] - S.vistos[a]; })[0];
     var r = ult && ix.filter(function (x) { return x.ref === ult; })[0];
     var h = document.createElement('div'); h.id = 'kitHome';
     h.innerHTML = '<h3>Para ti hoy</h3><div class="kh-grid">' +
-      (r ? '<button data-kh="abrir" data-ref="' + r.ref + '"><span>▶ Seguir donde quedaste</span><b>' + r.id + ' ' + esc(r.t.titulo) + '</b><small>' + r.año.n + '</small></button>' : '<button data-kh="kit" data-t="buscar"><span>🔎 Empieza por aquí</span><b>Busca cualquier tema</b><small>Ctrl+K</small></button>') +
-      '<button data-kh="kit" data-t="reto"><span>🎯 Reto del día</span><b>' + (S.reto[hoy()] ? '¡Cumplido! ✅' : 'Un ejercicio nuevo te espera') + '</b><small>con solución en pizarra</small></button>' +
-      '<button data-kh="kit" data-t="tarj"><span>🃏 Repasa con tarjetas</span><b>Memoriza lo importante</b><small>repetición espaciada</small></button>' +
-      '<button data-kh="kit" data-t="prog"><span>🔥 Tu racha</span><b>' + racha() + ' día' + (racha() === 1 ? '' : 's') + '</b><small>' + Object.keys(S.vistos).length + ' temas vistos</small></button></div>';
+      (r ? '<button data-kh="abrir" data-ref="' + r.ref + '"><span>Seguir donde quedaste</span><b>' + r.id + ' ' + esc(r.t.titulo) + '</b><small>' + r.año.n + '</small></button>' : '<button data-kh="kit" data-t="buscar"><span>Empieza por aquí</span><b>Busca cualquier tema</b><small>Ctrl+K</small></button>') +
+      '<button data-kh="kit" data-t="reto"><span>Reto del día</span><b>' + (S.reto[hoy()] ? '¡Cumplido! ✅' : 'Un ejercicio nuevo te espera') + '</b><small>con solución en pizarra</small></button>' +
+      '<button data-kh="kit" data-t="tarj"><span>Repasa con tarjetas</span><b>Memoriza lo importante</b><small>repetición espaciada</small></button>' +
+      '<button data-kh="kit" data-t="prog"><span>Tu racha</span><b>' + racha() + ' día' + (racha() === 1 ? '' : 's') + '</b><small>' + Object.keys(S.vistos).length + ' temas vistos</small></button></div>';
     st.parentNode.insertBefore(h, st.nextSibling);
     h.addEventListener('click', function (e) {
       var b = e.target.closest('[data-kh]'); if (!b) return;
