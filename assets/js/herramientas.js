@@ -9,7 +9,7 @@
     { k: 'segundo', c: 'CURSO_2A', n: '2.º año' },
     { k: 'tercero', c: 'CURSO_3A', n: '3.er año' }
   ];
-  var S = { fav: [], vistos: {}, dias: {}, tarjetas: {}, notas: '', reto: {}, pomos: {} };
+  var S = { fav: [], vistos: {}, dias: {}, tarjetas: {}, notas: '', reto: {}, pomos: {}, meta: 5 };
   try { Object.assign(S, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) {}
   function guardar() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
   function hoy() { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
@@ -17,7 +17,7 @@
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function txt(h) { var d = document.createElement('div'); d.innerHTML = h || ''; return d.textContent.replace(/\s+/g, ' ').trim(); }
   function norm(t) { return String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
-  function marcarDia(min) { S.dias[hoy()] = (S.dias[hoy()] || 0) + (min || 0.1); guardar(); }
+  function marcarDia(min) { S.dias[hoy()] = (S.dias[hoy()] || 0) + (min || 0.1); guardar(); try { llama(); } catch (e) {} }
 
   /* ---------- índice de temas ---------- */
   var IDX = null;
@@ -45,15 +45,101 @@
     }, 120);
   }
 
+
+  /* ---------- recordatorio diario ---------- */
+  var CFG = './__cfg.json', nativo = null;
+  function plugNat() { try { var C = window.Capacitor; return C && C.isNativePlatform && C.isNativePlatform() && C.Plugins && C.Plugins.LocalNotifications || null; } catch (e) { return null; } }
+  function sugerencia() {
+    var ix = indice(), ult = Object.keys(S.vistos).sort(function (a, b) { return S.vistos[b] - S.vistos[a]; })[0], r = null;
+    if (ult) { var p = ult.split('|'), mis = ix.filter(function (x) { return x.año.k === p[0]; }), i = -1; mis.forEach(function (x, k) { if (x.ref === ult) i = k; });
+      r = mis[i + 1] || null; }
+    if (!r) r = ix.filter(function (x) { return !S.vistos[x.ref]; })[0] || ix[0];
+    return r;
+  }
+  function textoAviso() {
+    var rc = calcRacha(), sg = sugerencia();
+    return { titulo: rc.n ? 'Tu racha de ' + rc.n + ' día' + (rc.n === 1 ? '' : 's') + ' te espera' : 'Hora de tu lección de hoy', cuerpo: sg ? 'Hoy toca: ' + sg.id + ' ' + sg.t.titulo + '. Con ' + (S.meta || 5) + ' minutos cumples tu meta.' : 'Con ' + (S.meta || 5) + ' minutos cumples tu meta de hoy.' };
+  }
+  function cfgSync() {
+    if (!window.caches) return;
+    var r = S.rec || {}, t = textoAviso();
+    var o = { on: !!r.on, hora: r.hora || '19:00', ult: r.ult || '', hecho: calcRacha().hoy ? hoy() : '', titulo: t.titulo, cuerpo: t.cuerpo };
+    caches.open('p67-cfg').then(function (c) { return c.put(CFG, new Response(JSON.stringify(o), { headers: { 'Content-Type': 'application/json' } })); }).catch(function () {});
+  }
+  function mostrarAviso() {
+    var t = textoAviso(), op = { body: t.cuerpo, icon: 'assets/img/app/icon-192.png', badge: 'assets/img/app/icon-192.png', tag: 'p67-dia', data: { url: 'index.html?app=1&kit=prog' } };
+    if (navigator.serviceWorker && navigator.serviceWorker.getRegistration) navigator.serviceWorker.getRegistration().then(function (rg) { if (rg && rg.showNotification) rg.showNotification(t.titulo, op); else new Notification(t.titulo, op); }).catch(function () { try { new Notification(t.titulo, op); } catch (e) {} });
+    else try { new Notification(t.titulo, op); } catch (e) {}
+  }
+  function chequearAviso() {
+    var r = S.rec; if (!r || !r.on || !('Notification' in window) || Notification.permission !== 'granted') return;
+    var h = (r.hora || '19:00').split(':'), d = new Date();
+    if (d.getHours() * 60 + d.getMinutes() < +h[0] * 60 + +h[1] || r.ult === hoy() || calcRacha().hoy) return;
+    r.ult = hoy(); guardar(); cfgSync(); mostrarAviso();
+  }
+  function programarNativo() {
+    var N = plugNat(); if (!N) return Promise.resolve(false);
+    var r = S.rec || {}, h = (r.hora || '19:00').split(':');
+    return N.cancel({ notifications: [{ id: 1 }] }).catch(function () {}).then(function () {
+      if (!r.on) return true;
+      return N.requestPermissions().then(function (p) {
+        if (p.display !== 'granted') return false;
+        return N.schedule({ notifications: [{ id: 1, title: 'Hora de tu lección de hoy', body: 'Con ' + (S.meta || 5) + ' minutos mantienes tu racha en Precálculo 67.', schedule: { on: { hour: +h[0], minute: +h[1] }, repeats: true, allowWhileIdle: true } }] }).then(function () { return true; });
+      });
+    }).catch(function () { return false; });
+  }
+  function activarAviso(on, hora) {
+    S.rec = S.rec || {}; var nota = $('#recNota', root);
+    function msg(t) { if (nota) nota.textContent = t; }
+    S.rec.hora = hora || S.rec.hora || '19:00';
+    if (!on) { S.rec.on = false; guardar(); cfgSync(); programarNativo(); return msg('Recordatorio desactivado.'); }
+    var fin = function (ok) {
+      S.rec.on = ok; guardar(); cfgSync();
+      if (ok && navigator.serviceWorker && navigator.serviceWorker.ready) navigator.serviceWorker.ready.then(function (rg) { if (rg.periodicSync) rg.periodicSync.register('p67-recordar', { minInterval: 12 * 36e5 }).catch(function () {}); });
+      var ck = $('#recOn', root); if (ck) ck.checked = ok;
+      msg(ok ? 'Listo: te avisaré a las ' + S.rec.hora + (plugNat() ? ' todos los días.' : ' si no has cumplido tu meta. Funciona con la app abierta o instalada; con la app cerrada depende del sistema (Android/Chrome sí suele avisar; iPhone no).') : 'No tengo permiso para enviar avisos. Actívalo en los ajustes del navegador o del teléfono.');
+    };
+    if (plugNat()) { S.rec.on = true; return programarNativo().then(fin); }
+    if (!('Notification' in window)) return fin(false);
+    (Notification.permission === 'granted' ? Promise.resolve('granted') : Promise.resolve(Notification.requestPermission())).then(function (p) { fin(p === 'granted'); });
+  }
+
   /* ---------- racha ---------- */
-  function racha() {
-    var n = 0, d = new Date();
-    if (!S.dias[hoy()]) d.setDate(d.getDate() - 1);
-    for (;;) {
-      var k = d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
-      if (S.dias[k]) { n++; d.setDate(d.getDate() - 1); } else break;
+  function kdate(d) { return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
+  function activo(k) { return (S.dias[k] || 0) >= (S.meta || 5); }
+  /* Un día cuenta si llegas a la meta diaria (5/10/20 min). Cada 7 días seguidos ganas un escudo (máx. 2)
+     que perdona un día sin estudiar. */
+  function calcRacha() {
+    var ks = Object.keys(S.dias).filter(activo), hoyK = hoy();
+    if (!ks.length) return { n: 0, mejor: 0, esc: 0, total: 0, hoy: false };
+    var first = null;
+    ks.forEach(function (k) { var p = k.split('-'), d = new Date(+p[0], +p[1] - 1, +p[2]); if (!first || d < first) first = d; });
+    var d = new Date(first), end = new Date(); end.setHours(0, 0, 0, 0); d.setHours(0, 0, 0, 0);
+    var n = 0, mejor = 0, esc = 0;
+    for (; d <= end; d.setDate(d.getDate() + 1)) {
+      var k = kdate(d), esHoy = d.getTime() === end.getTime();
+      if (activo(k)) { n++; if (n % 7 === 0) esc = Math.min(2, esc + 1); if (n > mejor) mejor = n; }
+      else if (!esHoy) { if (esc > 0) esc--; else n = 0; }
     }
-    return n;
+    return { n: n, mejor: mejor, esc: esc, total: ks.length, hoy: activo(hoyK) };
+  }
+  function racha() { return calcRacha().n; }
+  /* botón de la llama en el encabezado */
+  function llama() {
+    var b = document.getElementById('kitFlame'); if (!b) return;
+    var r = calcRacha(); b.querySelector('b').textContent = r.n; b.classList.toggle('hoy', r.hoy);
+    cfgSync();
+    b.title = r.hoy ? 'Racha de ' + r.n + ' días · meta de hoy cumplida' : 'Racha de ' + r.n + ' días · te falta estudiar hoy';
+  }
+  /* totales de los 4 años (progreso guardado por cada uno) */
+  function totales() {
+    var KS = { noveno: 'c9.v1', primero: 'c1.v1', segundo: 's2.v1', tercero: 'c3.v1' }, t = { vistos: 0, hechos: 0, examenes: 0, dominados: 0, diez: 0 };
+    Object.keys(KS).forEach(function (y) {
+      var st; try { st = JSON.parse(localStorage.getItem(KS[y])) || {}; } catch (e) { st = {}; }
+      t.vistos += Object.keys(st.seen || {}).length; t.hechos += Object.keys(st.done || {}).length;
+      Object.keys(st.best || {}).forEach(function (k) { if (k.indexOf('t:') === 0) { t.examenes++; if (st.best[k] >= 8) t.dominados++; if (st.best[k] >= 10) t.diez++; } });
+    });
+    return t;
   }
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('[data-open]');
@@ -61,12 +147,16 @@
       var sec = b.closest('section.view'); if (sec) { S.vistos[sec.id + '|' + b.getAttribute('data-open')] = Date.now(); marcarDia(0.5); }
     }
   }, true);
+  document.addEventListener('click', function (e) {
+    if (e.target.closest && e.target.closest('#kit67')) return;
+    if (e.target.closest && e.target.closest('[data-done],[data-exam-start],[data-check],.s2-opt')) marcarDia(1);
+  }, true);
   setInterval(function () { if (!document.hidden) marcarDia(0.5); }, 30000);
 
   /* ---------- UI base ---------- */
   var root, body, tabActual = 'buscar';
   var TABS = [
-    ['buscar', '', 'Buscar'], ['fav', '', 'Favoritos'], ['prog', '', 'Mi progreso'], ['form', '', 'Fórmulas'],
+    ['buscar', '', 'Buscar'], ['fav', '', 'Favoritos'], ['prog', '', 'Mi panel'], ['form', '', 'Fórmulas'],
     ['tarj', '', 'Tarjetas'], ['reto', '', 'Reto del día'], ['calc', '', 'Calculadora'], ['pomo', '', 'Pomodoro'],
     ['notas', '', 'Notas'], ['ajus', '', 'App']
   ];
@@ -83,6 +173,10 @@
     hb.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/></svg>';
     if (tg && tg.parentNode) tg.parentNode.insertBefore(hb, tg); else { hb.className += ' kit-fab'; root.appendChild(hb); }
     hb.onclick = function () { abrirKit(); };
+    var fl = document.createElement('button'); fl.type = 'button'; fl.id = 'kitFlame'; fl.className = 'icon-btn kit-flame'; fl.setAttribute('aria-label', 'Mi panel y racha');
+    fl.innerHTML = '<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M12 2c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-6 1-9z" fill="currentColor"/></svg><b>0</b>';
+    hb.parentNode.insertBefore(fl, hb); fl.onclick = function () { abrirKit('prog'); }; llama();
+    barraApp();
     $('.kit-x', root).onclick = close;
     var bd = document.createElement('div'); bd.className = 'kit-bd'; bd.hidden = true; root.insertBefore(bd, root.firstChild); bd.onclick = close;
     $('.kit-tabs', root).onclick = function (e) { var b = e.target.closest('[data-kt]'); if (b) ir(b.getAttribute('data-kt')); };
@@ -152,18 +246,39 @@
     return out.slice(0, 6);
   }
   V.prog = function () {
-    var tot = indice().length, v = Object.keys(S.vistos).length, h = '', dias = [];
-    var d = new Date();
-    for (var i = 6; i >= 0; i--) { var x = new Date(d); x.setDate(d.getDate() - i); var k = x.getFullYear() + '-' + (x.getMonth() + 1) + '-' + x.getDate(); dias.push([['D', 'L', 'M', 'M', 'J', 'V', 'S'][x.getDay()], S.dias[k] || 0]); }
-    var mx = Math.max.apply(null, dias.map(function (a) { return a[1]; }).concat([5]));
-    h += '<div class="kit-cards"><div><b>' + racha() + '</b><small>días de racha</small></div><div><b>' + v + '/' + tot + '</b><small>temas vistos</small></div><div><b>' + Math.round(S.dias[hoy()] || 0) + ' min</b><small>hoy</small></div></div>';
-    h += '<h4>Esta semana</h4><div class="kit-bars">' + dias.map(function (a) { return '<div><i style="height:' + Math.max(4, Math.round(a[1] / mx * 80)) + 'px"></i><small>' + a[0] + '</small></div>'; }).join('') + '</div>';
+    var r = calcRacha(), t = totales(), tot = indice().length, h = '', meta = S.meta || 5, min = Math.round(S.dias[hoy()] || 0);
+    var pct = Math.min(100, Math.round(min / meta * 100));
+    h += '<div class="pn-hero' + (r.hoy ? ' ok' : '') + '"><div class="pn-flame"><svg viewBox="0 0 24 24" width="44" height="44" aria-hidden="true"><path d="M12 2c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-6 1-9z" fill="currentColor"/></svg></div>' +
+      '<div class="pn-txt"><h3>' + (r.n === 1 ? '1 día de racha' : r.n + ' días de racha') + '</h3><p>' + (r.hoy ? 'Meta de hoy cumplida. ¡Vuelve mañana!' : 'Estudia ' + Math.max(1, meta - min) + ' min más hoy para ' + (r.n ? 'mantener tu racha' : 'empezarla') + '.') + '</p>' +
+      '<div class="pn-bar"><i style="width:' + pct + '%"></i></div><small>' + min + ' / ' + meta + ' min hoy</small></div></div>';
+    h += '<div class="kit-cards pn-4"><div><b>' + r.mejor + '</b><small>mejor racha</small></div><div><b>' + r.esc + '/2</b><small>escudos</small></div><div><b>' + r.total + '</b><small>días activos</small></div></div>';
+    h += '<p class="kit-hint pn-ayuda">Cada 7 días seguidos ganas un escudo que perdona un día sin estudiar. Meta diaria: ' +
+      [5, 10, 20].map(function (m) { return '<button class="kit-mini' + (m === meta ? ' on' : '') + '" data-meta="' + m + '">' + m + ' min</button>'; }).join(' ') + '</p>';
+    /* calendario de actividad: 15 semanas, lunes a domingo */
+    var hoyD = new Date(); hoyD.setHours(0, 0, 0, 0);
+    var lun = new Date(hoyD); lun.setDate(hoyD.getDate() - ((hoyD.getDay() + 6) % 7) - 14 * 7); var cel = '';
+    for (var i = 0; i < 105; i++) {
+      var d = new Date(lun); d.setDate(lun.getDate() + i); var m = S.dias[kdate(d)] || 0, fut = d > hoyD;
+      var lv = fut ? 'f' : m <= 0 ? 0 : m < meta ? 1 : m < 2 * meta ? 2 : m < 4 * meta ? 3 : 4;
+      cel += '<i class="pn-c l' + lv + '" title="' + d.getDate() + '/' + (d.getMonth() + 1) + ' · ' + Math.round(m) + ' min"></i>';
+    }
+    h += '<h4>Actividad de las últimas 15 semanas</h4><div class="pn-cal" role="img" aria-label="Calendario de actividad">' + cel + '</div>';
+    h += '<div class="kit-cards pn-4"><div><b>' + t.vistos + '/' + tot + '</b><small>temas vistos</small></div><div><b>' + t.dominados + '</b><small>temas dominados</small></div><div><b>' + t.hechos + '</b><small>ejercicios hechos</small></div></div>';
+    var min_t = Math.round(Object.keys(S.dias).reduce(function (a, k) { return a + S.dias[k]; }, 0));
+    h += '<p class="kit-hint">Tiempo total de estudio: ' + (min_t >= 60 ? Math.floor(min_t / 60) + ' h ' + (min_t % 60) + ' min' : min_t + ' min') + ' · exámenes de tema hechos: ' + t.examenes + '</p>';
+    var L = [['Primer tema', t.vistos >= 1], ['10 temas vistos', t.vistos >= 10], ['40 temas vistos', t.vistos >= 40], ['3 días seguidos', r.mejor >= 3], ['Una semana', r.mejor >= 7], ['Dos semanas', r.mejor >= 14], ['Un mes', r.mejor >= 30],
+      ['25 ejercicios', t.hechos >= 25], ['100 ejercicios', t.hechos >= 100], ['5 temas dominados', t.dominados >= 5], ['Examen perfecto 10/10', t.diez >= 1], ['Reto del día cumplido', Object.keys(S.reto).length >= 1]];
+    h += '<h4>Logros (' + L.filter(function (x) { return x[1]; }).length + '/' + L.length + ')</h4><div class="pn-logros">' + L.map(function (x) { return '<span class="' + (x[1] ? 'on' : '') + '">' + x[0] + '</span>'; }).join('') + '</div>';
     var rp = repasar();
     if (rp.length) h += '<h4>Te conviene repasar</h4>' + rp.map(function (x) { return '<div class="kit-row"><button class="kit-go" data-abrir="' + x.r.ref + '"><span class="kit-id">' + x.r.id + '</span><span><b>' + esc(x.r.t.titulo) + '</b><small>' + x.r.año.n + ' · último examen ' + x.b + '/10</small></span></button></div>'; }).join('');
     h += '<h4>Por año</h4>' + AÑOS.map(function (a) {
       var n = indice().filter(function (r) { return r.año === a; }).length, m = Object.keys(S.vistos).filter(function (k) { return k.indexOf(a.k + '|') === 0; }).length;
       return '<div class="kit-pb"><span>' + a.n + '</span><div><i style="width:' + (n ? Math.round(m / n * 100) : 0) + '%"></i></div><small>' + m + '/' + n + '</small></div>';
     }).join('');
+    var rc = S.rec || {};
+    h += '<h4>Recordatorio diario</h4><div class="pn-rec"><label><input type="checkbox" id="recOn"' + (rc.on ? ' checked' : '') + '> Avisarme para tomar la lección del día</label>' +
+      '<div><input type="time" id="recHora" class="kit-in" value="' + (rc.hora || '19:00') + '"><button class="kit-mini" data-rec="probar">Probar aviso</button></div><small id="recNota" class="kit-hint"></small></div>';
+    h += '<p class="kit-hint">Tu progreso se guarda en este dispositivo. Para pasarlo a otro, usa «Guardar copia de mi progreso» en la pestaña App.</p>';
     return h;
   };
   V.form = function () { return '<input class="kit-in" id="kitF" type="search" placeholder="Filtra fórmulas (ej. pendiente, seno, derivada)…"><div id="kitFR"></div>'; };
@@ -339,11 +454,15 @@
       else { clearInterval(pm.id); pm.run = false; pm.foco = !pm.foco; pm.t = (pm.foco ? 25 : 5) * 60; }
       return ir('pomo');
     }
+    if ((b = t.closest('[data-rec]'))) { if (S.rec && S.rec.on) mostrarAviso(); else activarAviso(true, ($('#recHora', root) || {}).value); return; }
+    if ((b = t.closest('[data-meta]'))) { S.meta = +b.getAttribute('data-meta'); guardar(); llama(); return ir('prog'); }
     if ((b = t.closest('[data-aj]'))) return ajustes(b.getAttribute('data-aj'));
   }
   function entradas(e) {
     if (e.target.id === 'kitQ') buscar(e.target.value);
     else if (e.target.id === 'kitF') fórmulas(e.target.value);
+    else if (e.target.id === 'recOn') activarAviso(e.target.checked, ($('#recHora', root) || {}).value);
+    else if (e.target.id === 'recHora') { S.rec = S.rec || {}; S.rec.hora = e.target.value; S.rec.ult = ''; guardar(); if (S.rec.on) activarAviso(true, e.target.value); }
     else if (e.target.id === 'kitN') { S.notas = e.target.value; guardar(); }
   }
   function ajustes(a) {
@@ -387,7 +506,21 @@
     });
   }
 
-  function init() { construir(); try { portada(); } catch (e) {} }
+  function barraApp() {
+    var app = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone || /[?&]app=1/.test(location.search);
+    if (!app || document.getElementById('kitAppbar')) return;
+    document.documentElement.classList.add('kit-app');
+    var ic = { i: '<path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>', p: '<path d="M12 2c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-6 1-9z"/>', b: '<circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/>', r: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/>', m: '<path d="M4 6h16M4 12h16M4 18h16"/>' };
+    var nav = document.createElement('nav'); nav.id = 'kitAppbar'; nav.className = 'kit-appbar'; nav.setAttribute('aria-label', 'Navegación de la app');
+    nav.innerHTML = [['i', 'Inicio', 'inicio'], ['p', 'Mi panel', 'prog'], ['b', 'Buscar', 'buscar'], ['r', 'Reto', 'reto'], ['m', 'Más', 'ajus']].map(function (x) {
+      return '<button type="button" data-ab="' + x[2] + '"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ic[x[0]] + '</svg><span>' + x[1] + '</span></button>';
+    }).join('');
+    nav.onclick = function (e) { var b = e.target.closest('[data-ab]'); if (!b) return; var v = b.getAttribute('data-ab'); if (v === 'inicio') { close(); if (window.showSection) window.showSection('inicio'); window.scrollTo(0, 0); } else abrirKit(v); };
+    document.body.appendChild(nav);
+  }
+  setInterval(chequearAviso, 60000);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) chequearAviso(); });
+  function init() { construir(); setTimeout(function () { try { cfgSync(); chequearAviso(); programarNativo(); } catch (e) {} }, 1500); try { portada(); } catch (e) {} }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
   window.Kit67 = { abrir: abrirKit };
 })();

@@ -1,11 +1,11 @@
 /* Service worker: precarga todo el sitio y lo sirve sin conexión. Sube VERSION al publicar cambios. */
-var VERSION = 'p67-v2';
+var VERSION = 'p67-v3';
 var CORE = ['./', './index.html', './manifest.webmanifest'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(VERSION).then(function (c) { return c.addAll(CORE); }).then(function () { return self.skipWaiting(); }));
 });
 self.addEventListener('activate', function (e) {
-  e.waitUntil(caches.keys().then(function (ks) { return Promise.all(ks.filter(function (k) { return k !== VERSION; }).map(function (k) { return caches.delete(k); })); }).then(function () { return self.clients.claim(); }));
+  e.waitUntil(caches.keys().then(function (ks) { return Promise.all(ks.filter(function (k) { return k !== VERSION && k !== 'p67-cfg'; }).map(function (k) { return caches.delete(k); })); }).then(function () { return self.clients.claim(); }));
 });
 /* Al pedirlo, descarga todos los scripts/estilos/imágenes que usa index.html. */
 self.addEventListener('message', function (e) {
@@ -31,4 +31,25 @@ self.addEventListener('fetch', function (e) {
     var net = fetch(r).then(function (x) { if (x.ok) { var cp = x.clone(); caches.open(VERSION).then(function (c) { c.put(r, cp); }); } return x; }).catch(function () { return hit; });
     return hit || net;
   }));
+});
+
+/* ---- Recordatorio diario (Periodic Background Sync, si el navegador lo permite) ---- */
+function dia() { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
+function avisar() {
+  return caches.open('p67-cfg').then(function (c) {
+    return c.match('./__cfg.json').then(function (r) { return r ? r.json() : null; }).then(function (g) {
+      if (!g || !g.on) return;
+      var h = (g.hora || '19:00').split(':'), d = new Date();
+      if (d.getHours() * 60 + d.getMinutes() < +h[0] * 60 + +h[1] || g.hecho === dia() || g.ult === dia()) return;
+      g.ult = dia();
+      return c.put('./__cfg.json', new Response(JSON.stringify(g), { headers: { 'Content-Type': 'application/json' } })).then(function () {
+        return self.registration.showNotification(g.titulo || 'Hora de tu lección de hoy', { body: g.cuerpo || '', icon: 'assets/img/app/icon-192.png', badge: 'assets/img/app/icon-192.png', tag: 'p67-dia', data: { url: 'index.html?app=1&kit=prog' } });
+      });
+    });
+  });
+}
+self.addEventListener('periodicsync', function (e) { if (e.tag === 'p67-recordar') e.waitUntil(avisar()); });
+self.addEventListener('notificationclick', function (e) {
+  e.notification.close(); var url = (e.notification.data && e.notification.data.url) || 'index.html?app=1';
+  e.waitUntil(clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (l) { for (var i = 0; i < l.length; i++) if ('focus' in l[i]) return l[i].focus(); return clients.openWindow(url); }));
 });

@@ -2540,3 +2540,37 @@ a.kit-apk[hidden]{display:none}
 .masc-btn{display:inline-flex!important;align-items:center}
 .masc-btn img{margin:0!important;position:static!important;flex:none;transform:none!important}
 .masc-btn span{display:inline-flex;align-items:center}
+
+/* ===== Mi panel: racha, calendario y logros ===== */
+.kit-flame{display:inline-flex;align-items:center;gap:4px;padding:0 10px;color:hsl(25 90% 45%)}
+.kit-flame b{font-size:.9rem;color:inherit}
+.kit-flame.hoy{color:hsl(14 90% 48%)}
+.kit-flame:not(.hoy) svg{opacity:.45}
+.pn-hero{display:flex;gap:16px;align-items:center;padding:16px;border-radius:14px;background:var(--k-soft);border:1px solid var(--k-bd);margin-bottom:12px}
+.pn-flame{position:relative;display:grid;place-items:center;color:hsl(25 90% 50%);flex:none}
+.pn-hero:not(.ok) .pn-flame{color:var(--k-mut)}
+.pn-flame b{position:absolute;bottom:2px;font-size:1.05rem;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+.pn-txt{flex:1;min-width:0}.pn-txt h3{margin:0 0 2px;font-size:1.15rem}.pn-txt p{margin:0 0 8px;font-size:.9rem;color:var(--k-mut)}
+.pn-bar{height:8px;border-radius:99px;background:var(--k-bd);overflow:hidden}.pn-bar i{display:block;height:100%;background:hsl(25 90% 50%);transition:width .4s}
+.pn-hero.ok .pn-bar i{background:#1f9d55}.pn-txt small{color:var(--k-mut)}
+.pn-4{margin:10px 0}
+.pn-ayuda{text-align:left!important}
+.kit-mini.on{background:var(--k-ac);color:#fff;border-color:var(--k-ac)}
+.pn-cal{display:grid;grid-template-rows:repeat(7,1fr);grid-auto-flow:column;gap:3px;overflow-x:auto;padding-bottom:4px}
+.pn-c{display:block;width:100%;aspect-ratio:1;min-width:11px;border-radius:3px;background:var(--k-soft)}
+.pn-c.l1{background:hsl(25 90% 50% / .3)}.pn-c.l2{background:hsl(25 90% 50% / .55)}.pn-c.l3{background:hsl(25 90% 50% / .8)}.pn-c.l4{background:hsl(14 90% 45%)}.pn-c.lf{background:transparent;border:1px dashed var(--k-bd)}
+.pn-logros{display:flex;flex-wrap:wrap;gap:6px}
+.pn-logros span{font-size:.8rem;padding:5px 11px;border-radius:999px;border:1px dashed var(--k-bd);color:var(--k-mut)}
+.pn-logros span.on{border:1px solid hsl(25 90% 50%);color:var(--k-fg);background:hsl(25 90% 50% / .12);font-weight:600}
+/* Barra inferior cuando se usa como app */
+.kit-appbar{position:fixed;left:0;right:0;bottom:0;z-index:8990;display:flex;background:hsl(var(--background));border-top:1px solid hsl(var(--line));padding-bottom:env(safe-area-inset-bottom)}
+.kit-appbar button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 7px;border:0;background:none;color:hsl(var(--foreground) / .65);font:inherit;font-size:.7rem;cursor:pointer}
+.kit-appbar button:active,.kit-appbar button:hover{color:hsl(var(--primary))}
+html.kit-app body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
+html.kit-app .kit-sheet{height:min(86vh,720px)}
+@media(min-width:760px){.kit-appbar{max-width:560px;margin:0 auto;border:1px solid hsl(var(--line));border-bottom:0;border-radius:14px 14px 0 0}}
+.pn-rec{display:grid;gap:8px;background:var(--k-soft);border:1px solid var(--k-bd);border-radius:12px;padding:12px}
+.pn-rec label{display:flex;gap:8px;align-items:center;font-weight:600}
+.pn-rec>div{display:flex;gap:8px;align-items:center}.pn-rec .kit-in{width:auto;margin:0}
+.kit-flame svg{fill:currentColor!important;stroke:none!important;width:17px;height:17px;flex:none;display:block}
+.pn-flame svg{width:56px;height:56px;fill:currentColor}

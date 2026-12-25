@@ -45,6 +45,14 @@ Se agregó un equipo de mascotas que ayudan en los tres años. Cheuscita se mant
 > **Regla del proyecto:** cada vez que alguien (con o sin Claude) cambie algo, debe dejar anotado el cambio en esta sección «Cambios», con fecha, quién lo hizo, qué archivos tocó y qué quedó pendiente. Así el resto del equipo siempre sabe qué hay de nuevo. Las entradas nuevas van arriba.
 
 
+### Cambios del 24/12/2026 (5) · Mi panel, racha real, recordatorios y barra de app (Brandon y Claude)
+- **Racha nueva**: un día cuenta si llegas a la meta diaria (5, 10 o 20 min; se elige en el panel). Cada 7 días seguidos ganas un escudo (máx. 2) que perdona un día. Se calcula mejor racha, días activos y escudos. Se guarda en el dispositivo (`localStorage`, clave `app67.v1`) y entra en la copia de seguridad.
+- **Mi panel** (Kit → «Mi panel», botón de llama con la racha en el encabezado): tarjeta de racha con meta de hoy, calendario de 15 semanas, temas vistos/dominados, ejercicios hechos, tiempo total, 12 logros, temas a repasar y progreso por año.
+- **Barra inferior de app** (Inicio · Mi panel · Buscar · Reto · Más): aparece cuando la página está instalada o se abre con `?app=1` (APK).
+- **Recordatorio diario** (Mi panel): hora configurable. Web: aviso con la lección sugerida si no cumpliste la meta (con la app abierta/instalada; con la app cerrada solo donde el navegador soporte Periodic Sync, p. ej. Chrome en Android). APK: aviso nativo diario con `@capacitor/local-notifications`. iPhone: sin servidor no hay avisos con la app cerrada.
+- Archivos: `herramientas.js`, `style.css`, `sw.js` (`p67-v3`, guarda config en caché `p67-cfg`), `app/package.json`, `index.html`.
+- Pendiente: comprobar en un celular real el aviso con la app cerrada y que el APK compile con el plugin nuevo.
+
 ### Cambios del 24/12/2026 (4) · Rediseño de ejercicios y ejemplos (Brandon y Claude)
 - Tarjeta de ejercicio: número en bloque oscuro, nivel (fácil/intermedio/difícil) con color propio también en modo oscuro, enunciado más grande (1,28 rem), botón «Dominado» en verde al marcarlo.
 - El panel «¿Necesitas ayuda? Toca a un compañero» (ocupaba media pantalla en cada ejercicio) pasó a una sola fila compacta de chips con avatar y nombre; texto ahora «Ayuda de los compañeros» (`mascotas.js`, `style.css`).
