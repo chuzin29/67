@@ -176,7 +176,7 @@
     var fl = document.createElement('button'); fl.type = 'button'; fl.id = 'kitFlame'; fl.className = 'icon-btn kit-flame'; fl.setAttribute('aria-label', 'Mi panel y racha');
     fl.innerHTML = '<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M12 2c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-6 1-9z" fill="currentColor"/></svg><b>0</b>';
     hb.parentNode.insertBefore(fl, hb); fl.onclick = function () { abrirKit('prog'); }; llama();
-    barraApp(); try { guiaIOS(); } catch (e) {}
+    barraApp(); try { estiloIOS(); guiaIOS(); } catch (e) {}
     $('.kit-x', root).onclick = close;
     var bd = document.createElement('div'); bd.className = 'kit-bd'; bd.hidden = true; root.insertBefore(bd, root.firstChild); bd.onclick = close;
     $('.kit-tabs', root).onclick = function (e) { var b = e.target.closest('[data-kt]'); if (b) ir(b.getAttribute('data-kt')); };
@@ -523,6 +523,23 @@
     function cerrar() { try { localStorage.setItem('app67.ios', Date.now()); } catch (e) {} b.remove(); }
     b.querySelector('.ios-x').onclick = cerrar; b.querySelector('.ios-ok').onclick = cerrar;
     setTimeout(function () { document.body.appendChild(b); }, 3500);
+  }
+
+
+  /* ---------- diseño propio de iOS: clase, asa y arrastrar para cerrar ---------- */
+  function estiloIOS() {
+    var ua = navigator.userAgent;
+    if (!(/iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1))) return;
+    document.documentElement.classList.add('kit-ios');
+    var hd = $('.kit-head', root), sh = $('.kit-sheet', root), y0 = null, dy = 0;
+    if (!hd) return;
+    hd.insertAdjacentHTML('afterbegin', '<i class="ios-grab" aria-hidden="true"></i>');
+    hd.addEventListener('touchstart', function (e) { y0 = e.touches[0].clientY; dy = 0; sh.style.transition = 'none'; }, { passive: true });
+    hd.addEventListener('touchmove', function (e) { if (y0 == null) return; dy = Math.max(0, e.touches[0].clientY - y0); sh.style.transform = 'translateY(' + dy + 'px)'; }, { passive: true });
+    hd.addEventListener('touchend', function () {
+      if (y0 == null) return; sh.style.transition = ''; sh.style.transform = '';
+      if (dy > 90) close(); y0 = null; dy = 0;
+    });
   }
 
   function barraApp() {

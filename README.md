@@ -45,6 +45,11 @@ Se agregó un equipo de mascotas que ayudan en los tres años. Cheuscita se mant
 > **Regla del proyecto:** cada vez que alguien (con o sin Claude) cambie algo, debe dejar anotado el cambio en esta sección «Cambios», con fecha, quién lo hizo, qué archivos tocó y qué quedó pendiente. Así el resto del equipo siempre sabe qué hay de nuevo. Las entradas nuevas van arriba.
 
 
+### Cambios del 25/12/2026 (3) · Diseño exclusivo para iPhone/iPad (Brandon y Claude)
+- Con iPhone/iPad se activa `html.kit-ios` (`herramientas.js`, `style.css`): tipografía del sistema (SF), barra inferior translúcida, panel de herramientas como «sheet» de iOS con asa y arrastre hacia abajo para cerrar, título grande, listas agrupadas, interruptor verde para el recordatorio y botones de 48 px.
+- La guía de instalación se oculta mientras el panel está abierto; insignias de número con ancho uniforme.
+- Probado emulando el agente de usuario de iPhone (390×844); no en un iPhone real.
+
 ### Cambios del 25/12/2026 (2) · iPhone: guía de instalación y ajustes de diseño (Brandon y Claude)
 - iPhone (guía y diseño): en Safari de iPhone/iPad aparece una guía con los pasos «Compartir → Añadir a pantalla de inicio» (se puede cerrar y vuelve a salir a los 7 días); en Chrome de iPhone avisa que hay que abrirla en Safari. No hay `.ipa`: eso requiere Mac con Xcode y cuenta Apple Developer.
 - Ajustes iOS en `style.css`: sin zoom al escribir (inputs a 16 px), altura real de pantalla (`dvh`), zona segura del notch en modo instalado, toques sin retraso, desplazamiento suave en el Kit.

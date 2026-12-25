@@ -2617,3 +2617,44 @@ button{-webkit-user-select:none;user-select:none}
   .kit-body{padding-left:14px;padding-right:14px}
   .kit-keys button{padding:14px 4px}
 }
+
+/* ===== Diseño exclusivo de iPhone / iPad (html.kit-ios) ===== */
+html.kit-ios #kit67,html.kit-ios .kit-appbar,html.kit-ios #kitIos{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",system-ui,sans-serif;letter-spacing:-.01em}
+/* barra inferior translúcida, como las apps de iOS */
+html.kit-ios .kit-appbar{background:rgba(250,248,243,.78);-webkit-backdrop-filter:saturate(180%) blur(22px);backdrop-filter:saturate(180%) blur(22px);border-top:.5px solid rgba(60,60,67,.29)}
+html.kit-ios[data-theme=dark] .kit-appbar{background:rgba(24,26,34,.78);border-top-color:rgba(255,255,255,.14)}
+html.kit-ios .kit-appbar button{font-size:.62rem;font-weight:500;gap:3px;padding-top:7px;color:#8e8e93}
+html.kit-ios .kit-appbar button:active{color:#3f4fd9;transform:scale(.94)}
+/* panel como "sheet" de iOS: asa, esquinas grandes, título grande */
+html.kit-ios .kit-sheet{border-radius:28px 28px 0 0;border:0;box-shadow:0 -2px 40px rgba(0,0,0,.28);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+html.kit-ios .kit-head{position:relative;padding:22px 20px 8px;border-bottom:0}
+html.kit-ios .kit-head b{font-size:1.65rem;font-weight:700;letter-spacing:-.02em}
+html.kit-ios .ios-grab{position:absolute;top:8px;left:50%;width:38px;height:5px;margin-left:-19px;border-radius:3px;background:rgba(120,120,128,.4)}
+html.kit-ios .kit-x{background:rgba(120,120,128,.18);width:30px;height:30px}
+html.kit-ios .kit-tabs{border-bottom:0;padding:4px 16px 10px}
+html.kit-ios .kit-tabs button{border:0;background:rgba(120,120,128,.14);font-weight:600;padding:8px 15px}
+html.kit-ios .kit-tabs button.on{background:#3f4fd9;color:#fff}
+html.kit-ios .kit-body{background:rgba(120,120,128,.07)}
+/* listas agrupadas */
+html.kit-ios .kit-row{margin-bottom:0}
+html.kit-ios .kit-go{border:0;border-radius:0;background:var(--k-bg);padding:13px 14px;min-height:56px}
+html.kit-ios #kitRes,html.kit-ios .kit-body>.kit-row{display:block}
+html.kit-ios .kit-row:first-of-type .kit-go{border-radius:12px 12px 0 0}
+html.kit-ios .kit-row:last-of-type .kit-go{border-radius:0 0 12px 12px}
+html.kit-ios .kit-row:only-of-type .kit-go{border-radius:12px}
+html.kit-ios .kit-row+.kit-row{border-top:.5px solid rgba(60,60,67,.2)}
+html.kit-ios .kit-row{background:var(--k-bg)}
+html.kit-ios .kit-in{border:0;background:rgba(120,120,128,.14);border-radius:12px;min-height:44px}
+html.kit-ios .kit-big,html.kit-ios .kit-btns button{border-radius:14px;min-height:48px;font-weight:600}
+html.kit-ios .kit-card,html.kit-ios .pn-hero,html.kit-ios .pn-rec,html.kit-ios .kit-fo,html.kit-ios .kit-cards div{border:0;border-radius:16px;background:var(--k-bg)}
+html.kit-ios .kit-body h4{text-transform:uppercase;font-size:.72rem;letter-spacing:.04em;margin:18px 6px 6px}
+/* interruptor estilo iOS para el recordatorio */
+html.kit-ios .pn-rec input[type=checkbox]{-webkit-appearance:none;appearance:none;flex:none;width:51px;height:31px;border-radius:16px;background:rgba(120,120,128,.32);position:relative;transition:background .2s;margin:0 0 0 auto;order:2}
+html.kit-ios .pn-rec input[type=checkbox]::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,.3);transition:transform .2s}
+html.kit-ios .pn-rec input[type=checkbox]:checked{background:#34c759}
+html.kit-ios .pn-rec input[type=checkbox]:checked::after{transform:translateX(20px)}
+html.kit-ios .pn-rec label{justify-content:space-between}
+html.kit-ios #kitIos{border-radius:20px;border:0}
+html.kit-open #kitIos{display:none}
+.kit-id{min-width:2.9rem;text-align:center;box-sizing:border-box}
+html.kit-ios #kitRes{border-radius:12px;overflow:hidden}
