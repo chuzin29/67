@@ -45,6 +45,11 @@ Se agregó un equipo de mascotas que ayudan en los tres años. Cheuscita se mant
 > **Regla del proyecto:** cada vez que alguien (con o sin Claude) cambie algo, debe dejar anotado el cambio en esta sección «Cambios», con fecha, quién lo hizo, qué archivos tocó y qué quedó pendiente. Así el resto del equipo siempre sabe qué hay de nuevo. Las entradas nuevas van arriba.
 
 
+### Cambios del 24/12/2026 · Estado «Dominado» y documentación (Brandon y Claude)
+- Las tarjetas de tema muestran «Dominado» cuando el mini-examen del tema tiene 8/10 o más (`primero-ui.js`, `segundo.js`, `tercero-ui.js`, `noveno-ui.js`).
+- Se comprobó en navegador que el examen (puntos, repaso, «repetir falladas») funciona en los 4 años.
+- `CLAUDE.md` documenta ahora el kit, la PWA, el APK, la regla de commits a nombre de Brandon y los criterios de diseño.
+
 ### Cambios del 14/12/2026 (2) · Menos aspecto de «plantilla de IA» (Brandon y Claude)
 Se revisó el sitio contra la lista de señales de webs hechas con IA y se corrigió:
 - Cifras gigantes de la portada → una frase sobria; titular y textos de marketing («Aprende y domina», «Gratis y sin instalar nada») reescritos y específicos.

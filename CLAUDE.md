@@ -32,3 +32,19 @@ Examen: `{tipo:'opt',q,opciones[4],correcta,pasos[≥2]}`, `{tipo:'num',q,r,tol,
 
 ## Registro de cambios (obligatorio)
 Cada vez que cambies algo, agrega una entrada al principio de la sección «Cambios» del `README.md`: fecha, quién (persona y si fue con Claude), qué se cambió, archivos tocados y pendientes. Hazlo en el mismo commit que el cambio.
+
+## App, kit y APK (desde 12/2026)
+- **PWA**: `manifest.webmanifest` + `sw.js` + iconos en `assets/img/app/`. Al publicar cambios de assets, sube `VERSION` en `sw.js` (`p67-vN`) además de los `?v=` de `index.html`.
+- **Kit de herramientas** (`assets/js/herramientas.js`, botón en el encabezado `#kitBtn`, Ctrl+K): buscador, favoritos, progreso/racha, fórmulas, tarjetas (Leitner), reto del día, calculadora (analizador propio, sin `eval`), pomodoro, notas, copia de seguridad. Estado en `localStorage` clave `app67.v1`. Lee los datos de `window.CURSO_9|1A|2A|3A.temas`; abrir un tema = `showSection(año)` + clic en `[data-open]`.
+- **Mejoras compartidas** (`assets/js/mejoras.js`): cursor con coordenadas en gráficas, «Restablecer», navegación anterior/siguiente entre temas. Se activa solo con un `MutationObserver`; no requiere tocar cada año.
+- **APK**: `.github/workflows/apk.yml` (Capacitor en `app/`) se lanza a mano en Actions o con una etiqueta `v*`; guarda `descargas/precalculo67.apk` (lo sirve la página). No se compila aquí (sin Android SDK). iPhone: se instala desde Safari.
+- Un tema se marca «Visto» al abrirlo y «Dominado» con ≥ 8/10 en su mini-examen (`store.best['t:'+id]`).
+
+## Commits (importante)
+Siempre a nombre de Brandon: `git -c user.name=chuzin29 -c user.email=brandonespinoza562@gmail.com commit …` y `git push origin main`. Sin trailers de Claude. Los commits de bots no suman a su racha: el flujo del APK también usa su nombre.
+
+## Diseño: evitar el aspecto de «web hecha con IA»
+Sin cifras gigantes decorativas, sin etiquetas falsas («Nuevo», actividad ficticia), sin emojis como íconos, sin efecto cristal ni fundidos en todo, sin textos de marketing genérico, sin numeración decorativa, sin franjas de color repetidas. Textos concretos y verificables (p. ej. «84 temas, según el programa del MINED»). Las animaciones de la pizarra son la excepción porque explican.
+
+## Cómo probar rápido
+`python3 -m http.server 8765` y Playwright (chromium): recorrer los 4 años (`showSection`), abrir un tema (`[data-open]`), pestañas (`[data-tab]`), examen (`[data-exam-start]`, `.s2-opt`, `[data-next]`) y revisar `pageerror`. Las fuentes de Google están bloqueadas en el sandbox (error esperable).
