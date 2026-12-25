@@ -45,6 +45,11 @@ Se agregó un equipo de mascotas que ayudan en los tres años. Cheuscita se mant
 > **Regla del proyecto:** cada vez que alguien (con o sin Claude) cambie algo, debe dejar anotado el cambio en esta sección «Cambios», con fecha, quién lo hizo, qué archivos tocó y qué quedó pendiente. Así el resto del equipo siempre sabe qué hay de nuevo. Las entradas nuevas van arriba.
 
 
+### Cambios del 24/12/2026 (2) · Repaso inteligente y diseño (Brandon y Claude)
+- Kit → Mi progreso: nueva lista «Te conviene repasar» con los temas cuyo mini-examen salió por debajo de 6/10, de los 4 años (`herramientas.js`).
+- Diseño: franjas de color en el borde de fórmulas, notas y pasos → borde fino uniforme; radios de esquina menos uniformes en tarjetas y botones de navegación (`style.css`).
+- Pendiente: revisar el modo oscuro tras estos cambios y probar el Kit con progreso de 2.º, 3.er y 9.º.
+
 ### Cambios del 24/12/2026 · Estado «Dominado» y documentación (Brandon y Claude)
 - Las tarjetas de tema muestran «Dominado» cuando el mini-examen del tema tiene 8/10 o más (`primero-ui.js`, `segundo.js`, `tercero-ui.js`, `noveno-ui.js`).
 - Se comprobó en navegador que el examen (puntos, repaso, «repetir falladas») funciona en los 4 años.

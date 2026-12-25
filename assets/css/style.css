@@ -2506,3 +2506,11 @@ a.kit-apk[hidden]{display:none}
 .reveal{opacity:1!important;transform:none!important;transition:none!important}
 .hero-note{margin:22px 0 0;max-width:46ch;color:hsl(var(--muted-foreground,var(--foreground)) / .8);font-size:.95rem;line-height:1.5;border-top:1px solid hsl(var(--line));padding-top:14px}
 .kit-tabs button span{display:none}
+
+/* ===== Sin franjas de color en el borde; radios menos uniformes ===== */
+.formula,.note,.tip,.warn,.s2-step,.s2-mode,.n9-ojo,.n9-calc{border-left-width:1px}
+.s2-step{border-radius:var(--r-sm)}
+.s2-mode{border-left-color:hsl(var(--line))}
+.topic-card,.s2-topic{border-radius:10px}
+.hero-card{border-radius:6px 22px 6px 22px}
+.mj-nb{border-radius:8px}

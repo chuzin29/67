@@ -134,6 +134,18 @@
     var r = indice().filter(function (x) { return S.fav.indexOf(x.ref) >= 0; });
     return r.length ? r.map(fila).join('') : '<p class="kit-vacio">Toca ☆ en un resultado del buscador para guardar tus temas favoritos aquí.</p>';
   };
+
+  /* temas para repasar: examen del tema con menos de 6/10 (progreso guardado por cada año) */
+  function repasar() {
+    var KS = { noveno: 'c9.v1', primero: 'c1.v1', segundo: 's2.v1', tercero: 'c3.v1' }, out = [];
+    indice().forEach(function (r) {
+      var st; try { st = JSON.parse(localStorage.getItem(KS[r.año.k])) || {}; } catch (e) { st = {}; }
+      var b = st.best && st.best['t:' + r.id];
+      if (b != null && b < 6) out.push({ r: r, b: b });
+    });
+    out.sort(function (a, b) { return a.b - b.b; });
+    return out.slice(0, 6);
+  }
   V.prog = function () {
     var tot = indice().length, v = Object.keys(S.vistos).length, h = '', dias = [];
     var d = new Date();
@@ -141,6 +153,8 @@
     var mx = Math.max.apply(null, dias.map(function (a) { return a[1]; }).concat([5]));
     h += '<div class="kit-cards"><div><b>' + racha() + '</b><small>días de racha</small></div><div><b>' + v + '/' + tot + '</b><small>temas vistos</small></div><div><b>' + Math.round(S.dias[hoy()] || 0) + ' min</b><small>hoy</small></div></div>';
     h += '<h4>Esta semana</h4><div class="kit-bars">' + dias.map(function (a) { return '<div><i style="height:' + Math.max(4, Math.round(a[1] / mx * 80)) + 'px"></i><small>' + a[0] + '</small></div>'; }).join('') + '</div>';
+    var rp = repasar();
+    if (rp.length) h += '<h4>Te conviene repasar</h4>' + rp.map(function (x) { return '<div class="kit-row"><button class="kit-go" data-abrir="' + x.r.ref + '"><span class="kit-id">' + x.r.id + '</span><span><b>' + esc(x.r.t.titulo) + '</b><small>' + x.r.año.n + ' · último examen ' + x.b + '/10</small></span></button></div>'; }).join('');
     h += '<h4>Por año</h4>' + AÑOS.map(function (a) {
       var n = indice().filter(function (r) { return r.año === a; }).length, m = Object.keys(S.vistos).filter(function (k) { return k.indexOf(a.k + '|') === 0; }).length;
       return '<div class="kit-pb"><span>' + a.n + '</span><div><i style="width:' + (n ? Math.round(m / n * 100) : 0) + '%"></i></div><small>' + m + '/' + n + '</small></div>';
