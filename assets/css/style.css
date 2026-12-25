@@ -2583,3 +2583,37 @@ html.kit-app .masc-dock{bottom:calc(150px + env(safe-area-inset-bottom))!importa
 html.kit-app .masc-menu{bottom:calc(214px + env(safe-area-inset-bottom))!important}
 html.kit-app .s2-fab{bottom:calc(76px + env(safe-area-inset-bottom))}
 @media(max-width:640px){html.kit-app .masc-dock{bottom:calc(76px + env(safe-area-inset-bottom))!important}html.kit-app .masc-menu{bottom:calc(140px + env(safe-area-inset-bottom))!important}}
+
+/* ===== Errores comunes y preguntas: más calmados y legibles ===== */
+.s2-err{background:hsl(var(--surface))!important;border:1px solid hsl(var(--line))!important;border-radius:10px!important;align-items:flex-start;line-height:1.65;font-size:1.02rem}
+.s2-err svg{flex:none;width:1.5rem;height:1.5rem;padding:.3rem;border-radius:50%;background:hsl(var(--danger) / .14);color:hsl(var(--danger));margin-top:.1rem}
+.s2-errs{gap:.7rem}
+.s2-qa summary,.s2-q summary{font-size:1.05rem}
+
+/* ===== Guía de instalación en iPhone ===== */
+#kitIos{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:9100;max-width:440px;margin:0 auto;padding:16px 18px;border-radius:16px;background:#fffdf8;color:#1f2430;border:1px solid #e6e1d6;box-shadow:0 12px 40px rgba(0,0,0,.3);font-size:.92rem;line-height:1.5}
+[data-theme=dark] #kitIos{background:#1b1e27;color:#eceef5;border-color:#313646}
+#kitIos h4{margin:0 24px 8px 0;font-size:1rem}#kitIos ol{margin:0 0 10px;padding-left:1.2rem}#kitIos svg{vertical-align:-3px}
+#kitIos .ios-x{position:absolute;top:8px;right:8px;border:0;background:none;color:inherit;font-size:16px;width:32px;height:32px;cursor:pointer}
+#kitIos .ios-ok{border:0;background:#3f4fd9;color:#fff;border-radius:10px;padding:8px 16px;font:inherit;cursor:pointer}
+
+/* ===== Ajustes para iPhone / iPad (Safari y app instalada) ===== */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+button,[role=button],a,summary,.s2-opt{touch-action:manipulation}
+button{-webkit-user-select:none;user-select:none}
+.kit-sheet{height:min(86vh,720px)}
+@supports(height:1dvh){.kit-sheet,html.kit-app .kit-sheet{height:min(86dvh,720px)}}
+.kit-body,.kit-tabs{-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+@supports(-webkit-touch-callout:none){
+  input,select,textarea,.kit-in{font-size:16px!important} /* evita el zoom automático de iOS al escribir */
+}
+@media(display-mode:standalone){
+  .announce{padding-top:env(safe-area-inset-top)}
+  .topbar{padding-top:env(safe-area-inset-top)}
+  body{overscroll-behavior-y:none}
+}
+@media(max-width:560px){
+  .kit-tabs button{padding:8px 14px;font-size:.9rem}
+  .kit-body{padding-left:14px;padding-right:14px}
+  .kit-keys button{padding:14px 4px}
+}

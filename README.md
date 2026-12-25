@@ -45,6 +45,12 @@ Se agregó un equipo de mascotas que ayudan en los tres años. Cheuscita se mant
 > **Regla del proyecto:** cada vez que alguien (con o sin Claude) cambie algo, debe dejar anotado el cambio en esta sección «Cambios», con fecha, quién lo hizo, qué archivos tocó y qué quedó pendiente. Así el resto del equipo siempre sabe qué hay de nuevo. Las entradas nuevas van arriba.
 
 
+### Cambios del 25/12/2026 (2) · iPhone: guía de instalación y ajustes de diseño (Brandon y Claude)
+- iPhone (guía y diseño): en Safari de iPhone/iPad aparece una guía con los pasos «Compartir → Añadir a pantalla de inicio» (se puede cerrar y vuelve a salir a los 7 días); en Chrome de iPhone avisa que hay que abrirla en Safari. No hay `.ipa`: eso requiere Mac con Xcode y cuenta Apple Developer.
+- Ajustes iOS en `style.css`: sin zoom al escribir (inputs a 16 px), altura real de pantalla (`dvh`), zona segura del notch en modo instalado, toques sin retraso, desplazamiento suave en el Kit.
+- Pestaña Errores y uso: tarjetas neutras con ícono de aviso en círculo (antes fondo rojo completo).
+- Probado con el agente de usuario de iPhone en el navegador de la sesión; no en un iPhone real.
+
 ### Cambios del 25/12/2026 · Modo app: botones flotantes sobre la barra inferior (Brandon y Claude)
 - Con la barra inferior de la app, la cotorra, el botón «Ayuda», los avisos y el botón de temas se suben para no quedar tapados (`style.css`, solo con `html.kit-app`). Probado en celular (390 px).
 - Pendiente: rediseñar las pestañas Preguntas y Errores y revisar el modo oscuro de las vistas de cada año.

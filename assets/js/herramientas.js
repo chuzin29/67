@@ -176,7 +176,7 @@
     var fl = document.createElement('button'); fl.type = 'button'; fl.id = 'kitFlame'; fl.className = 'icon-btn kit-flame'; fl.setAttribute('aria-label', 'Mi panel y racha');
     fl.innerHTML = '<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M12 2c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-6 1-9z" fill="currentColor"/></svg><b>0</b>';
     hb.parentNode.insertBefore(fl, hb); fl.onclick = function () { abrirKit('prog'); }; llama();
-    barraApp();
+    barraApp(); try { guiaIOS(); } catch (e) {}
     $('.kit-x', root).onclick = close;
     var bd = document.createElement('div'); bd.className = 'kit-bd'; bd.hidden = true; root.insertBefore(bd, root.firstChild); bd.onclick = close;
     $('.kit-tabs', root).onclick = function (e) { var b = e.target.closest('[data-kt]'); if (b) ir(b.getAttribute('data-kt')); };
@@ -405,7 +405,7 @@
   window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); pwaEv = e; });
   V.ajus = function () {
     var inst = window.matchMedia('(display-mode: standalone)').matches;
-    return '<div class="kit-set"><p>' + (inst ? 'Estás usando la app instalada.' : (/iphone|ipad|ipod/i.test(navigator.userAgent) ? '<b>En iPhone/iPad:</b> abre esta página en <b>Safari</b>, toca el botón Compartir (⬆️) y elige <b>«Añadir a pantalla de inicio»</b>. Luego pulsa «Descargar todo para usar sin internet» aquí abajo.' : pwaEv ? '<button class="kit-big" data-aj="inst">Instalar la app</button>' : 'Para instalar: menú del navegador → «Instalar app» / «Añadir a pantalla de inicio».')) + '</p>' +
+    return '<div class="kit-set"><p>' + (inst ? 'Estás usando la app instalada.' : (/iphone|ipad|ipod/i.test(navigator.userAgent) ? '<b>En iPhone/iPad:</b> abre esta página en <b>Safari</b> (no en Chrome), toca el botón Compartir (⬆️) y elige <b>«Añadir a pantalla de inicio»</b>. Luego pulsa «Descargar todo para usar sin internet» aquí abajo.' : pwaEv ? '<button class="kit-big" data-aj="inst">Instalar la app</button>' : 'Para instalar: menú del navegador → «Instalar app» / «Añadir a pantalla de inicio».')) + '</p>' +
       '<p id="kitOff">Modo sin conexión: ' + ('serviceWorker' in navigator ? 'comprobando…' : 'no disponible en este navegador') + '</p>' +
       '<a class="kit-big kit-apk" id="kitApk" href="descargas/precalculo67.apk" download hidden>Descargar la app para Android (APK)</a>' +
       '<button class="kit-big" data-aj="cache">Descargar todo para usar sin internet</button>' +
@@ -504,6 +504,25 @@
       var b = e.target.closest('[data-kh]'); if (!b) return;
       if (b.getAttribute('data-kh') === 'abrir') abrir(b.getAttribute('data-ref')); else abrirKit(b.getAttribute('data-t'));
     });
+  }
+
+
+  /* ---------- guía de instalación en iPhone/iPad ---------- */
+  function guiaIOS() {
+    var ua = navigator.userAgent, esIOS = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    var app = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone;
+    if (!esIOS || app || document.getElementById('kitIos')) return;
+    var ult = 0; try { ult = +localStorage.getItem('app67.ios') || 0; } catch (e) {}
+    if (Date.now() - ult < 7 * 864e5) return;
+    var otro = /crios|fxios|edgios|opios/i.test(ua), b = document.createElement('div');
+    b.id = 'kitIos'; b.setAttribute('role', 'dialog'); b.setAttribute('aria-label', 'Instalar la app en iPhone');
+    b.innerHTML = '<button class="ios-x" aria-label="Cerrar">✕</button><h4>Instala Precálculo 67 en tu ' + (/ipad/i.test(ua) ? 'iPad' : 'iPhone') + '</h4>' +
+      (otro ? '<p><b>Ábrela en Safari</b>: Chrome y otros navegadores de iPhone no pueden instalar apps. Copia esta dirección y ábrela en Safari.</p>' :
+      '<ol><li>Toca <b>Compartir</b> <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="botón Compartir"><path d="M12 3v12M8 7l4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg> abajo en Safari.</li><li>Elige <b>«Añadir a pantalla de inicio»</b>.</li><li>Abre la app desde el ícono y pulsa «Descargar todo» en Herramientas → App para usarla sin internet.</li></ol>') +
+      '<button class="ios-ok">Entendido</button>';
+    function cerrar() { try { localStorage.setItem('app67.ios', Date.now()); } catch (e) {} b.remove(); }
+    b.querySelector('.ios-x').onclick = cerrar; b.querySelector('.ios-ok').onclick = cerrar;
+    setTimeout(function () { document.body.appendChild(b); }, 3500);
   }
 
   function barraApp() {
