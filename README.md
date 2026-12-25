@@ -45,6 +45,12 @@ Se agregó un equipo de mascotas que ayudan en los tres años. Cheuscita se mant
 > **Regla del proyecto:** cada vez que alguien (con o sin Claude) cambie algo, debe dejar anotado el cambio en esta sección «Cambios», con fecha, quién lo hizo, qué archivos tocó y qué quedó pendiente. Así el resto del equipo siempre sabe qué hay de nuevo. Las entradas nuevas van arriba.
 
 
+### Cambios del 24/12/2026 (3) · Arreglos del Kit de herramientas (Brandon y Claude)
+- La pestaña activa se desplaza a la vista (antes quedaba cortada en la fila de pestañas).
+- El panel se cierra al tocar fuera (fondo atenuado) además de la ✕ y Esc.
+- Buscador: las coincidencias solo en el cuerpo del tema se limitan a 5 y van después de las de título/resumen.
+- Se quitaron símbolos sueltos de los botones del pomodoro. Archivos: `herramientas.js`, `style.css`, `index.html`.
+
 ### Cambios del 24/12/2026 (2) · Repaso inteligente y diseño (Brandon y Claude)
 - Kit → Mi progreso: nueva lista «Te conviene repasar» con los temas cuyo mini-examen salió por debajo de 6/10, de los 4 años (`herramientas.js`).
 - Diseño: franjas de color en el borde de fórmulas, notas y pasos → borde fino uniforme; radios de esquina menos uniformes en tarjetas y botones de navegación (`style.css`).

@@ -2514,3 +2514,5 @@ a.kit-apk[hidden]{display:none}
 .topic-card,.s2-topic{border-radius:10px}
 .hero-card{border-radius:6px 22px 6px 22px}
 .mj-nb{border-radius:8px}
+.kit-bd{position:fixed;inset:0;background:rgba(15,18,30,.35);z-index:-1}
+.kit-bd[hidden]{display:none}
