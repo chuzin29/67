@@ -45,6 +45,12 @@ Se agregó un equipo de mascotas que ayudan en los tres años. Cheuscita se mant
 > **Regla del proyecto:** cada vez que alguien (con o sin Claude) cambie algo, debe dejar anotado el cambio en esta sección «Cambios», con fecha, quién lo hizo, qué archivos tocó y qué quedó pendiente. Así el resto del equipo siempre sabe qué hay de nuevo. Las entradas nuevas van arriba.
 
 
+### Cambios del 24/12/2026 (4) · Rediseño de ejercicios y ejemplos (Brandon y Claude)
+- Tarjeta de ejercicio: número en bloque oscuro, nivel (fácil/intermedio/difícil) con color propio también en modo oscuro, enunciado más grande (1,28 rem), botón «Dominado» en verde al marcarlo.
+- El panel «¿Necesitas ayuda? Toca a un compañero» (ocupaba media pantalla en cada ejercicio) pasó a una sola fila compacta de chips con avatar y nombre; texto ahora «Ayuda de los compañeros» (`mascotas.js`, `style.css`).
+- Probado en 3.er año (escritorio, claro) y 1.er año (celular, oscuro). Falta revisar 2.º y 9.º.
+- Pendiente: rediseñar la pestaña Ejemplos y la de Preguntas/Errores con el mismo estilo.
+
 ### Cambios del 24/12/2026 (3) · Arreglos del Kit de herramientas (Brandon y Claude)
 - La pestaña activa se desplaza a la vista (antes quedaba cortada en la fila de pestañas).
 - El panel se cierra al tocar fuera (fondo atenuado) además de la ✕ y Esc.

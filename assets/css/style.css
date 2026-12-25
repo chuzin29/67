@@ -2516,3 +2516,27 @@ a.kit-apk[hidden]{display:none}
 .mj-nb{border-radius:8px}
 .kit-bd{position:fixed;inset:0;background:rgba(15,18,30,.35);z-index:-1}
 .kit-bd[hidden]{display:none}
+
+/* ===== Ejercicios y ejemplos: rediseño ===== */
+.s2-prob{padding:1.5rem 1.6rem 1.3rem;border-radius:12px;transition:box-shadow .2s,border-color .2s}
+.s2-prob:hover{box-shadow:0 10px 28px -16px hsl(var(--foreground) / .35)}
+.s2-prob-top{display:flex;align-items:center;gap:.6rem;margin-bottom:.9rem}
+.s2-prob-top .btn{margin-left:auto}
+.s2-num{display:inline-grid;place-items:center;min-width:2rem;height:2rem;padding:0 .5rem;border-radius:8px;background:hsl(var(--foreground));color:hsl(var(--background));font-weight:700;font-size:.95rem}
+.s2-lvl{font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:.2rem .6rem;border-radius:999px;background:transparent;border:1.5px solid currentColor}
+.s2-lvl.facil{color:hsl(150 55% 32%)}.s2-lvl.intermedio{color:hsl(32 85% 38%)}.s2-lvl.dificil{color:hsl(2 65% 45%)}
+[data-theme=dark] .s2-lvl.facil{color:hsl(150 55% 62%)}[data-theme=dark] .s2-lvl.intermedio{color:hsl(36 90% 62%)}[data-theme=dark] .s2-lvl.dificil{color:hsl(4 85% 68%)}
+.s2-stmt{font-size:1.28rem;line-height:1.65;margin:.2rem 0 1.1rem;max-width:62ch}
+.s2-prob [data-done][aria-pressed=true]{background:hsl(150 55% 32%);color:#fff;border-color:transparent}
+/* Ayuda de las mascotas: una sola fila discreta (antes ocupaba media pantalla en cada ejercicio) */
+.masc-bar{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;padding:0!important;margin:0 0 .9rem!important;background:none!important;border:0!important;box-shadow:none!important}
+.masc-titulo{font-size:.78rem!important;font-weight:600;color:hsl(var(--muted-foreground,var(--foreground)) / .75);margin:0 .3rem 0 0!important}
+.masc-btn{padding:.22rem .7rem .22rem .25rem!important;gap:.4rem!important;border-radius:999px!important;min-height:0!important}
+.masc-btn img{width:26px!important;height:26px!important}
+.masc-btn small{display:none!important}
+.masc-btn b{font-size:.8rem!important;font-weight:600}
+.masc-btn:hover small,.masc-btn:focus-visible small{display:none!important}
+@media(max-width:560px){.s2-prob{padding:1.1rem 1rem}.s2-stmt{font-size:1.15rem}.masc-titulo{flex-basis:100%}}
+.masc-btn{display:inline-flex!important;align-items:center}
+.masc-btn img{margin:0!important;position:static!important;flex:none;transform:none!important}
+.masc-btn span{display:inline-flex;align-items:center}

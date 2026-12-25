@@ -212,7 +212,7 @@
     var b = el('div', 'masc-bar'), panel = el('div', 'masc-panel');
     panel.hidden = true; panel.setAttribute('aria-live', 'polite');
     b.setAttribute('role', 'group'); b.setAttribute('aria-label', 'Ayuda de las mascotas');
-    b.appendChild(el('strong', 'masc-titulo', '🐾 ¿Necesitas ayuda? Toca a un compañero'));
+    b.appendChild(el('strong', 'masc-titulo', 'Ayuda de los compañeros'));
     keys.forEach(function (k) {
       var x = el('button', 'masc-btn', '<img src="' + img(k) + '" alt=""><span><b>' + PETS[k].n + '</b><small>' + PETS[k].boton + '</small></span>');
       x.type = 'button'; x.setAttribute('data-pet', k);
