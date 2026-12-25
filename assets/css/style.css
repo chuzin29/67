@@ -2574,3 +2574,12 @@ html.kit-app .kit-sheet{height:min(86vh,720px)}
 .pn-rec>div{display:flex;gap:8px;align-items:center}.pn-rec .kit-in{width:auto;margin:0}
 .kit-flame svg{fill:currentColor!important;stroke:none!important;width:17px;height:17px;flex:none;display:block}
 .pn-flame svg{width:56px;height:56px;fill:currentColor}
+
+/* En modo app, los botones flotantes quedan por encima de la barra inferior */
+html.kit-app .mascota{bottom:calc(76px + env(safe-area-inset-bottom))!important}
+html.kit-app .bubble{bottom:calc(152px + env(safe-area-inset-bottom))!important}
+html.kit-app .toast{bottom:calc(84px + env(safe-area-inset-bottom))!important}
+html.kit-app .masc-dock{bottom:calc(150px + env(safe-area-inset-bottom))!important}
+html.kit-app .masc-menu{bottom:calc(214px + env(safe-area-inset-bottom))!important}
+html.kit-app .s2-fab{bottom:calc(76px + env(safe-area-inset-bottom))}
+@media(max-width:640px){html.kit-app .masc-dock{bottom:calc(76px + env(safe-area-inset-bottom))!important}html.kit-app .masc-menu{bottom:calc(140px + env(safe-area-inset-bottom))!important}}

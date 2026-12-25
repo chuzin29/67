@@ -45,6 +45,10 @@ Se agregó un equipo de mascotas que ayudan en los tres años. Cheuscita se mant
 > **Regla del proyecto:** cada vez que alguien (con o sin Claude) cambie algo, debe dejar anotado el cambio en esta sección «Cambios», con fecha, quién lo hizo, qué archivos tocó y qué quedó pendiente. Así el resto del equipo siempre sabe qué hay de nuevo. Las entradas nuevas van arriba.
 
 
+### Cambios del 25/12/2026 · Modo app: botones flotantes sobre la barra inferior (Brandon y Claude)
+- Con la barra inferior de la app, la cotorra, el botón «Ayuda», los avisos y el botón de temas se suben para no quedar tapados (`style.css`, solo con `html.kit-app`). Probado en celular (390 px).
+- Pendiente: rediseñar las pestañas Preguntas y Errores y revisar el modo oscuro de las vistas de cada año.
+
 ### Cambios del 24/12/2026 (5) · Mi panel, racha real, recordatorios y barra de app (Brandon y Claude)
 - **Racha nueva**: un día cuenta si llegas a la meta diaria (5, 10 o 20 min; se elige en el panel). Cada 7 días seguidos ganas un escudo (máx. 2) que perdona un día. Se calcula mejor racha, días activos y escudos. Se guarda en el dispositivo (`localStorage`, clave `app67.v1`) y entra en la copia de seguridad.
 - **Mi panel** (Kit → «Mi panel», botón de llama con la racha en el encabezado): tarjeta de racha con meta de hoy, calendario de 15 semanas, temas vistos/dominados, ejercicios hechos, tiempo total, 12 logros, temas a repasar y progreso por año.
