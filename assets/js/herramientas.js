@@ -157,7 +157,7 @@
   var root, body, tabActual = 'buscar';
   var TABS = [
     ['buscar', '', 'Buscar'], ['fav', '', 'Favoritos'], ['prog', '', 'Mi panel'], ['form', '', 'Fórmulas'],
-    ['tarj', '', 'Tarjetas'], ['reto', '', 'Reto del día'], ['calc', '', 'Calculadora'], ['pomo', '', 'Pomodoro'],
+    ['tarj', '', 'Tarjetas'], ['reto', '', 'Reto del día'], ['sim', '', 'Simulacro'], ['calc', '', 'Calculadora'], ['pomo', '', 'Pomodoro'],
     ['notas', '', 'Notas'], ['ajus', '', 'App']
   ];
   function construir() {
@@ -234,6 +234,16 @@
     return r.length ? r.map(fila).join('') : '<p class="kit-vacio">Toca ☆ en un resultado del buscador para guardar tus temas favoritos aquí.</p>';
   };
 
+
+  function imprimir(k) {
+    var a = AÑOS.filter(function (x) { return x.k === k; })[0], rs = indice().filter(function (r) { return r.año === a; });
+    var h = '<!doctype html><meta charset="utf-8"><title>Fórmulas · ' + a.n + '</title><style>body{font:13px/1.45 Georgia,serif;margin:18mm;color:#111}h1{font:700 20px sans-serif;margin:0 0 4px}p.s{margin:0 0 14px;color:#555;font:12px sans-serif}h2{font:700 13px sans-serif;margin:14px 0 4px;border-bottom:1px solid #999}.f{break-inside:avoid;margin:3px 0}.f b{font:600 11px sans-serif;color:#444;margin-right:6px}.math{font-style:italic}.c{columns:2;column-gap:10mm}</style><h1>Hoja de fórmulas · ' + a.n + '</h1><p class="s">Precálculo 67 · basado en el programa de estudio del MINED</p><div class="c">';
+    rs.forEach(function (r) { var f = r.t.formulas || []; if (!f.length) return; h += '<h2>' + r.id + ' ' + esc(r.t.titulo) + '</h2>' + f.map(function (x) { return '<div class="f"><b>' + esc(x.label) + '</b>' + x.html + '</div>'; }).join(''); });
+    h += '</div>';
+    var w = window.open('', '_blank'); if (!w) { alert('El navegador bloqueó la ventana. Permite ventanas emergentes para imprimir.'); return; }
+    w.document.open(); w.document.write(h); w.document.close(); setTimeout(function () { try { w.focus(); w.print(); } catch (e) {} }, 400);
+  }
+
   /* temas para repasar: examen del tema con menos de 6/10 (progreso guardado por cada año) */
   function repasar() {
     var KS = { noveno: 'c9.v1', primero: 'c1.v1', segundo: 's2.v1', tercero: 'c3.v1' }, out = [];
@@ -281,7 +291,7 @@
     h += '<p class="kit-hint">Tu progreso se guarda en este dispositivo. Para pasarlo a otro, usa «Guardar copia de mi progreso» en la pestaña App.</p>';
     return h;
   };
-  V.form = function () { return '<input class="kit-in" id="kitF" type="search" placeholder="Filtra fórmulas (ej. pendiente, seno, derivada)…"><div id="kitFR"></div>'; };
+  V.form = function () { return '<input class="kit-in" id="kitF" type="search" placeholder="Filtra fórmulas (ej. pendiente, seno, derivada)…"><p class="kit-hint pn-ayuda">Imprimir o guardar en PDF la hoja de fórmulas: ' + AÑOS.map(function (a) { return '<button class="kit-mini" data-print="' + a.k + '">' + a.n + '</button>'; }).join(' ') + '</p><div id="kitFR"></div>'; };
   VI.form = function () { fórmulas(''); };
   function fórmulas(q) {
     var ps = norm(q).split(/\s+/).filter(Boolean), h = '', n = 0;
@@ -326,6 +336,76 @@
       '<div id="kitSol" hidden>' + (window.Pizarra && Pizarra.auto ? Pizarra.auto({ titulo: 'Solución paso a paso', enunciado: x.e.enunciado, pasos: x.e.pasos, respuesta: x.e.respuesta }) : '<ol>' + x.e.pasos.map(function (p) { return '<li>' + p + '</li>'; }).join('') + '</ol><p><b>Respuesta:</b> ' + x.e.respuesta + '</p>') + '</div>' +
       '<div class="kit-btns"><button data-reto="ver">Ver solución</button><button data-reto="ok"' + (hecho ? ' disabled' : '') + '>' + (hecho ? 'Reto cumplido' : 'Lo resolví') + '</button></div>';
   };
+
+
+  /* ---------- Simulacro: examen mixto con cronómetro ---------- */
+  var sim = null;
+  function num(t) {
+    t = String(t).replace(/−/g, '-').replace(/,/g, '.').replace(/\s+/g, '').replace(/√\(?([\d.]+)\)?/g, function (m, a) { return Math.sqrt(+a); });
+    var f = /^(-?[\d.]+)\/(-?[\d.]+)$/.exec(t); if (f) return +f[1] / +f[2];
+    return parseFloat(t);
+  }
+  function lista(t) { t = String(t).replace(/[a-zA-Z]+\s*=/g, '').replace(/[()\[\]{}]/g, ''); return (t.indexOf(';') >= 0 ? t.split(';') : t.split(/,|\s+/)).map(function (x) { return x.trim(); }).filter(Boolean).map(num).filter(function (x) { return !isNaN(x); }); }
+  function esOk(q, raw) {
+    var tol = q.tol || 0.01, a;
+    if (q.tipo === 'opt') return +raw === q.correcta;
+    if (q.tipo === 'num') { a = num(raw); return isFinite(a) && Math.abs(a - q.r) <= tol; }
+    a = lista(raw); if (a.length !== q.r.length) return false;
+    if (q.tipo === 'par') return Math.abs(a[0] - q.r[0]) <= tol && Math.abs(a[1] - q.r[1]) <= tol;
+    var x = a.slice().sort(function (m, n) { return m - n; }), y = q.r.slice().sort(function (m, n) { return m - n; });
+    return y.every(function (v, i) { return Math.abs(x[i] - v) <= tol; });
+  }
+  function rf(n) { return (Math.round(n * 1000) / 1000).toString().replace('-', '−').replace('.', ','); }
+  function respCorrecta(q) { return q.tipo === 'opt' ? q.opciones[q.correcta] : q.tipo === 'num' ? rf(q.r) : q.tipo === 'par' ? '(' + rf(q.r[0]) + ' ; ' + rf(q.r[1]) + ')' : q.r.map(rf).join(' ; '); }
+  V.sim = function () {
+    if (sim && !sim.fin) return simPregunta();
+    if (sim && sim.fin) return simResultado();
+    return '<p class="kit-sub">Un examen mixto con preguntas de los temas que elijas, cronometrado, para practicar como en un parcial.</p>' +
+      '<h4>Años</h4><div class="sim-opts">' + AÑOS.map(function (a) { return '<label><input type="checkbox" class="simY" value="' + a.k + '" checked> ' + a.n + '</label>'; }).join('') + '</div>' +
+      '<h4>Preguntas</h4><div class="sim-opts">' + [10, 15, 20].map(function (n) { return '<label><input type="radio" name="simN" value="' + n + '"' + (n === 10 ? ' checked' : '') + '> ' + n + '</label>'; }).join('') + '</div>' +
+      '<div class="kit-btns"><button data-sim="start">Empezar simulacro</button></div>';
+  };
+  function simPregunta() {
+    var q = sim.qs[sim.i], h = '<div class="sim-top"><span>Pregunta ' + (sim.i + 1) + ' de ' + sim.qs.length + '</span><span id="simT"></span></div><div class="pn-bar"><i style="width:' + Math.round(sim.i / sim.qs.length * 100) + '%"></i></div>';
+    h += '<small class="kit-sub">' + q._r.año.n + ' · ' + q._r.id + ' ' + esc(q._r.t.titulo) + '</small><div class="kit-card static"><div class="kit-q">' + q.q + '</div></div>';
+    if (sim.resp) {
+      h += '<div class="sim-fb ' + (sim.resp.ok ? 'ok' : 'no') + '"><b>' + (sim.resp.ok ? 'Correcto' : 'Incorrecto') + '</b>' + (sim.resp.ok ? '' : '<p>Respuesta: ' + respCorrecta(q) + '</p>') + '</div>' +
+        '<details class="sim-pasos"><summary>Ver los pasos</summary><ol>' + (q.pasos || []).map(function (p) { return '<li>' + p + '</li>'; }).join('') + '</ol></details>' +
+        '<div class="kit-btns"><button data-sim="next">' + (sim.i + 1 >= sim.qs.length ? 'Ver resultado' : 'Siguiente') + '</button></div>';
+    } else if (q.tipo === 'opt') {
+      h += '<div class="sim-ops">' + q.opciones.map(function (o, i) { return '<button data-sim="ans" data-v="' + i + '">' + o + '</button>'; }).join('') + '</div>';
+    } else {
+      h += '<input class="kit-in" id="simIn" placeholder="' + (q.tipo === 'num' ? 'Tu respuesta (número o fracción a/b)' : 'Separa con ; (ej. 2 ; −3)') + '" autocomplete="off"><div class="kit-btns"><button data-sim="ans">Comprobar</button></div>';
+    }
+    return h;
+  }
+  function simResultado() {
+    var ok = sim.res.filter(Boolean).length, n = sim.qs.length, seg = Math.round((sim.t1 - sim.t0) / 1000), por = {};
+    sim.qs.forEach(function (q, i) { var k = q._r.ref; por[k] = por[k] || { r: q._r, ok: 0, n: 0 }; por[k].n++; if (sim.res[i]) por[k].ok++; });
+    var flojos = Object.keys(por).map(function (k) { return por[k]; }).filter(function (x) { return x.ok < x.n; }).sort(function (a, b) { return a.ok / a.n - b.ok / b.n; });
+    marcarDia(Math.max(3, seg / 60));
+    return '<div class="pn-hero ok"><div class="txt"><h3>' + ok + ' de ' + n + ' · ' + Math.round(ok / n * 100) + '%</h3><p>Tiempo: ' + Math.floor(seg / 60) + ':' + ('0' + seg % 60).slice(-2) + '</p></div></div>' +
+      (flojos.length ? '<h4>Para repasar</h4>' + flojos.slice(0, 6).map(function (x) { return '<div class="kit-row"><button class="kit-go" data-abrir="' + x.r.ref + '"><span class="kit-id">' + x.r.id + '</span><span><b>' + esc(x.r.t.titulo) + '</b><small>' + x.r.año.n + ' · acertaste ' + x.ok + ' de ' + x.n + '</small></span></button></div>'; }).join('') : '<p class="kit-vacio">¡Sin errores! Prueba con más preguntas.</p>') +
+      '<div class="kit-btns"><button data-sim="again">Nuevo simulacro</button></div>';
+  }
+  function simTick() { var e = $('#simT', root); if (e && sim && !sim.fin) { var t = Math.round((Date.now() - sim.t0) / 1000); e.textContent = Math.floor(t / 60) + ':' + ('0' + t % 60).slice(-2); } }
+  setInterval(simTick, 1000);
+  function simClic(b) {
+    var a = b.getAttribute('data-sim');
+    if (a === 'start') {
+      var ys = [].map.call(body.querySelectorAll('.simY:checked'), function (x) { return x.value; }), n = +(body.querySelector('[name=simN]:checked') || { value: 10 }).value, pool = [];
+      indice().forEach(function (r) { if (ys.indexOf(r.año.k) >= 0) (r.t.examen || []).forEach(function (q) { pool.push(Object.assign({ _r: r }, q)); }); });
+      if (!pool.length) return;
+      for (var i = pool.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = pool[i]; pool[i] = pool[j]; pool[j] = t; }
+      sim = { qs: pool.slice(0, n), i: 0, res: [], t0: Date.now(), resp: null, fin: false };
+    } else if (a === 'ans') {
+      var q = sim.qs[sim.i], raw = q.tipo === 'opt' ? b.getAttribute('data-v') : ($('#simIn', body) || {}).value;
+      if (q.tipo !== 'opt' && !String(raw || '').trim()) return;
+      var ok = esOk(q, raw); sim.res[sim.i] = ok; sim.resp = { ok: ok }; marcarDia(1);
+    } else if (a === 'next') { sim.resp = null; sim.i++; if (sim.i >= sim.qs.length) { sim.fin = true; sim.t1 = Date.now(); } }
+    else if (a === 'again') sim = null;
+    ir('sim');
+  }
 
   /* calculadora científica (analizador propio, sin eval) */
   var grados = true, mem = 0;
@@ -454,6 +534,8 @@
       else { clearInterval(pm.id); pm.run = false; pm.foco = !pm.foco; pm.t = (pm.foco ? 25 : 5) * 60; }
       return ir('pomo');
     }
+    if ((b = t.closest('[data-sim]'))) return simClic(b);
+    if ((b = t.closest('[data-print]'))) return imprimir(b.getAttribute('data-print'));
     if ((b = t.closest('[data-rec]'))) { if (S.rec && S.rec.on) mostrarAviso(); else activarAviso(true, ($('#recHora', root) || {}).value); return; }
     if ((b = t.closest('[data-meta]'))) { S.meta = +b.getAttribute('data-meta'); guardar(); llama(); return ir('prog'); }
     if ((b = t.closest('[data-aj]'))) return ajustes(b.getAttribute('data-aj'));
@@ -558,5 +640,5 @@
   document.addEventListener('visibilitychange', function () { if (!document.hidden) chequearAviso(); });
   function init() { construir(); setTimeout(function () { try { cfgSync(); chequearAviso(); programarNativo(); } catch (e) {} }, 1500); try { portada(); } catch (e) {} }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
-  window.Kit67 = { abrir: abrirKit };
+  window.Kit67 = { abrir: abrirKit, _ok: esOk, _fmt: respCorrecta };
 })();

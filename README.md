@@ -45,6 +45,11 @@ Se agregó un equipo de mascotas que ayudan en los tres años. Cheuscita se mant
 > **Regla del proyecto:** cada vez que alguien (con o sin Claude) cambie algo, debe dejar anotado el cambio en esta sección «Cambios», con fecha, quién lo hizo, qué archivos tocó y qué quedó pendiente. Así el resto del equipo siempre sabe qué hay de nuevo. Las entradas nuevas van arriba.
 
 
+### Cambios del 26/12/2026 · Simulacro y hoja de fórmulas imprimible (Brandon y Claude)
+- **Simulacro** (Kit → Simulacro): examen mixto de 10, 15 o 20 preguntas tomadas de los años que elijas, con cronómetro, corrección inmediata con pasos, resultado con porcentaje y lista de temas a repasar por donde fallaste. Usa el banco de 840 preguntas de examen; el corrector acepta números, fracciones a/b, raíces, pares y listas (se comprobó que acepta la respuesta correcta de las 840).
+- **Hoja de fórmulas** (Kit → Fórmulas): botones por año que abren una hoja a dos columnas lista para imprimir o guardar en PDF.
+- Archivos: `herramientas.js`, `style.css`, `index.html`. Pendiente: probar la impresión en un celular real (requiere permitir ventanas emergentes).
+
 ### Cambios del 25/12/2026 (4) · Arreglo: menú de hamburguesa fuera de pantalla en Android (Brandon y Claude)
 - Causa: los botones nuevos de la llama y de herramientas ensanchaban el encabezado y el menú quedaba fuera de pantalla (a 360 px terminaba en 383 px). Ahora el encabezado se ajusta: botones de 38 px, el nombre «Precálculo» se recorta o se oculta en pantallas muy angostas, y en ≤430 px el botón de herramientas se oculta (se abre desde la llama → Mi panel, o desde la barra inferior de la app).
 - Verificado a 320, 360, 375 y 412 px: el menú queda dentro de la pantalla y abre. Archivos: `style.css`, `index.html`.

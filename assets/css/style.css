@@ -2670,3 +2670,10 @@ html.kit-ios #kitRes{border-radius:12px;overflow:hidden}
   .topbar-actions{gap:5px}
 }
 @media(max-width:340px){.topbar .brand-text{display:none}}
+
+/* ===== Simulacro ===== */
+.sim-opts{display:flex;flex-wrap:wrap;gap:8px 16px}.sim-opts label{display:flex;gap:6px;align-items:center}
+.sim-top{display:flex;justify-content:space-between;font-weight:600;margin-bottom:6px}
+.sim-ops{display:grid;gap:8px;margin:10px 0}.sim-ops button{text-align:left;padding:12px 14px;border:1px solid var(--k-bd);background:var(--k-soft);color:var(--k-fg);border-radius:12px;font:inherit;cursor:pointer}.sim-ops button:hover{border-color:var(--k-ac)}
+.sim-fb{padding:10px 14px;border-radius:12px;margin:10px 0}.sim-fb.ok{background:rgba(31,157,85,.15)}.sim-fb.no{background:rgba(220,60,60,.14)}.sim-fb p{margin:4px 0 0}
+.sim-pasos{margin:6px 0}.sim-pasos ol{padding-left:1.2rem}
