@@ -10,27 +10,30 @@
   var PETS = {
     pugsito: { n: 'Pugsito', rol: 'Constructor', v: 'ladra', boton: 'Construir por pasos',
       que: 'Arma la solución bloque por bloque: un paso cada vez, para que sigas tú.',
-      frases: ['¡Guau! Primero los cimientos.', 'Paso firme, resultado firme. ¡Guau!', 'Revisa cada bloque antes de poner otro.'] },
+      frases: ['¡Guau! Primero los cimientos.', 'Paso firme, resultado firme. ¡Guau!', 'Revisa cada bloque antes de poner otro.', 'Un buen constructor mide dos veces. ¡Guau!', 'No hay prisa: un ladrillo bien puesto vale más que diez torcidos.', 'Si el paso anterior está firme, el siguiente sale solo.', 'Cuéntame en voz alta qué estás haciendo; así se te ordena la cabeza.', '¡Guau guau! Casi llegas al techo.'] },
     rockytos: { n: 'Rockytos', rol: 'Bomberos', v: 'maullan', boton: 'Rescate', plural: true,
       que: 'Te rescatan si te atascas: errores a evitar y, en el examen, apagan opciones incorrectas.',
-      frases: ['¡Miau miau! Al rescate.', '¿Se quema el cerebro? Respira y relee.', 'Un error se apaga revisando los signos.'] },
+      frases: ['¡Miau miau! Al rescate.', '¿Se quema el cerebro? Respira y relee.', 'Un error se apaga revisando los signos.', 'La mayoría de los incendios empiezan con un signo menos olvidado.', 'Respira, lee el enunciado otra vez y vuelve a intentarlo.', '¡Miau! Equivocarse es parte de aprender; lo importante es corregir.', 'Antes de borrar todo, busca dónde está la chispa del error.'] },
     mamoi: { n: 'Mamoi', rol: 'Cocinera', v: 'conejo', boton: 'Ver la receta',
       que: 'Te sirve la receta: las fórmulas del tema, que son los ingredientes.',
-      frases: ['¡Ñic! Reúne los ingredientes primero.', 'Cada fórmula en su momento, como en la cocina.', 'Prueba el resultado antes de servirlo.'] },
+      frases: ['¡Ñic! Reúne los ingredientes primero.', 'Cada fórmula en su momento, como en la cocina.', 'Prueba el resultado antes de servirlo.', 'Si no sabes qué fórmula usar, mira qué datos te dieron.', 'Una pizca de práctica cada día y el plato sale perfecto.', 'Ñic, ñic: no mezcles fórmulas distintas en el mismo paso.', 'Apunta los ingredientes antes de cocinar: primero los datos.'] },
     rovin: { n: 'Rovin', rol: 'Detective', v: 'grave', boton: 'Dame una pista',
       que: 'Investiga el enunciado: qué datos hay, qué te piden y por dónde empezar.',
-      frases: ['Miau. Lee el enunciado dos veces.', '¿Qué sabemos y qué falta?', 'Toda pista cuenta.'] },
+      frases: ['Miau. Lee el enunciado dos veces.', '¿Qué sabemos y qué falta?', 'Toda pista cuenta.', 'Los números del enunciado no están ahí por casualidad.', 'Un buen detective separa lo que sabe de lo que busca.', 'Subraya la pregunta: ahí está el objetivo del caso.', 'Si te atascas, vuelve a la última línea que sí entendiste.'] },
     manchita: { n: 'Manchita', rol: 'Auditora', v: 'fino', boton: 'Revisar mi trabajo',
       que: 'Te hace una lista de control para comprobar tu respuesta antes de verla.',
-      frases: ['Prrr. ¿Ya comprobaste?', 'Sustituye tu resultado y verifica.', 'Los detalles importan.'] },
+      frases: ['Prrr. ¿Ya comprobaste?', 'Sustituye tu resultado y verifica.', 'Los detalles importan.', 'Antes de entregar, repasa signos, paréntesis y unidades.', 'Estimar el resultado te avisa si algo salió muy raro.', 'Prrr. Si te salió distinto, el error suele estar en el primer paso.', 'Comprobar toma un minuto y te ahorra un punto perdido.'] },
     duo: { n: 'Manchita y Rovin', rol: 'Agentes de examen', v: 'duo', img: 'manchita-rovin', plural: true,
       que: 'Te acompañan en los exámenes y te dicen cómo vas.',
-      frases: ['Agentes listos para el examen.', 'Uno investiga y la otra verifica.', 'Calma: pregunta por pregunta.'] }
+      frases: ['Agentes listos para el examen.', 'Uno investiga y la otra verifica.', 'Calma: pregunta por pregunta.', 'Las que no sepas, déjalas para el final y vuelve.', 'Lee todas las opciones antes de elegir una.', 'Administra el tiempo: no te quedes media hora en una sola.', 'Respira. Ya practicaste esto.'] }
   };
   function img(k) { return DIR + (PETS[k].img || k) + '.webp?v=2'; }
   function M(h) { return global.MathRender && global.MathRender.render ? global.MathRender.render(h) : h; }
   function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
   function azar(a) { return a[Math.floor(Math.random() * a.length)]; }
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  var ULT = {};
+  function azarNR(a, clave) { var i, n = 0; do { i = Math.floor(Math.random() * a.length); } while (a.length > 1 && i === ULT[clave] && ++n < 8); ULT[clave] = i; return a[i]; }
 
   /* ---------- sonidos ---------- */
   var mudo = false, ctx = null;
@@ -117,26 +120,64 @@
   }
 
   /* ---------- ayudas ---------- */
+  /* ---- análisis del ejercicio: las ayudas usan SUS datos, no frases fijas ---- */
+  var PARAR = /\b(para|como|cual|cuales|que|del|los|las|una|uno|unos|unas|con|por|sus|este|esta|estos|estas|sea|tiene|entre|desde|hasta|donde|cuando|sobre|segun|esto|ese|esa|dado|dada|cada|solo|mas|muy|son|ser|hay|cuya|cuyo)\b/g;
+  function textoDe(h) { return el('div', '', h).textContent.replace(/\s+/g, ' ').trim(); }
+  function plano(t) { return String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+  function toks(h) { var o = {}; (plano(textoDe(h)).replace(PARAR, ' ').match(/[a-z]{3,}|\d+/g) || []).forEach(function (w) { o[w] = 1; }); return o; }
+  function afinidad(a, b) { var n = 0; for (var w in a) if (b[w]) n += /^\d+$/.test(w) ? 0.5 : 1; return n; }
+  function textoEj(it) { return it.enunciado + ' ' + (it.pasos || []).join(' ') + ' ' + (it.respuesta || ''); }
+  function ordenar(lista, it, f) { var t = toks(textoEj(it)); return lista.map(function (x, i) { return { x: x, s: afinidad(t, toks(f(x))), i: i }; }).sort(function (a, b) { return b.s - a.s || a.i - b.i; }); }
+  function cortar(t, n) { t = String(t); if (t.length <= n) return t; var c = t.slice(0, n), i = c.lastIndexOf(' '); return (i > n * 0.6 ? c.slice(0, i) : c) + '…'; }
+  function pregunta(it) {
+    var t = textoDe(it.enunciado), fr = t.split(/(?<=[.?!:])\s+/), q = fr.filter(function (x) { return /\?|^(calcula|halla|determina|resuelve|encuentra|factoriza|simplifica|grafica|deriva|integra|eval[uú]a|escribe|expresa|demuestra|identifica|traza|dibuja)/i.test(x); });
+    return cortar(q.length ? q[q.length - 1] : fr[0] || t, 120);
+  }
+  function tipoResp(r) {
+    var t = textoDe(r); if (!t) return null;
+    if (/^[\[(].*[;,].*[\])]$/.test(t)) return 'un par ordenado o un intervalo';
+    if (/^(s[ií]|no)\b/i.test(t)) return 'un sí o un no, con su justificación';
+    if (t.length <= 30 && /=/.test(t)) return 'una ecuación';
+    if (/\d\s*\/\s*\d/.test(t)) return 'una fracción (déjala simplificada)';
+    if (/^[−-]?\d+([.,]\d+)?\s*[a-zA-Z%°]*$/.test(t)) return 'un número' + (/[a-zA-Z%°]/.test(t.replace(/^[−-]?[\d.,\s]+/, '')) ? ' con su unidad' : '');
+    if (/x|y|t/.test(t)) return 'una expresión algebraica';
+    return null;
+  }
+  function primeraMath(it) { var m = (it.pasos || []).join(' ').match(/<span class="math">[\s\S]*?<\/span>/); return m ? m[0] : null; }
+  function errorAfin(t, it, n) { var e = t.errores || []; return e.length ? ordenar(e, it, function (x) { return x; }).slice(0, n || 1).map(function (o) { return o.x; }) : []; }
+  var ABRE = ['Caso abierto. ', 'Vamos por partes. ', 'Mira bien esto. ', 'Primera inspección. ', 'Ya tengo una corazonada. '];
   function lista(a) { return '<ul>' + a.map(function (x) { return '<li>' + M(x) + '</li>'; }).join('') + '</ul>'; }
   /* ---- respuestas con aspecto de pizarra: líneas de tiza que se escriben solas ---- */
   function say(t, col) { return '<div class="mb-say pz-' + (col || 'w') + '">' + t + '</div>'; }
   function mat(h, col) { return '<div class="mb-m pz-' + (col || 'w') + '">' + M(h) + '</div>'; }
   function box(h) { return '<div class="mb-m"><span class="pz-box">' + M(h) + '</span></div>'; }
-  function receta(t) {
-    return say('¿Qué fórmula necesitas? Elige la que pide el problema:', 'y') +
-      t.formulas.map(function (f) { return '<div class="mb-f"><span class="mb-l pz-p">' + f.label + '</span>' + mat('<span class="math">' + f.html + '</span>', 'w') + '</div>'; }).join('');
+  function receta(t, it) {
+    var fs = t.formulas || [], fila = function (f) { return '<div class="mb-f"><span class="mb-l pz-p">' + f.label + '</span>' + mat('<span class="math">' + f.html + '</span>', 'w') + '</div>'; };
+    if (!it || fs.length < 3) return say('¿Qué fórmula necesitas? Elige la que pide el problema:', 'y') + fs.map(fila).join('');
+    var o = ordenar(fs, it, function (f) { return f.label + ' ' + f.html; }), top = o.filter(function (x) { return x.s > 0; }).slice(0, 2);
+    if (!top.length) top = o.slice(0, 2);
+    var resto = o.filter(function (x) { return top.indexOf(x) < 0; });
+    return say('Para ESTE problema, tus mejores ingredientes son:', 'y') + top.map(function (x) { return fila(x.x); }).join('') +
+      (resto.length ? '<details class="mb-det"><summary>Ver las otras ' + resto.length + ' fórmulas del tema</summary>' + resto.map(function (x) { return fila(x.x); }).join('') + '</details>' : '');
   }
-  function pista(it) {
-    var datos = String(it.enunciado).match(/<span class="math">[\s\S]*?<\/span>/g);
-    return say('① ¿Qué te piden exactamente? Subráyalo en tu cuaderno.', 'y') +
-      (datos ? say('② Datos a la vista:', 'p') + datos.map(function (d) { return mat(d, 'b'); }).join('') : say('② Anota cada dato del enunciado antes de operar.', 'p')) +
-      (it.pasos && it.pasos[0] ? '<details class="mb-det"><summary>③ Abrir la primera pista</summary>' + say(M(it.pasos[0]), 'g') + '</details>' : '');
+  function pista(it, t) {
+    var datos = String(it.enunciado).match(/<span class="math">[\s\S]*?<\/span>/g), tr = tipoResp(it.respuesta);
+    var f = t && t.formulas && t.formulas.length > 1 ? ordenar(t.formulas, it, function (x) { return x.label + ' ' + x.html; })[0] : null;
+    return say(azarNR(ABRE, 'rovin') + '① Lo que te piden: «' + esc(pregunta(it)) + '»', 'y') +
+      (datos ? say('② Datos a la vista:', 'p') + datos.slice(0, 4).map(function (d) { return mat(d, 'b'); }).join('') : say('② Anota cada dato del enunciado antes de operar.', 'p')) +
+      (f && f.s > 0 ? say('③ Herramienta del tema que encaja: ' + f.x.label, 'b') + mat('<span class="math">' + f.x.html + '</span>', 'w') : '') +
+      (tr ? say('Tu respuesta final será ' + tr + '.', 'g') : '') +
+      (it.pasos && it.pasos[0] ? '<details class="mb-det"><summary>④ Abrir la primera pista</summary>' + say(M(it.pasos[0]), 'g') + '</details>' : '');
   }
-  function revision(t) {
+  function revision(t, it) {
+    var tr = it ? tipoResp(it.respuesta) : null, pm = it ? primeraMath(it) : null, items;
+    var cmp = !tr ? 'Comprobé el resultado (sustituyendo o estimando).' : /par|intervalo/.test(tr) ? 'Revisé si los extremos entran o no (corchete o paréntesis).' : /ecuaci/.test(tr) ? 'Comprobé sustituyendo en la ecuación original.' : /fracci/.test(tr) ? 'Dejé la fracción simplificada y con el signo bien puesto.' : /unidad/.test(tr) ? 'Escribí la unidad correcta en la respuesta.' : /expresi/.test(tr) ? 'Reduje la expresión al máximo (términos semejantes).' : 'Sustituí mi número para comprobar que cumple.';
+    items = it ? ['Respondí justo lo que se pedía: «' + esc(pregunta(it)) + '».', pm ? 'Revisé signos y operaciones desde el primer paso: ' + M(pm) : 'Revisé signos y operaciones.', cmp]
+      : ['Respondí justo lo que se pedía.', 'Revisé signos y operaciones.', 'Comprobé el resultado (sustituyendo o estimando).', 'Escribí unidades o condiciones si hacían falta.'];
+    var er = it ? errorAfin(t, it, 1) : (t.errores && t.errores.length ? [azar(t.errores)] : []);
     return say('Antes de mirar la respuesta, marca lo que ya revisaste:', 'y') + '<div class="masc-check">' +
-      ['Respondí justo lo que se pedía.', 'Revisé signos y operaciones.', 'Comprobé el resultado (sustituyendo o estimando).', 'Escribí unidades o condiciones si hacían falta.']
-        .map(function (x) { return '<label><input type="checkbox"> ' + x + '</label>'; }).join('') +
-      '</div>' + (t.errores && t.errores.length ? say('Ojo con esto:', 'r') + say('✗ ' + M(azar(t.errores)), 'r') : '');
+      items.map(function (x) { return '<label><input type="checkbox"> ' + x + '</label>'; }).join('') + '</div>' +
+      (er.length ? say('Ojo, en este tipo de problema suele pasar esto:', 'r') + say('✗ ' + M(er[0]), 'r') : '');
   }
 
   function decir(panel, k, html) {
@@ -154,7 +195,7 @@
 
   /* Manchita: lista de control, comparar con la respuesta y decidir qué sigue */
   function auditar(host, panel, data) {
-    decir(panel, 'manchita', revision(data.tema));
+    decir(panel, 'manchita', revision(data.tema, data.item));
     var txt = panel.querySelector('.masc-txt'), checks = txt.querySelectorAll('input');
     Array.prototype.forEach.call(checks, function (c) {
       c.onchange = function () { sonar(Array.prototype.every.call(checks, function (x) { return x.checked; }) ? 'fiesta' : 'tic'); };
@@ -177,9 +218,9 @@
     var sigue = k === 'pugsito' && !panel.hidden && panel.getAttribute('data-pet') === k;
     sonar(PETS[k].v);
     var it = data.item, t = data.tema, abierto = !panel.hidden && panel.getAttribute('data-pet') === k;
-    if (k === 'mamoi') return decir(panel, k, receta(t));
+    if (k === 'mamoi') return decir(panel, k, receta(t, it));
     if (k === 'rovin') {
-      decir(panel, k, pista(it));
+      decir(panel, k, pista(it, t));
       var s = panel.querySelector('summary'); if (s) s.onclick = function () { sonar('grave'); };
       return;
     }
@@ -187,7 +228,7 @@
     if (k === 'pugsito') {
       var n = abierto ? +panel.getAttribute('data-n') + 1 : 1, total = it.pasos.length;
       n = Math.min(n, total); panel.setAttribute('data-n', n);
-      decir(panel, k, say('Bloque ' + n + ' de ' + total + ' — intenta el siguiente antes de pedirlo.', 'y') +
+      decir(panel, k, say('Bloque ' + n + ' de ' + total + (n < total ? ' — ' + azarNR(['intenta el siguiente antes de pedirlo.', '¿cómo seguirías tú?', 'piensa un segundo qué viene ahora.', 'prueba el siguiente paso en tu cuaderno.'], 'pug') : ' — ya viste todos los bloques.'), 'y') +
         it.pasos.slice(0, n).map(function (p, i) { return '<div class="mb-step"><span class="pz-num">' + (i + 1) + '</span><div>' + M(p) + '</div></div>'; }).join('') +
         (n < total ? '' : say('★ ¡Obra terminada! Escribe tú la respuesta final y compárala.', 'g')));
       var txt = panel.querySelector('.masc-txt');
@@ -205,7 +246,7 @@
       }
       return decir(panel, k, say('¡Escalera de rescate! Empieza así:', 'y') + '<div class="mb-step"><span class="pz-num">1</span><div>' + M(q.pasos[0]) + '</div></div>');
     }
-    return decir(panel, k, say('¡Tranquilidad! Evita estos incendios comunes:', 'y') + (t.errores || []).map(function (e) { return say('✗ ' + M(e), 'r'); }).join('') + say('Si sigues atascado, pide una pista a Rovin o los pasos a Pugsito.', 'b'));
+    return decir(panel, k, say('¡Tranquilidad! En este tipo de ejercicio los incendios más comunes son:', 'y') + errorAfin(t, it, 2).map(function (e) { return say('✗ ' + M(e), 'r'); }).join('') + say('Si sigues atascado, pide una pista a Rovin o los pasos a Pugsito.', 'b'));
   }
 
   function barra(host, keys, data, antes) {
@@ -254,7 +295,7 @@
       q.setAttribute('data-masc', '');
       var f = preguntaDe(q); if (!f) return;
       var cab = el('div', 'masc-duo', '<button type="button" aria-label="Saludar a Manchita y Rovin"><img src="' + img('duo') + '" alt=""></button><span>' + azar(PETS.duo.frases) + '</span>');
-      cab.querySelector('button').onclick = function () { sonar('duo'); var fr = azar(PETS.duo.frases); cab.querySelector('span').textContent = fr; hablar('duo', fr); };
+      cab.querySelector('button').onclick = function () { sonar('duo'); var fr = azarNR(PETS.duo.frases, 'duo'); cab.querySelector('span').textContent = fr; hablar('duo', fr); };
       q.insertBefore(cab, q.firstChild);
       barra(q, ['rockytos', 'mamoi'], { examen: true, q: f.q, tema: f.tema });
     });
@@ -336,7 +377,7 @@
       var p = PETS[k], c = el('button', 'masc-card', '<img src="' + img(k) + '" alt="" width="112" height="112"><strong>' + p.n + '</strong><em>' + p.rol + '</em><small>' + p.que + '</small><span class="masc-dice" aria-live="polite"></span>');
       c.type = 'button';
       c.onclick = function () {
-        sonar(p.v); var fr = azar(p.frases); c.querySelector('.masc-dice').textContent = fr; hablar(k, fr);
+        sonar(p.v); var fr = azarNR(p.frases, k); c.querySelector('.masc-dice').textContent = fr; hablar(k, fr);
         c.classList.remove('salta'); void c.offsetWidth; c.classList.add('salta');
         var h = el('i', 'masc-corazon', '♥'); h.setAttribute('aria-hidden', 'true'); c.appendChild(h); setTimeout(function () { h.remove(); }, 900);
       };

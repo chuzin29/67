@@ -2677,3 +2677,13 @@ html.kit-ios #kitRes{border-radius:12px;overflow:hidden}
 .sim-ops{display:grid;gap:8px;margin:10px 0}.sim-ops button{text-align:left;padding:12px 14px;border:1px solid var(--k-bd);background:var(--k-soft);color:var(--k-fg);border-radius:12px;font:inherit;cursor:pointer}.sim-ops button:hover{border-color:var(--k-ac)}
 .sim-fb{padding:10px 14px;border-radius:12px;margin:10px 0}.sim-fb.ok{background:rgba(31,157,85,.15)}.sim-fb.no{background:rgba(220,60,60,.14)}.sim-fb p{margin:4px 0 0}
 .sim-pasos{margin:6px 0}.sim-pasos ol{padding-left:1.2rem}
+
+/* ===== Pizarra: transiciones más fluidas ===== */
+.pz-step{transition:opacity .6s ease,filter .6s ease}
+.pz-step.pz-old{filter:saturate(.8)}
+.pz-step.pz-out{opacity:0;transform:scale(.985);transition:opacity .4s ease,transform .4s ease}
+.pz-dots i{transition:background .35s,transform .35s}
+.pz-dots i.now{transform:scale(1.35)}
+.pz-nota{will-change:opacity,transform}
+.pz-wr{will-change:clip-path,opacity,transform}
+@media(prefers-reduced-motion:reduce){.pz-step,.pz-step.pz-out,.pz-dots i{transition:none}}

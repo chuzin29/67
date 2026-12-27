@@ -106,8 +106,8 @@
 
   var REDUCE = global.matchMedia && global.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var STEP = 0.55; /* segundos entre líneas */
-  function animate(stepEl, cap) {
-    var kids = Array.prototype.slice.call(stepEl.children), d = 0;
+  function animate(stepEl, cap, delay0) {
+    var kids = Array.prototype.slice.call(stepEl.children), d = delay0 || 0;
     function flat(el) { return el.classList && el.classList.contains('pz-paso') ? Array.prototype.slice.call(el.children) : [el]; }
     var lines = []; kids.forEach(function (k) { flat(k).forEach(function (x) { lines.push(x); }); });
     var stp = cap ? Math.min(0.3, cap / Math.max(1, lines.length)) : STEP;
@@ -136,8 +136,15 @@
     var st = root.querySelectorAll('.pz-step'), dur = 0;
     Array.prototype.forEach.call(st, function (s) {
       var i = +s.getAttribute('data-i'), nx = st[i + 1], rep = nx && nx.getAttribute('data-rep') && cur >= i + 1;
-      s.hidden = i > cur || !!rep; s.classList.toggle('pz-new', i === cur && cur > 0); s.classList.toggle('pz-old', i < cur);
-      if (i === cur && !s.hidden && !quiet && !REDUCE && (cur !== prev || !s.getAttribute('data-shown'))) { s.setAttribute('data-shown', '1'); dur = animate(s); }
+      var ocultar = i > cur || !!rep, base = 0;
+      if (rep && !quiet && !REDUCE && prev === i && !s.hidden) {        /* la figura anterior se desvanece antes de dibujar la nueva */
+        s.classList.add('pz-out'); base = 0.4; setTimeout(function () { s.classList.remove('pz-out'); if (+root.getAttribute('data-cur') > i) s.hidden = true; }, 400);
+      } else s.hidden = ocultar;
+      s.classList.toggle('pz-new', i === cur && cur > 0); s.classList.toggle('pz-old', i < cur);
+      if (i === cur && !s.hidden && !quiet && !REDUCE && (cur !== prev || !s.getAttribute('data-shown'))) {
+        s.setAttribute('data-shown', '1'); dur = animate(s, 0, i > 0 && st[i].getAttribute('data-rep') ? 0.4 : 0);
+        if (cur !== prev && s.scrollIntoView) setTimeout(function () { try { s.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) {} }, 120);
+      }
     });
     var notas = root.querySelectorAll('.pz-nota');
     Array.prototype.forEach.call(notas, function (s) { var on = +s.getAttribute('data-i') === cur; s.hidden = !on; if (on && !quiet) { s.classList.remove('pz-say-in'); void s.offsetWidth; s.classList.add('pz-say-in'); } });
@@ -162,14 +169,27 @@
       .replace(/≤/g, ' menor o igual que ').replace(/≥/g, ' mayor o igual que ').replace(/=/g, ' igual a ').replace(/π/g, ' pi ')
       .replace(/°/g, ' grados ').replace(/⇒|→/g, ' entonces ').replace(/\+/g, ' más ').replace(/\s+/g, ' ').trim();
   }
+  /* Cada lectura lleva un número de turno: al cancelar una lectura para empezar otra, el aviso de
+     «terminó» de la cancelada se ignora (antes provocaba que la reproducción saltara todos los pasos). */
   function hablar(root, cur) {
-    if (!VOZ_OK) return; SYN.cancel();
-    var nota = root.querySelector('.pz-nota[data-i="' + cur + '"] p'); if (!nota) return;
-    var u = new global.SpeechSynthesisUtterance(aVoz(nota.innerHTML)); u.lang = 'es-419'; u.rate = 0.95;
-    var prof = root.querySelector('.pz-nota[data-i="' + cur + '"] .pz-prof');
-    u.onstart = function () { if (prof) prof.classList.add('pz-talk'); };
-    u.onend = u.onerror = function () { if (prof) prof.classList.remove('pz-talk'); root.dispatchEvent(new CustomEvent('pz-voz-fin')); };
-    SYN.speak(u);
+    root._habla = false; if (!VOZ_OK) return false;
+    root._vt = (root._vt || 0) + 1; var tok = root._vt; SYN.cancel();
+    var nota = root.querySelector('.pz-nota[data-i="' + cur + '"] p'); if (!nota) return false;
+    var texto = aVoz(nota.innerHTML); if (!texto) return false;
+    var u = new global.SpeechSynthesisUtterance(texto); u.lang = 'es-419'; u.rate = 0.95;
+    var prof = root.querySelector('.pz-nota[data-i="' + cur + '"] .pz-prof'), hecho = false, seguro = 0;
+    function fin() {
+      if (hecho || tok !== root._vt) return; hecho = true; clearTimeout(seguro);
+      if (prof) prof.classList.remove('pz-talk'); root._habla = false; root.dispatchEvent(new CustomEvent('pz-voz-fin'));
+    }
+    u.onstart = function () { if (tok === root._vt && prof) prof.classList.add('pz-talk'); };
+    u.onend = fin;
+    u.onerror = function (ev) { if (ev && (ev.error === 'canceled' || ev.error === 'interrupted')) { if (prof) prof.classList.remove('pz-talk'); return; } fin(); };
+    /* algunos navegadores nunca avisan el final (lecturas largas, sin voz en español): tiempo máximo estimado */
+    seguro = setTimeout(fin, Math.max(4000, texto.length * 95 + 2500));
+    root._habla = true;
+    setTimeout(function () { if (tok === root._vt) SYN.speak(u); }, 80);
+    return true;
   }
 
   document.addEventListener('click', function (e) {
@@ -210,12 +230,23 @@
 
   /* reproducir solo + teclado */
   var timers = new WeakMap();
-  function stop(root) { var t = timers.get(root); if (t) { clearTimeout(t.id); root.removeEventListener('pz-voz-fin', t.fin); timers.delete(root); } var b = root.querySelector('[data-pz-act="play"]'); if (b) b.textContent = '▶ Reproducir'; if (SYN) SYN.cancel(); }
+  function stop(root) {
+    var t = timers.get(root); if (t) { clearTimeout(t.id); root.removeEventListener('pz-voz-fin', t.fin); timers.delete(root); }
+    if (VOZ_OK && t) { root._vt = (root._vt || 0) + 1; SYN.cancel(); var pf = root.querySelector('.pz-prof.pz-talk'); if (pf) pf.classList.remove('pz-talk'); }
+    var b = root.querySelector('[data-pz-act="play"]'); if (b) b.textContent = '▶ Reproducir';
+  }
+  /* Avanza al siguiente paso solo cuando terminaron la animación y la lectura del paso actual. */
+  function esperar(root, rec, minMs) {
+    var t0 = Date.now(), voz = root.getAttribute('data-voz') === '1' && VOZ_OK && root._habla;
+    function seguir(espera) { rec.id = setTimeout(function () { tick(root); }, espera); }
+    if (voz) { rec.fin = function () { root.removeEventListener('pz-voz-fin', rec.fin); seguir(Math.max(700, minMs - (Date.now() - t0))); }; root.addEventListener('pz-voz-fin', rec.fin); }
+    else seguir(Math.max(2800, minMs + 1300));
+  }
   function tick(root) {
-    var c = +root.getAttribute('data-cur'), n = +root.getAttribute('data-n'); if (c >= n - 1) { stop(root); return; }
-    var dur = show(root, c + 1), voz = root.getAttribute('data-voz') === '1' && VOZ_OK, rec = timers.get(root); if (!rec) return;
-    if (voz) { rec.fin = function () { root.removeEventListener('pz-voz-fin', rec.fin); rec.id = setTimeout(function () { tick(root); }, 900); }; root.addEventListener('pz-voz-fin', rec.fin); }
-    else rec.id = setTimeout(function () { tick(root); }, Math.max(2800, dur * 1000 + 2200));
+    var c = +root.getAttribute('data-cur'), n = +root.getAttribute('data-n'), rec = timers.get(root); if (!rec) return;
+    if (c >= n - 1) { stop(root); return; }
+    var dur = show(root, c + 1);
+    esperar(root, rec, dur * 1000 + 900);
   }
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('[data-pz-act]'); if (!b) return;
@@ -223,8 +254,10 @@
     if (a === 'voz') return;
     if (a === 'play') {
       if (timers.get(root)) { stop(root); return; }
-      var n = +root.getAttribute('data-n'); if (+root.getAttribute('data-cur') >= n - 1) show(root, 0);
-      b.textContent = '⏸ Pausa'; timers.set(root, { id: 0 }); timers.get(root).id = setTimeout(function () { tick(root); }, 1500);
+      var n = +root.getAttribute('data-n'), rec = { id: 0 }, cur = +root.getAttribute('data-cur'), voz = root.getAttribute('data-voz') === '1' && VOZ_OK;
+      if (cur >= n - 1) { show(root, 0); cur = 0; } else if (voz) hablar(root, cur);
+      b.textContent = '⏸ Pausa'; timers.set(root, rec);
+      esperar(root, rec, +root.getAttribute('data-dur') * 1000 + 600);
     } else stop(root);
   }, true);
   document.addEventListener('keydown', function (e) {
