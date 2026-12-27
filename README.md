@@ -45,6 +45,10 @@ Se agregó un equipo de mascotas que ayudan en los tres años. Cheuscita se mant
 > **Regla del proyecto:** cada vez que alguien (con o sin Claude) cambie algo, debe dejar anotado el cambio en esta sección «Cambios», con fecha, quién lo hizo, qué archivos tocó y qué quedó pendiente. Así el resto del equipo siempre sabe qué hay de nuevo. Las entradas nuevas van arriba.
 
 
+### Cambios del 27/12/2026 (2) · Modo sin conexión verificado (Brandon y Claude)
+- Se probó de verdad: con el service worker activo y la descarga previa hecha, sin internet la página carga, tiene los 27 temas de 3.er año y abre un tema (88 archivos en caché). Las fuentes de Google no se guardan: sin internet se usa la tipografía del sistema.
+- La descarga previa ahora incluye las imágenes de las mascotas (se cargan desde el código y antes solo se guardaban si ya se habían visto). `sw.js` sube a `p67-v5`.
+
 ### Cambios del 27/12/2026 · Voz de la pizarra, transiciones y mascotas con ayuda específica (Brandon y Claude)
 - **Error de la reproducción con voz corregido** (`pizarra.js`): al cambiar de paso se cancelaba la lectura anterior y ese «aviso de cancelación» hacía saltar la reproducción al siguiente paso en menos de un segundo, encadenando todos. Ahora cada lectura lleva un número de turno (se ignoran las canceladas), el siguiente paso espera a que terminen la lectura y la animación, hay un tiempo máximo estimado por si el navegador nunca avisa el final, y al pausar se calla la voz. Comprobado con una voz simulada: antes pasaba 5 pasos en 5 s; ahora cada paso espera su lectura completa.
 - **Transiciones más fluidas**: la figura anterior se desvanece antes de dibujar la nueva, desplazamiento suave hacia el paso nuevo, puntos de progreso animados y pasos anteriores atenuados con transición (`pizarra.js`, `style.css`).
