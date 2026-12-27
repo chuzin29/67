@@ -2687,3 +2687,37 @@ html.kit-ios #kitRes{border-radius:12px;overflow:hidden}
 .pz-nota{will-change:opacity,transform}
 .pz-wr{will-change:clip-path,opacity,transform}
 @media(prefers-reduced-motion:reduce){.pz-step,.pz-step.pz-out,.pz-dots i{transition:none}}
+
+/* ---------------------------- Transiciones al tocar ---------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  /* respuesta al toque: todo lo pulsable se hunde un poco y vuelve */
+  button, [role="button"], a.stretch-btn, .stretch-btn, [data-open], [data-tab], [data-next], .s2-opt, .kit-tabs button, summary, .menu a, nav a {
+    transition: transform .18s var(--ease-apple), background-color .22s ease, color .22s ease, border-color .22s ease, box-shadow .25s ease, opacity .2s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  button:active, [role="button"]:active, .stretch-btn:active, [data-open]:active, [data-tab]:active, .s2-opt:active, summary:active { transform: scale(.96); transition-duration: .08s; }
+  @media (hover: hover) {
+    [data-open]:hover, .s2-opt:hover { transform: translateY(-2px); }
+    [data-open]:active, .s2-opt:active { transform: scale(.97); }
+  }
+  /* aparición escalonada de las tarjetas de temas (máx. 12 con retraso) */
+  .view.active [data-open] { animation: s2-up .45s var(--ease-apple) both; }
+  .view.active [data-open]:nth-child(2) { animation-delay: .04s; } .view.active [data-open]:nth-child(3) { animation-delay: .08s; }
+  .view.active [data-open]:nth-child(4) { animation-delay: .12s; } .view.active [data-open]:nth-child(5) { animation-delay: .16s; }
+  .view.active [data-open]:nth-child(6) { animation-delay: .2s; } .view.active [data-open]:nth-child(7) { animation-delay: .24s; }
+  .view.active [data-open]:nth-child(8) { animation-delay: .28s; } .view.active [data-open]:nth-child(9) { animation-delay: .32s; }
+  .view.active [data-open]:nth-child(10) { animation-delay: .36s; } .view.active [data-open]:nth-child(11) { animation-delay: .4s; }
+  .view.active [data-open]:nth-child(n+12) { animation-delay: .44s; }
+  /* contenido del Kit al cambiar de pestaña */
+  .kit-body > * { animation: s2-up .32s var(--ease-apple) both; }
+  .kit-body > *:nth-child(2) { animation-delay: .04s; } .kit-body > *:nth-child(3) { animation-delay: .08s; } .kit-body > *:nth-child(n+4) { animation-delay: .12s; }
+  /* acordeones y detalles */
+  details[open] > *:not(summary) { animation: s2-fade .3s ease both; }
+  /* barras de progreso y cambio de tema claro/oscuro */
+  [class*="bar"] > i, [class*="bar"] > span, progress { transition: width .6s var(--ease-apple), transform .6s var(--ease-apple); }
+  body, header, .topbar, .hero-card, .s2-panel, .s2-head, .kit-panel, #kitPanel, input, textarea, select {
+    transition: background-color .3s ease, color .3s ease, border-color .3s ease;
+  }
+  input:focus, textarea:focus, select:focus { transition: box-shadow .2s ease, border-color .2s ease; }
+}

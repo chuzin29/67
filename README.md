@@ -45,6 +45,12 @@ Se agregó un equipo de mascotas que ayudan en los tres años. Cheuscita se mant
 > **Regla del proyecto:** cada vez que alguien (con o sin Claude) cambie algo, debe dejar anotado el cambio en esta sección «Cambios», con fecha, quién lo hizo, qué archivos tocó y qué quedó pendiente. Así el resto del equipo siempre sabe qué hay de nuevo. Las entradas nuevas van arriba.
 
 
+### Cambios del 27/12/2026 (3) · Transiciones al tocar y al cambiar de pantalla (Brandon y Claude)
+- Todo lo pulsable (botones, tarjetas de temas, pestañas, opciones del examen, resúmenes) responde al toque: se hunde un poco y vuelve; con ratón, las tarjetas suben al pasar el cursor.
+- Las tarjetas de temas aparecen escalonadas; el contenido de cada pestaña del Kit entra con un deslizamiento corto; los acordeones se abren con fundido; las barras de progreso crecen suavemente y el cambio claro/oscuro no es brusco.
+- Todo va dentro de `prefers-reduced-motion: no-preference`: quien lo desactive en su sistema no ve movimiento.
+- Archivos: `assets/css/style.css` (?v=65), `index.html`, `sw.js` (`p67-v6`). Pendiente: probar en dispositivos reales.
+
 ### Cambios del 27/12/2026 (2) · Modo sin conexión verificado (Brandon y Claude)
 - Se probó de verdad: con el service worker activo y la descarga previa hecha, sin internet la página carga, tiene los 27 temas de 3.er año y abre un tema (88 archivos en caché). Las fuentes de Google no se guardan: sin internet se usa la tipografía del sistema.
 - La descarga previa ahora incluye las imágenes de las mascotas (se cargan desde el código y antes solo se guardaban si ya se habían visto). `sw.js` sube a `p67-v5`.
