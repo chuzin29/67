@@ -47,7 +47,7 @@
   /* ---------- las curvas se dibujan solas la primera vez ---------- */
   function dibujar(fig) {
     var host = fig.parentNode; if (!host || host.getAttribute('data-mj-vista')) return; host.setAttribute('data-mj-vista', '1');
-    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (document.documentElement.classList.contains('sin-mov')) return;
     Array.prototype.forEach.call(fig.querySelectorAll('path.cv, line.cv, polygon.cv'), function (p, k) {
       p.setAttribute('pathLength', '1'); p.classList.add('mj-draw'); p.style.setProperty('--mj-d', (k * 0.18) + 's');
     });

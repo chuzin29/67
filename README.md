@@ -45,6 +45,13 @@ Se agregó un equipo de mascotas que ayudan en los tres años. Cheuscita se mant
 > **Regla del proyecto:** cada vez que alguien (con o sin Claude) cambie algo, debe dejar anotado el cambio en esta sección «Cambios», con fecha, quién lo hizo, qué archivos tocó y qué quedó pendiente. Así el resto del equipo siempre sabe qué hay de nuevo. Las entradas nuevas van arriba.
 
 
+### Cambios del 27/12/2026 (4) · Menú y pasos de la pizarra con transición fluida (Brandon y Claude)
+- Causa: la opción «reducir animaciones» del teléfono desactivaba todo el movimiento del sitio. Ahora se ignora y hay un interruptor propio en Kit → App («Activar / quitar animaciones»).
+- Menú de hamburguesa: baja con un rebote suave, los enlaces entran uno tras otro y el ícono gira.
+- Pizarra: cada línea entra con desenfoque y desplazamiento, la nota del profe sube suavemente.
+- El APK se recompila solo en cada push a `main` (excepto cambios solo de README/descargas) y reemplaza `descargas/precalculo67.apk`; la gente que lo descargue de la página siempre obtiene la última versión. `.github/workflows/apk.yml`.
+- Archivos: `style.css` (?v=66), `pizarra.js` (?v=12), `mejoras.js` (?v=3), `herramientas.js` (?v=17), `index.html`, `sw.js` (`p67-v7`). Pendiente: probar en el Android real.
+
 ### Cambios del 27/12/2026 (3) · Transiciones al tocar y al cambiar de pantalla (Brandon y Claude)
 - Todo lo pulsable (botones, tarjetas de temas, pestañas, opciones del examen, resúmenes) responde al toque: se hunde un poco y vuelve; con ratón, las tarjetas suben al pasar el cursor.
 - Las tarjetas de temas aparecen escalonadas; el contenido de cada pestaña del Kit entra con un deslizamiento corto; los acordeones se abren con fundido; las barras de progreso crecen suavemente y el cambio claro/oscuro no es brusco.

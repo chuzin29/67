@@ -3,6 +3,11 @@ on:
   workflow_dispatch:
   push:
     tags: ['v*']
+    branches: [main]
+    paths-ignore: ['descargas/**', 'README.md', 'CLAUDE.md', '.github/**']
+concurrency:
+  group: apk
+  cancel-in-progress: true
 permissions:
   contents: write
 jobs:
@@ -37,6 +42,7 @@ jobs:
           git add descargas/precalculo67.apk
           git commit -m "APK actualizado [skip ci]" || echo "sin cambios"
           git pull --rebase origin main
+          git pull --rebase origin main || true
           git push origin HEAD:main
       - name: Adjuntar al release (si es una etiqueta)
         if: startsWith(github.ref, 'refs/tags/')

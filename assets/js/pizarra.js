@@ -104,7 +104,7 @@
       '<button class="btn btn-ghost btn-sm" type="button" data-pz-act="all">Ver todo</button></div></article>';
   }
 
-  var REDUCE = global.matchMedia && global.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var REDUCE = document.documentElement.classList.contains('sin-mov');
   var STEP = 0.55; /* segundos entre líneas */
   function animate(stepEl, cap, delay0) {
     var kids = Array.prototype.slice.call(stepEl.children), d = delay0 || 0;

@@ -490,7 +490,7 @@
       '<a class="kit-big kit-apk" id="kitApk" href="descargas/precalculo67.apk" download hidden>Descargar la app para Android (APK)</a>' +
       '<button class="kit-big" data-aj="cache">Descargar todo para usar sin internet</button>' +
       '<hr><button class="kit-big" data-aj="exp">Guardar copia de mi progreso</button><button class="kit-big" data-aj="imp">Restaurar copia</button>' +
-      '<hr><button class="kit-big" data-aj="tema">Cambiar claro / oscuro</button><button class="kit-big" data-aj="letra">Letra más grande</button>' +
+      '<hr><button class="kit-big" data-aj="tema">Cambiar claro / oscuro</button><button class="kit-big" data-aj="letra">Letra más grande</button><button class="kit-big" data-aj="mov">Activar / quitar animaciones</button>' +
       '<p class="kit-hint">Atajo: Ctrl+K abre el buscador.</p></div>';
   };
   VI.ajus = function () {
@@ -560,8 +560,10 @@
       var f = document.createElement('input'); f.type = 'file'; f.accept = '.json';
       f.onchange = function () { var r = new FileReader(); r.onload = function () { try { var d = JSON.parse(r.result); Object.keys(d).forEach(function (k) { localStorage.setItem(k, d[k]); }); location.reload(); } catch (x) { alert('Archivo no válido'); } }; r.readAsText(f.files[0]); }; f.click();
     } else if (a === 'tema') { var h = document.documentElement, d2 = h.getAttribute('data-theme') !== 'dark'; h.setAttribute('data-theme', d2 ? 'dark' : 'light'); try { localStorage.setItem('p67.theme', JSON.stringify(d2 ? 'dark' : 'light')); } catch (x) {} }
+    else if (a === 'mov') { var m = document.documentElement.classList.toggle('sin-mov'); try { localStorage.setItem('app67.sinmov', m ? '1' : ''); } catch (x) {} }
     else if (a === 'letra') { var z = document.documentElement.classList.toggle('kit-big-font'); try { localStorage.setItem('app67.letra', z ? '1' : ''); } catch (x) {} }
   }
+  try { if (localStorage.getItem('app67.sinmov')) document.documentElement.classList.add('sin-mov'); } catch (e) {}
   try { if (localStorage.getItem('app67.letra')) document.documentElement.classList.add('kit-big-font'); } catch (e) {}
 
 
