@@ -2827,7 +2827,6 @@ html #kit67 .kit-big, html #kit67 .kit-fab { color: hsl(var(--primary-foreground
 /* botón principal plano: tinta sólida, sin brillo ni gotas */
 .stretch-btn { background: hsl(var(--primary)) !important; background-image: none !important; color: hsl(var(--primary-foreground)) !important; border-radius: var(--r-md) !important; }
 .stretch-btn::before, .stretch-btn::after { display: none !important; }
-.stretch-stage { display: none; }
 .brand-mark { border-radius: var(--r-sm); box-shadow: 0 2px 0 hsl(var(--primary) / .5); }
 .masc-dock { border-radius: var(--r-md) !important; background: hsl(var(--surface)) !important; color: hsl(var(--foreground)) !important; border: 1px solid hsl(var(--line)) !important; box-shadow: 0 3px 0 hsl(var(--line)) !important; }
 html.kit-ios .kit-appbar { background: hsl(var(--background) / .88); }
@@ -2843,3 +2842,18 @@ html[data-theme="dark"] .u4 { --tone: 40 85% 64%; } html[data-theme="dark"] .u5 
 html[data-theme="dark"] .tone-complejos { --tone: 175 50% 62%; }
 .s2-scrim { background: hsl(165 30% 5% / .55); }
 .s2-hero { background: hsl(var(--surface)) !important; background-image: none !important; border: 1px solid hsl(var(--line)); box-shadow: 0 4px 0 hsl(var(--line)); backdrop-filter: none; }
+
+/* ---- Simbiente: base plana de tinta; la mancha amarilla (resaltador) sale del borde hacia el dedo o el cursor ---- */
+.stretch { --sb-thread: hsl(var(--accent)); }
+.stretch-btn { overflow: visible; }
+.stretch-btn svg { margin-left: .35rem; padding-left: .7rem; border-left: 1px solid hsl(var(--primary-foreground) / .35); box-sizing: content-box; }
+.stretch-btn.sb-sm svg { padding-left: .55rem; }
+/* marcas de esquina (como las de registro de imprenta): dos cuadros en el borde */
+.hero-card, .s2-hero { position: relative; }
+.hero-card::before, .hero-card::after, .s2-hero::before, .s2-hero::after { content: ""; position: absolute; width: 9px; height: 9px; background: hsl(var(--accent)); border: 1px solid hsl(var(--foreground) / .7); z-index: 1; }
+.hero-card::before, .s2-hero::before { top: -5px; left: -5px; }
+.hero-card::after, .s2-hero::after { bottom: -5px; right: -5px; background: hsl(4 72% 52%); }
+/* barra superior flotante, con borde y sombra plana */
+.topbar { top: 8px; width: min(var(--maxw), calc(100% - 20px)); margin: 8px auto 0; border: 1px solid hsl(var(--line)); border-radius: var(--r-lg); box-shadow: 0 3px 0 hsl(var(--line)); background: hsl(var(--surface)); }
+.topbar-inner { width: calc(100% - 16px); }
+@media (max-width: 860px) { .nav { top: calc(var(--topbar-h) + 22px); left: 10px; right: 10px; border: 1px solid hsl(var(--line)); border-radius: var(--r-lg) !important; } }

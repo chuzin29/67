@@ -45,6 +45,11 @@ Se agregó un equipo de mascotas que ayudan en los tres años. Cheuscita se mant
 > **Regla del proyecto:** cada vez que alguien (con o sin Claude) cambie algo, debe dejar anotado el cambio en esta sección «Cambios», con fecha, quién lo hizo, qué archivos tocó y qué quedó pendiente. Así el resto del equipo siempre sabe qué hay de nuevo. Las entradas nuevas van arriba.
 
 
+### Cambios del 28/12/2026 (7) · Simbionte mejorado y detalles tomados de dos referencias (Brandon y Claude)
+- Simbionte de los botones: vuelve sobre una base plana de tinta. La mancha ahora es amarillo resaltador (color del sitio) y también funciona con el dedo: al tocar, el tentáculo sale hacia el punto de contacto, salpica y se retrae al soltar. Se apaga solo con el interruptor «Activar / quitar animaciones» (ya no depende de la opción del sistema).
+- De las referencias: barra superior flotante con borde y sombra plana, botón principal con la flecha en una celda separada, y marcas de esquina (dos cuadros de color) en la tarjeta de portada y en la de cada año. Los colores siguen siendo los del sitio.
+- Archivos: `symbiote.js` (?v=10), `style.css` (?v=78), `index.html`, `sw.js` (`p67-v15`). Pendiente: probar el simbionte con el dedo en un teléfono real.
+
 ### Cambios del 28/12/2026 (6) · Rediseño: identidad de cuaderno y pizarra, logo nuevo (Brandon y Claude)
 - Skills usadas: `frontend-design` y `ui-ux-pro-max`. Plugins de diseño encontrados en el directorio (VectorLab anti-slop, Design, Apple Design, UI/UX Behaves) no están habilitados en esta cuenta.
 - Idea: modo claro = hoja cuadriculada con tinta azul y resaltador amarillo; modo oscuro = pizarra verde con tiza. Sale de la función central del sitio (la pizarra). Se quitó el crema con morado del diseño anterior.

@@ -23,8 +23,8 @@
   function setup(wrap, radius) {
     var btn = wrap.querySelector('.stretch-btn'), svg = wrap.querySelector('.stretch-stage');
     if (!btn || !svg) return;
-    var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
-    if (reduce || !fine) return;
+    var reduce = document.documentElement.classList.contains('sin-mov'), fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+    if (reduce) return;
 
     /* Filtro "goo": las formas se funden como líquido viscoso; sombra suave para dar volumen. */
     var fid = 'goo' + (++uid);
@@ -177,8 +177,16 @@
     function onMove(e) { if (!wrap.isConnected) return dispose(); pt.x = e.clientX; pt.y = e.clientY; pt.active = true; wake(); }
     function onLeave() { pt.active = false; wake(); }
     function onScroll() { dirty = true; wake(); }
-    function onDown() { btn.setAttribute('data-pressed', ''); splat(); }
-    function onUp() { btn.removeAttribute('data-pressed'); }
+    var tt = 0;
+    function onDown(e) {
+      btn.setAttribute('data-pressed', '');
+      if (e && e.pointerType && e.pointerType !== 'mouse') { clearTimeout(tt); pt.x = e.clientX; pt.y = e.clientY; pt.active = true; dirty = true; wake(); setTimeout(splat, 140); }
+      else splat();
+    }
+    function onUp(e) {
+      btn.removeAttribute('data-pressed');
+      if (e && e.pointerType && e.pointerType !== 'mouse') { splat(); clearTimeout(tt); tt = setTimeout(function () { pt.active = false; wake(); }, 520); }
+    }
     var ro = global.ResizeObserver ? new ResizeObserver(measure) : null;
     function dispose() {
       cancelAnimationFrame(raf); raf = 0;
