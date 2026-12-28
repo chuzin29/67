@@ -45,6 +45,11 @@ Se agregó un equipo de mascotas que ayudan en los tres años. Cheuscita se mant
 > **Regla del proyecto:** cada vez que alguien (con o sin Claude) cambie algo, debe dejar anotado el cambio en esta sección «Cambios», con fecha, quién lo hizo, qué archivos tocó y qué quedó pendiente. Así el resto del equipo siempre sabe qué hay de nuevo. Las entradas nuevas van arriba.
 
 
+### Cambios del 28/12/2026 (2) · Videos y más transiciones (Brandon y Claude)
+- Videos: los iframes de YouTube ahora envían `referrerpolicy="strict-origin-when-cross-origin"` (sin Referer, YouTube puede rechazar el video con error 153, sobre todo en la app). El reproductor se verificó en 1.º, 2.º y 3.º (se crea el iframe de 16:9). 9.º grado no tiene videos porque no hay IDs verificados; muestra los botones de búsqueda en YouTube.
+- Transiciones nuevas: tarjetas y encabezados entran al desplazar, pestañas con rebote, enlaces del menú, cajón lateral, avisos, respuestas del examen (acierto/fallo), videos, hover de tarjetas.
+- Archivos: `style.css` (?v=69), `mejoras.js` (?v=5), `primero-ui.js` (?v=11), `segundo.js` (?v=15), `tercero-ui.js` (?v=14), `noveno-ui.js` (?v=6), `index.html`, `sw.js` (`p67-v9`). Pendiente: confirmar en un teléfono real que los videos reproducen; IDs reales para 9.º.
+
 ### Cambios del 28/12/2026 · Mascota menos estorbosa en móvil (Brandon y Claude)
 - En pantallas de hasta 640 px la mascota es más pequeña (32 px), queda pegada a la esquina inferior izquierda y la página deja espacio al final para que no tape contenido. Además se oculta con la página arriba del todo (donde tapaba los filtros) y aparece con una transición al desplazar. Archivos: `style.css` (?v=68), `mejoras.js` (?v=4), `index.html`, `sw.js` (`p67-v8`).
 

@@ -102,3 +102,21 @@
   function m() { var top = (window.scrollY || 0) < 80; document.documentElement.classList.toggle('masc-top', top); }
   window.addEventListener('scroll', m, { passive: true }); m();
 })();
+
+/* Aparición al desplazar: tarjetas y encabezados entran suavemente cuando se ven */
+(function () {
+  if (!('IntersectionObserver' in window)) return;
+  var SEL = '.card, .topic-card, .item-card, .section-head, .s2-goals, .s2-formula, .s2-ex, .s2-prob, .s2-acc, .footer-grid > *, .toolbar';
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('mj-in'); io.unobserve(e.target); } }); }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+  function scan(root) {
+    if (document.documentElement.classList.contains('sin-mov')) return;
+    (root || document).querySelectorAll(SEL).forEach(function (el) {
+      if (el.__mj) return; el.__mj = 1;
+      var r = el.getBoundingClientRect();
+      if (r.top < innerHeight && r.bottom > 0 && el.offsetParent) return; /* ya visible: no esconder */
+      el.classList.add('mj-rv'); io.observe(el);
+    });
+  }
+  var t; new MutationObserver(function () { clearTimeout(t); t = setTimeout(scan, 120); }).observe(document.body, { childList: true, subtree: true });
+  scan();
+})();

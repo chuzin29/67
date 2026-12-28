@@ -2753,3 +2753,25 @@ html.sin-mov *, html.sin-mov *::before, html.sin-mov *::after { animation: none 
   .mascota { transition: opacity .35s ease, transform .35s var(--ease-apple); }
   html.masc-top .mascota { opacity: 0; transform: translateY(14px) scale(.8); pointer-events: none; }
 }
+
+/* ---------------------------- Más transiciones ---------------------------- */
+.mj-rv { opacity: 0; transform: translateY(22px) scale(.985); transition: opacity .6s ease, transform .7s var(--ease-apple); }
+.mj-rv.mj-in { opacity: 1; transform: none; }
+.s2-tabs [data-tab] { position: relative; transition: background-color .3s ease, color .3s ease, transform .2s var(--ease-apple), box-shadow .3s ease; }
+.s2-tabs [data-tab].active, .s2-tabs [data-tab][aria-selected="true"] { animation: tabPop .4s var(--ease-apple); }
+@keyframes tabPop { 0% { transform: scale(.92); } 60% { transform: scale(1.05); } 100% { transform: none; } }
+.s2-scrim { transition: opacity .35s ease, visibility .35s; }
+.s2-drawer { transition: transform .5s cubic-bezier(.22,1,.36,1), opacity .35s ease; }
+.toast, .bubble { animation: s2-up .45s var(--ease-apple) both; }
+.s2-fb, .s2-q { animation: s2-up .45s var(--ease-apple) both; }
+.s2-opt.ok, .s2-opt.bien, .s2-opt.correct { animation: ex-bien .5s var(--ease-apple); }
+.s2-opt.mal, .s2-opt.wrong { animation: ex-mal .45s ease; }
+.topbar { transition: box-shadow .35s ease, background-color .35s ease; }
+.nav-link { transition: background-color .25s ease, color .25s ease, transform .2s var(--ease-apple); }
+.nav-link:active { transform: scale(.95); }
+.nav-link.active { animation: tabPop .4s var(--ease-apple); }
+.s2-iframe, .s2-vframe { animation: s2-fade .5s ease both; }
+.s2-vplay span { transition: transform .35s var(--ease-apple); }
+img, .mascota img { transition: opacity .4s ease; }
+.card, .topic-card, .item-card { transition: transform .35s var(--ease-apple), box-shadow .35s ease, border-color .3s ease, background-color .3s ease; }
+@media (hover: hover) { .card:hover, .topic-card:hover { transform: translateY(-3px); } }
