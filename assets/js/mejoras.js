@@ -96,3 +96,9 @@
   new MutationObserver(function () { if (pend) return; pend = setTimeout(function () { pend = 0; revisar(); }, 30); }).observe(document.body, { childList: true, subtree: true });
   revisar();
 })();
+
+/* Móvil: la mascota se oculta con la página arriba del todo (ahí tapaba los filtros) y aparece al desplazar */
+(function () {
+  function m() { var top = (window.scrollY || 0) < 80; document.documentElement.classList.toggle('masc-top', top); }
+  window.addEventListener('scroll', m, { passive: true }); m();
+})();

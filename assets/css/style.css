@@ -2741,3 +2741,15 @@ html.sin-mov *, html.sin-mov *::before, html.sin-mov *::after { animation: none 
 .pz-wr { animation-duration: 1s; }
 .pz-nota.pz-say-in { animation: s2-up .5s var(--ease-apple) both; }
 .pz-wrap, .pz-step { transition: opacity .5s ease, transform .5s var(--ease-apple), filter .5s ease; }
+
+/* Mascota en móvil: más pequeña, pegada a la esquina y sin tapar el contenido final */
+@media (max-width: 640px) {
+  .mascota { left: 4px; bottom: 4px; width: 32px; height: 32px; opacity: .88; }
+  html.kit-app .mascota { left: 4px; }
+  body { padding-bottom: 44px; }
+  .view .wrap { padding-bottom: 8px; }
+}
+@media (max-width: 640px) {
+  .mascota { transition: opacity .35s ease, transform .35s var(--ease-apple); }
+  html.masc-top .mascota { opacity: 0; transform: translateY(14px) scale(.8); pointer-events: none; }
+}
