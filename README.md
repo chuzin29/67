@@ -45,6 +45,9 @@ Se agregó un equipo de mascotas que ayudan en los tres años. Cheuscita se mant
 > **Regla del proyecto:** cada vez que alguien (con o sin Claude) cambie algo, debe dejar anotado el cambio en esta sección «Cambios», con fecha, quién lo hizo, qué archivos tocó y qué quedó pendiente. Así el resto del equipo siempre sabe qué hay de nuevo. Las entradas nuevas van arriba.
 
 
+### Cambios del 28/12/2026 (4) · Se quita el banner superior (Brandon y Claude)
+- Se eliminó la franja blanca de arriba («9.º grado, Precálculo… Empezar»): robaba atención. El encabezado con el menú queda arriba del todo. Archivos: `index.html`, `sw.js` (`p67-v11`).
+
 ### Cambios del 28/12/2026 (3) · Despliegue y contracción animados (Brandon y Claude)
 - Los acordeones (teoría, ejemplos, preguntas…) se abren y se cierran animando la altura; «Expandir todo» y «Contraer todo» lo hacen uno tras otro. Se respeta el interruptor «Activar / quitar animaciones» del Kit.
 - Probado en los 4 años: abrir, cerrar, expandir y contraer todo; sin errores en consola.
