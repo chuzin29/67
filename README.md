@@ -45,6 +45,11 @@ Se agregó un equipo de mascotas que ayudan en los tres años. Cheuscita se mant
 > **Regla del proyecto:** cada vez que alguien (con o sin Claude) cambie algo, debe dejar anotado el cambio en esta sección «Cambios», con fecha, quién lo hizo, qué archivos tocó y qué quedó pendiente. Así el resto del equipo siempre sabe qué hay de nuevo. Las entradas nuevas van arriba.
 
 
+### Cambios del 27/12/2026 (5) · Revisión del APK automático y modo oscuro (Brandon y Claude)
+- Comprobado: el APK se recompiló solo tras el push anterior (1 min 43 s, correcto). Se quitó una línea duplicada de `apk.yml`.
+- Revisado el modo oscuro en los 4 años en móvil y las líneas de la pizarra se animan en 9.º, 1.º y 3.º. Sin errores en consola.
+- Archivos: `.github/workflows/apk.yml`. Pendiente: la mascota tapa un poco el primer filtro de 9.º en móvil.
+
 ### Cambios del 27/12/2026 (4) · Menú y pasos de la pizarra con transición fluida (Brandon y Claude)
 - Causa: la opción «reducir animaciones» del teléfono desactivaba todo el movimiento del sitio. Ahora se ignora y hay un interruptor propio en Kit → App («Activar / quitar animaciones»).
 - Menú de hamburguesa: baja con un rebote suave, los enlaces entran uno tras otro y el ícono gira.
