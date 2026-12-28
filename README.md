@@ -45,6 +45,11 @@ Se agregó un equipo de mascotas que ayudan en los tres años. Cheuscita se mant
 > **Regla del proyecto:** cada vez que alguien (con o sin Claude) cambie algo, debe dejar anotado el cambio en esta sección «Cambios», con fecha, quién lo hizo, qué archivos tocó y qué quedó pendiente. Así el resto del equipo siempre sabe qué hay de nuevo. Las entradas nuevas van arriba.
 
 
+### Cambios del 28/12/2026 (3) · Despliegue y contracción animados (Brandon y Claude)
+- Los acordeones (teoría, ejemplos, preguntas…) se abren y se cierran animando la altura; «Expandir todo» y «Contraer todo» lo hacen uno tras otro. Se respeta el interruptor «Activar / quitar animaciones» del Kit.
+- Probado en los 4 años: abrir, cerrar, expandir y contraer todo; sin errores en consola.
+- Archivos: `mejoras.js` (?v=6), `style.css` (?v=70), `index.html`, `sw.js` (`p67-v10`).
+
 ### Cambios del 28/12/2026 (2) · Videos y más transiciones (Brandon y Claude)
 - Videos: los iframes de YouTube ahora envían `referrerpolicy="strict-origin-when-cross-origin"` (sin Referer, YouTube puede rechazar el video con error 153, sobre todo en la app). El reproductor se verificó en 1.º, 2.º y 3.º (se crea el iframe de 16:9). 9.º grado no tiene videos porque no hay IDs verificados; muestra los botones de búsqueda en YouTube.
 - Transiciones nuevas: tarjetas y encabezados entran al desplazar, pestañas con rebote, enlaces del menú, cajón lateral, avisos, respuestas del examen (acierto/fallo), videos, hover de tarjetas.

@@ -120,3 +120,38 @@
   var t; new MutationObserver(function () { clearTimeout(t); t = setTimeout(scan, 120); }).observe(document.body, { childList: true, subtree: true });
   scan();
 })();
+
+/* Despliegue y contracción suaves de <details> (acordeones, «Expandir/Contraer todo») */
+(function () {
+  var D = 380, EASE = 'cubic-bezier(.22,1,.36,1)';
+  function sinMov() { return document.documentElement.classList.contains('sin-mov'); }
+  function animar(det, abrir) {
+    if (det.__anim) { det.__anim.cancel(); det.__anim = null; }
+    var sum = det.querySelector('summary'); if (!sum) { det.open = abrir; return; }
+    if (sinMov()) { det.open = abrir; return; }
+    var h0 = det.offsetHeight, sh = sum.offsetHeight, bor = h0 - det.clientHeight;
+    det.style.overflow = 'hidden';
+    if (abrir) { det.open = true; }
+    var h1 = abrir ? det.scrollHeight + bor : sh + bor;
+    var a = det.animate([{ height: h0 + 'px' }, { height: h1 + 'px' }], { duration: D, easing: EASE });
+    det.__anim = a;
+    a.onfinish = a.oncancel = function () { det.__anim = null; det.style.height = det.style.overflow = ''; if (!abrir) det.open = false; };
+    if (!abrir) { det.style.height = h0 + 'px'; }
+  }
+  document.addEventListener('click', function (e) {
+    var s = e.target.closest && e.target.closest('details > summary');
+    if (!s || !s.parentElement.classList.contains('s2-acc')) return;
+    e.preventDefault(); var d = s.parentElement; animar(d, !d.open);
+  }, true);
+  /* botones «Expandir todo / Contraer todo»: se animan uno tras otro */
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-acc]'); if (!b || sinMov()) return;
+    var abrir = b.getAttribute('data-acc') === 'open', i = 0;
+    e.stopImmediatePropagation();
+    var cont = b.closest('.s2-panel') || document;
+    cont.querySelectorAll('details.s2-acc:not(.s2-sol)').forEach(function (d) {
+      if (d.open === abrir) return;
+      setTimeout(function () { animar(d, abrir); }, 50 * i++);
+    });
+  }, true);
+})();

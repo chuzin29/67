@@ -2775,3 +2775,6 @@ html.sin-mov *, html.sin-mov *::before, html.sin-mov *::after { animation: none 
 img, .mascota img { transition: opacity .4s ease; }
 .card, .topic-card, .item-card { transition: transform .35s var(--ease-apple), box-shadow .35s ease, border-color .3s ease, background-color .3s ease; }
 @media (hover: hover) { .card:hover, .topic-card:hover { transform: translateY(-3px); } }
+.s2-acc-body { animation: none; }
+.s2-acc[open] .s2-acc-body { animation: s2-up .4s var(--ease-apple) .08s both; }
+.s2-acc summary::after { transition: transform .4s var(--ease-apple); }
