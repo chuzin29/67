@@ -2762,7 +2762,7 @@ html.sin-mov *, html.sin-mov *::before, html.sin-mov *::after { animation: none 
 @keyframes tabPop { 0% { transform: scale(.92); } 60% { transform: scale(1.05); } 100% { transform: none; } }
 .s2-scrim { transition: opacity .35s ease, visibility .35s; }
 .s2-drawer { transition: transform .5s cubic-bezier(.22,1,.36,1), opacity .35s ease; }
-.toast, .bubble { animation: s2-up .45s var(--ease-apple) both; }
+/* .toast y .bubble ya se muestran con su clase .show; una animación con fill both los dejaba siempre visibles */
 .s2-fb, .s2-q { animation: s2-up .45s var(--ease-apple) both; }
 .s2-opt.ok, .s2-opt.bien, .s2-opt.correct { animation: ex-bien .5s var(--ease-apple); }
 .s2-opt.mal, .s2-opt.wrong { animation: ex-mal .45s ease; }

@@ -45,6 +45,9 @@ Se agregó un equipo de mascotas que ayudan en los tres años. Cheuscita se mant
 > **Regla del proyecto:** cada vez que alguien (con o sin Claude) cambie algo, debe dejar anotado el cambio en esta sección «Cambios», con fecha, quién lo hizo, qué archivos tocó y qué quedó pendiente. Así el resto del equipo siempre sabe qué hay de nuevo. Las entradas nuevas van arriba.
 
 
+### Cambios del 28/12/2026 (5) · Arreglo: manchas blancas flotando (Brandon y Claude)
+- Causa: la animación que añadí a `.toast` y `.bubble` (fill `both`) los dejaba siempre visibles: burbujas de la mascota vacías por toda la pantalla. Se quitó; vuelven a aparecer solo con su clase `.show`. Archivos: `style.css` (?v=71), `index.html`, `sw.js` (`p67-v12`).
+
 ### Cambios del 28/12/2026 (4) · Se quita el banner superior (Brandon y Claude)
 - Se eliminó la franja blanca de arriba («9.º grado, Precálculo… Empezar»): robaba atención. El encabezado con el menú queda arriba del todo. Archivos: `index.html`, `sw.js` (`p67-v11`).
 
