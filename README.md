@@ -45,6 +45,16 @@ Se agregó un equipo de mascotas que ayudan en los tres años. Cheuscita se mant
 > **Regla del proyecto:** cada vez que alguien (con o sin Claude) cambie algo, debe dejar anotado el cambio en esta sección «Cambios», con fecha, quién lo hizo, qué archivos tocó y qué quedó pendiente. Así el resto del equipo siempre sabe qué hay de nuevo. Las entradas nuevas van arriba.
 
 
+### Cambios del 28/12/2026 (9) · Vuelven los morados y accesos a la app y herramientas en el navegador (Brandon y Claude)
+- Colores: se devuelven los morados de antes (oscuro: violeta con lima; claro: hoja cuadriculada con tinte lila y violeta intenso). Se conserva lo nuevo: tipografía, botones planos, barra flotante, cuadrícula. Se quitó el azul tinta y el verde pizarra; el logo y los íconos de la app ahora son violeta con el vértice en lima.
+- Antes las herramientas solo se abrían desde la racha. Ahora en el navegador hay: una tarjeta «Descarga la app» en la portada (botones Descargar y Herramientas) y dos entradas en el menú de hamburguesa («Herramientas» y «Descargar la app»). «Descargar» abre la pestaña App del Kit con el APK de Android, la instalación en iPhone y la descarga sin conexión. Dentro de la app instalada la tarjeta no se muestra.
+- Archivos: `style.css` (?v=81), `herramientas.js` (?v=18), `app.js` (?v=17), `index.html`, `manifest.webmanifest`, `assets/img/app/*`, `sw.js` (`p67-v18`).
+
+### Cambios del 28/12/2026 (8) · Cambio de sección con desplazamiento (Brandon y Claude)
+- Al cambiar de sección (Inicio, 9.º, 1.º, 2.º, 3.er año…) la pantalla se desliza: hacia adelante la nueva entra por la derecha y la anterior sale por la izquierda; hacia atrás, al revés. La barra superior se queda quieta. Usa la API de transiciones de vista (Chrome/Android y Safari recientes); donde no exista, la sección nueva entra deslizándose desde la derecha. Respeta el interruptor «Activar / quitar animaciones».
+- Se corrigió el color de la barra del navegador (`theme-color`) al cambiar de tema: ahora usa los colores nuevos.
+- Archivos: `app.js` (?v=16), `style.css` (?v=79), `index.html`, `sw.js` (`p67-v16`).
+
 ### Cambios del 28/12/2026 (7) · Simbionte mejorado y detalles tomados de dos referencias (Brandon y Claude)
 - Simbionte de los botones: vuelve sobre una base plana de tinta. La mancha ahora es amarillo resaltador (color del sitio) y también funciona con el dedo: al tocar, el tentáculo sale hacia el punto de contacto, salpica y se retrae al soltar. Se apaga solo con el interruptor «Activar / quitar animaciones» (ya no depende de la opción del sistema).
 - De las referencias: barra superior flotante con borde y sombra plana, botón principal con la flecha en una celda separada, y marcas de esquina (dos cuadros de color) en la tarjeta de portada y en la de cada año. Los colores siguen siendo los del sitio.

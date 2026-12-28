@@ -99,7 +99,7 @@
       sun.style.display = light ? 'block' : 'none';
     }
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', theme === 'light' ? '#f7f4ed' : '#101320');
+    if (meta) meta.setAttribute('content', theme === 'light' ? '#f8f6fd' : '#130d1c');
     if (persist !== false) Store.set(THEME_KEY, theme);
   }
 
@@ -122,8 +122,18 @@
   var sections = ['inicio', 'segundo', 'teoria', 'vectores', 'complejos', 'trigonometria', 'estadistica', 'ejercicios', 'bancos', 'examen', 'tercero', 'primero', 'noveno'];
   var rendered = { ejercicios: false, bancos: false, examen: false };
 
+  /* Orden visual de las secciones, para saber hacia dónde se desplaza la transición. */
+  var ORDEN = ['inicio', 'noveno', 'primero', 'segundo', 'tercero', 'teoria', 'vectores', 'complejos', 'trigonometria', 'estadistica', 'ejercicios', 'bancos', 'examen'];
   function showSection(id, options) {
     if (sections.indexOf(id) === -1) id = 'inicio';
+    var act = document.querySelector('.view.active'), de = act ? act.id : null, root = document.documentElement;
+    if (!de || de === id || !document.startViewTransition || root.classList.contains('sin-mov') || (options && options.scroll === false)) return showSectionNow(id, options);
+    root.setAttribute('data-vt', ORDEN.indexOf(id) >= ORDEN.indexOf(de) ? 'fwd' : 'back');
+    var vt = document.startViewTransition(function () { showSectionNow(id, options); });
+    vt.finished.then(function () { root.removeAttribute('data-vt'); }, function () { root.removeAttribute('data-vt'); });
+  }
+
+  function showSectionNow(id, options) {
     $$('.view').forEach(function (view) { view.classList.toggle('active', view.id === id); });
     $$('.nav-link').forEach(function (link) { link.classList.toggle('active', link.dataset.section === id); });
 

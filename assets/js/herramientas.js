@@ -640,7 +640,31 @@
   }
   setInterval(chequearAviso, 60000);
   document.addEventListener('visibilitychange', function () { if (!document.hidden) chequearAviso(); });
-  function init() { construir(); setTimeout(function () { try { cfgSync(); chequearAviso(); programarNativo(); } catch (e) {} }, 1500); try { portada(); } catch (e) {} }
+  /* Accesos visibles desde el navegador: la caja de herramientas y la descarga de la app no dependen de la racha. */
+  function enApp() { return (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone || /[?&]app=1/.test(location.search); }
+  function accesos() {
+    var nav = document.getElementById('nav');
+    if (nav && !nav.querySelector('[data-kit-ac]')) {
+      [['buscar', 'Herramientas'], ['ajus', 'Descargar la app']].forEach(function (a) {
+        if (a[0] === 'ajus' && enApp()) return;
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'nav-link nav-kit'; b.setAttribute('data-kit-ac', a[0]); b.textContent = a[1];
+        b.addEventListener('click', function () {
+          nav.classList.remove('open'); var tg = document.getElementById('navToggle'); if (tg) tg.setAttribute('aria-expanded', 'false');
+          abrirKit(a[0]);
+        });
+        nav.appendChild(b);
+      });
+    }
+    var h = document.getElementById('kitHome');
+    if (h && !enApp() && !document.getElementById('khApp')) {
+      var d = document.createElement('div'); d.id = 'khApp';
+      d.innerHTML = '<div><b>Descarga la app</b><small>Funciona sin conexión, guarda tu racha y te recuerda estudiar.</small></div>' +
+        '<button type="button" class="kh-main" data-kit-ac="ajus">Descargar</button><button type="button" data-kit-ac="buscar">Herramientas</button>';
+      d.addEventListener('click', function (e) { var b = e.target.closest('[data-kit-ac]'); if (b) abrirKit(b.getAttribute('data-kit-ac')); });
+      h.insertBefore(d, h.firstChild);
+    }
+  }
+  function init() { construir(); setTimeout(function () { try { cfgSync(); chequearAviso(); programarNativo(); } catch (e) {} }, 1500); try { portada(); } catch (e) {} try { accesos(); } catch (e) {} }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
   window.Kit67 = { abrir: abrirKit, _ok: esOk, _fmt: respCorrecta };
 })();
