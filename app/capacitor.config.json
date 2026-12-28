@@ -1,6 +1,6 @@
 {
   "appId": "io.github.chuzin29.precalculo67",
-  "appName": "Precálculo 67",
+  "appName": "Precálculo",
   "webDir": "www",
   "backgroundColor": "#f7f4ed",
   "android": { "allowMixedContent": false }
