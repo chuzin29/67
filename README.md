@@ -45,6 +45,11 @@ Se agregó un equipo de mascotas que ayudan en los tres años. Cheuscita se mant
 > **Regla del proyecto:** cada vez que alguien (con o sin Claude) cambie algo, debe dejar anotado el cambio en esta sección «Cambios», con fecha, quién lo hizo, qué archivos tocó y qué quedó pendiente. Así el resto del equipo siempre sabe qué hay de nuevo. Las entradas nuevas van arriba.
 
 
+### Cambios del 28/12/2026 (11) · Logo nuevo: parábola con su tangente (Brandon y Claude)
+- El logo ahora es una parábola con la tangente en el vértice (línea lima y punto), más gruesa y clara en tamaños pequeños. Reemplaza el trazo fino anterior en el encabezado, el favicon y los íconos de la app (192, 512, maskable y iPhone, hechos desde el mismo dibujo).
+- El nombre de la marca pasa de MAYÚSCULAS a «Precálculo».
+- Archivos: `index.html`, `style.css` (?v=84), `assets/img/app/*`, `sw.js` (`p67-v20`). Pendiente: ver el ícono en la pantalla de inicio de un teléfono real (hay que reinstalar la app o el APK para verlo).
+
 ### Cambios del 28/12/2026 (10) · Pizarra en la paleta del sitio (Brandon y Claude)
 - La pizarra pierde el marco de madera y el fondo verde: ahora tiene marco de pizarra oscuro, fondo violeta tinta, bandeja del mismo tono y tiza lima. Se ve igual en claro y oscuro.
 - Archivos: `style.css` (?v=82), `index.html`, `sw.js` (`p67-v19`). Pendiente: probar la pizarra con el dedo y con voz en un teléfono real.
