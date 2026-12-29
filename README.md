@@ -45,6 +45,12 @@ Se agregó un equipo de mascotas que ayudan en los tres años. Cheuscita se mant
 > **Regla del proyecto:** cada vez que alguien (con o sin Claude) cambie algo, debe dejar anotado el cambio en esta sección «Cambios», con fecha, quién lo hizo, qué archivos tocó y qué quedó pendiente. Así el resto del equipo siempre sabe qué hay de nuevo. Las entradas nuevas van arriba.
 
 
+### Cambios del 29/12/2026 (1) · Video en todos los temas (Brandon y Claude)
+- Los 84 temas ya tienen video: 1.er año suma 1.16–1.19 y 9.º grado estrena `videos-9.js` (14 temas) con su reproductor en `noveno-ui.js`.
+- IDs tomados de resultados reales de YouTube; no se pudo comprobar la inserción desde el entorno de pruebas. Algunos son coincidencia parcial (p. ej. 9.º 1.11 solo cubre la diagonal del cubo).
+- Archivos: `videos-9.js` (nuevo), `videos-1a.js`, `noveno-ui.js`, `index.html`, `sw.js` (p67-v21).
+- Pendiente: probar los videos en un celular real.
+
 ### Cambios del 28/12/2026 (11) · Logo nuevo: parábola con su tangente (Brandon y Claude)
 - El logo ahora es una parábola con la tangente en el vértice (línea lima y punto), más gruesa y clara en tamaños pequeños. Reemplaza el trazo fino anterior en el encabezado, el favicon y los íconos de la app (192, 512, maskable y iPhone, hechos desde el mismo dibujo).
 - El nombre de la marca pasa de MAYÚSCULAS a «Precálculo».

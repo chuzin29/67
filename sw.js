@@ -1,5 +1,5 @@
 /* Service worker: precarga todo el sitio y lo sirve sin conexión. Sube VERSION al publicar cambios. */
-var VERSION = 'p67-v20';
+var VERSION = 'p67-v21';
 var CORE = ['./', './index.html', './manifest.webmanifest'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(VERSION).then(function (c) { return c.addAll(CORE); }).then(function () { return self.skipWaiting(); }));

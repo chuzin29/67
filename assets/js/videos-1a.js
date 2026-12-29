@@ -15,4 +15,8 @@ window.VIDEOS_1A = {
   '1.13': { id: 'KchkttM-9-M', t: 'Potencia de números complejos: teorema de De Moivre' },
   '1.14': { id: 'dfxCsCZ1c3A', t: 'Medidas de tendencia central: media, mediana y moda (Matemáticas profe Alex)' },
   '1.15': { id: 'BxrJmKdPHRs', t: 'Ecuación cuadrática por fórmula general (Matemáticas profe Alex)' },
+  '1.16': { id: 'HQixLvmgqp0', t: 'Reducción al primer cuadrante' },
+  '1.17': { id: 'i5bYvkQa2Lk', t: 'Cómo resolver ecuaciones trigonométricas' },
+  '1.18': { id: '5Yj9EVLJXBM', t: 'Producto escalar y ángulo entre vectores' },
+  '1.19': { id: 'lh4kl0n8uZ8', t: 'Población y muestra: parámetro y estadígrafo' },
 };
