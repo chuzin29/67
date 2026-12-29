@@ -2878,3 +2878,9 @@ html[data-vt="back"]::view-transition-new(root) { animation-name: vt-in-l; }
 html[data-theme] #khApp button { display: inline-flex; align-items: center; justify-content: center; flex-direction: row; text-align: center; background: hsl(var(--surface)); color: hsl(var(--foreground)); border: 1px solid hsl(var(--line)); box-shadow: none; }
 html[data-theme] #khApp button.kh-main { background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); border-color: transparent; box-shadow: 0 3px 0 hsl(var(--primary) / .5); }
 @media (max-width: 860px) { .nav .nav-kit { width: 100%; display: block; } }
+
+/* Pizarra en la paleta del sitio: marco de pizarra oscuro y fondo violeta tinta, sin madera */
+.pz-frame { background: linear-gradient(145deg, hsl(268 18% 30%), hsl(268 22% 18%) 60%, hsl(268 16% 26%)); box-shadow: 0 5px 0 hsl(268 26% 12%), inset 0 1px 0 rgb(255 255 255 / .22); border-radius: var(--r-lg) var(--r-lg) var(--r-md) var(--r-md); }
+.pz-board { background: radial-gradient(ellipse at 20% 10%, rgb(255 255 255 / .07), transparent 55%), linear-gradient(165deg, hsl(266 34% 17%), hsl(268 38% 11%)); }
+.pz-tray { background: linear-gradient(hsl(268 16% 30%), hsl(268 22% 19%)); box-shadow: 0 5px 0 hsl(268 26% 12%), inset 0 1px 0 rgb(255 255 255 / .2); border-radius: 0 0 var(--r-md) var(--r-md); }
+.pz-gy { background: hsl(76 90% 62%); }

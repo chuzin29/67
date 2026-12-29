@@ -45,6 +45,10 @@ Se agregó un equipo de mascotas que ayudan en los tres años. Cheuscita se mant
 > **Regla del proyecto:** cada vez que alguien (con o sin Claude) cambie algo, debe dejar anotado el cambio en esta sección «Cambios», con fecha, quién lo hizo, qué archivos tocó y qué quedó pendiente. Así el resto del equipo siempre sabe qué hay de nuevo. Las entradas nuevas van arriba.
 
 
+### Cambios del 28/12/2026 (10) · Pizarra en la paleta del sitio (Brandon y Claude)
+- La pizarra pierde el marco de madera y el fondo verde: ahora tiene marco de pizarra oscuro, fondo violeta tinta, bandeja del mismo tono y tiza lima. Se ve igual en claro y oscuro.
+- Archivos: `style.css` (?v=82), `index.html`, `sw.js` (`p67-v19`). Pendiente: probar la pizarra con el dedo y con voz en un teléfono real.
+
 ### Cambios del 28/12/2026 (9) · Vuelven los morados y accesos a la app y herramientas en el navegador (Brandon y Claude)
 - Colores: se devuelven los morados de antes (oscuro: violeta con lima; claro: hoja cuadriculada con tinte lila y violeta intenso). Se conserva lo nuevo: tipografía, botones planos, barra flotante, cuadrícula. Se quitó el azul tinta y el verde pizarra; el logo y los íconos de la app ahora son violeta con el vértice en lima.
 - Antes las herramientas solo se abrían desde la racha. Ahora en el navegador hay: una tarjeta «Descarga la app» en la portada (botones Descargar y Herramientas) y dos entradas en el menú de hamburguesa («Herramientas» y «Descargar la app»). «Descargar» abre la pestaña App del Kit con el APK de Android, la instalación en iPhone y la descarga sin conexión. Dentro de la app instalada la tarjeta no se muestra.
