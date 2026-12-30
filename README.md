@@ -45,6 +45,12 @@ Se agregó un equipo de mascotas que ayudan en los tres años. Cheuscita se mant
 > **Regla del proyecto:** cada vez que alguien (con o sin Claude) cambie algo, debe dejar anotado el cambio en esta sección «Cambios», con fecha, quién lo hizo, qué archivos tocó y qué quedó pendiente. Así el resto del equipo siempre sabe qué hay de nuevo. Las entradas nuevas van arriba.
 
 
+### Cambios del 30/12/2026 (1) · Feed «Para ti» con clips con voz (Brandon y Claude)
+- Clips verticales de ~30 s: escenas animadas narradas con la voz en español del dispositivo (`speechSynthesis`), 4–5 por tema. Hay 302: 9.º (70), 1.er año (92), 3.er año (134) y 2.º año solo el tema 1.17 (6).
+- Feed `Para ti` (botón en el menú): scroll vertical, filtro por año, con/sin voz, «Abrir tema», pasa solo al siguiente y marca los vistos (`localStorage` `p67.clips.v1`).
+- Archivos: `clips.js`, `feed.js`, `clips.css`, `clips-*.js` (datos), `index.html`, `sw.js` (p67-v22).
+- Pendiente: clips de 2.º año (temas 1.1–1.16 y 1.18–1.24); oír la voz en un celular real; en PC la voz depende del navegador.
+
 ### Cambios del 29/12/2026 (1) · Video en todos los temas (Brandon y Claude)
 - Los 84 temas ya tienen video: 1.er año suma 1.16–1.19 y 9.º grado estrena `videos-9.js` (14 temas) con su reproductor en `noveno-ui.js`.
 - IDs tomados de resultados reales de YouTube; no se pudo comprobar la inserción desde el entorno de pruebas. Algunos son coincidencia parcial (p. ej. 9.º 1.11 solo cubre la diagonal del cubo).
