@@ -45,6 +45,11 @@ Se agregó un equipo de mascotas que ayudan en los tres años. Cheuscita se mant
 > **Regla del proyecto:** cada vez que alguien (con o sin Claude) cambie algo, debe dejar anotado el cambio en esta sección «Cambios», con fecha, quién lo hizo, qué archivos tocó y qué quedó pendiente. Así el resto del equipo siempre sabe qué hay de nuevo. Las entradas nuevas van arriba.
 
 
+### Cambios del 31/12/2026 (2) · Carga diferida de clips y dato corregido (Brandon y Claude)
+- Los 13 archivos de clips (~400 KB) ya no se cargan al abrir la página: se piden al abrir «Para ti» y quedan en el precache sin conexión.
+- Corregido en 3.er año 1.21: (e<sup>−π</sup> + 1)/2 ≈ 0.522 (decía 0.524).
+- Archivos: `feed.js`, `index.html`, `data-3a-u4.js`, `sw.js` (p67-v24).
+
 ### Cambios del 31/12/2026 (1) · Clips de 2.º año: ya hay clips en los 84 temas (Brandon y Claude)
 - Se suman 120 clips de 2.º año (24 temas), 4–5 por tema. El feed «Para ti» queda con 416 clips.
 - Archivos: `clips-2a-a.js` … `clips-2a-e.js`, `index.html`, `sw.js` (p67-v23).

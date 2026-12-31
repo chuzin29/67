@@ -1,5 +1,5 @@
 /* Service worker: precarga todo el sitio y lo sirve sin conexión. Sube VERSION al publicar cambios. */
-var VERSION = 'p67-v23';
+var VERSION = 'p67-v24';
 var CORE = ['./', './index.html', './manifest.webmanifest'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(VERSION).then(function (c) { return c.addAll(CORE); }).then(function () { return self.skipWaiting(); }));
@@ -11,7 +11,7 @@ self.addEventListener('activate', function (e) {
 self.addEventListener('message', function (e) {
   if (e.data !== 'precache') return;
   e.waitUntil(fetch('./index.html').then(function (r) { return r.text(); }).then(function (h) {
-    var urls = ['cheuscita.webp', 'assets/img/mascotas/mamoi.webp?v=2','assets/img/mascotas/manchita-rovin.webp?v=2','assets/img/mascotas/manchita.webp?v=2','assets/img/mascotas/pugsito.webp?v=2','assets/img/mascotas/rockytos.webp?v=2','assets/img/mascotas/rovin.webp?v=2'], re = /(?:src|href)="(assets\/[^"]+)"/g, m;
+    var urls = ['assets/js/clips-9-a.js?v=1', 'assets/js/clips-9-b.js?v=1', 'assets/js/clips-1a-a.js?v=1', 'assets/js/clips-1a-b.js?v=1', 'assets/js/clips-1a-c.js?v=1', 'assets/js/clips-2a-a.js?v=1', 'assets/js/clips-2a-b.js?v=1', 'assets/js/clips-2a-c.js?v=1', 'assets/js/clips-2a-d.js?v=1', 'assets/js/clips-2a-e.js?v=1', 'assets/js/clips-3a-a.js?v=1', 'assets/js/clips-3a-b.js?v=1', 'assets/js/clips-3a-c.js?v=1', 'cheuscita.webp', 'assets/img/mascotas/mamoi.webp?v=2','assets/img/mascotas/manchita-rovin.webp?v=2','assets/img/mascotas/manchita.webp?v=2','assets/img/mascotas/pugsito.webp?v=2','assets/img/mascotas/rockytos.webp?v=2','assets/img/mascotas/rovin.webp?v=2'], re = /(?:src|href)="(assets\/[^"]+)"/g, m;
     while ((m = re.exec(h))) urls.push(m[1]);
     return caches.open(VERSION).then(function (c) { return Promise.all(urls.map(function (u) { return c.add(u).catch(function () {}); })); });
   }));

@@ -82,8 +82,15 @@
     if (global.showSection) global.showSection(sec);
     setTimeout(function () { var b = document.querySelector('#' + sec + ' [data-open="' + tid + '"]'); if (b) b.click(); }, 450);
   }
+  var ARCH = ['clips-9-a.js', 'clips-9-b.js', 'clips-1a-a.js', 'clips-1a-b.js', 'clips-1a-c.js', 'clips-2a-a.js', 'clips-2a-b.js', 'clips-2a-c.js', 'clips-2a-d.js', 'clips-2a-e.js', 'clips-3a-a.js', 'clips-3a-b.js', 'clips-3a-c.js'], cargado = false;
+  function cargar(cb) {
+    if (cargado) return cb(); var n = ARCH.length;
+    ARCH.forEach(function (a) { var s = document.createElement('script'); s.src = 'assets/js/' + a + '?v=1'; s.onload = s.onerror = function () { if (--n === 0) { cargado = true; cb(); } }; document.head.appendChild(s); });
+  }
   function abrir() {
-    construir(); ov.hidden = false; document.documentElement.classList.add('fd-abierto'); marcarMute(); pintar();
+    construir(); ov.hidden = false; document.documentElement.classList.add('fd-abierto'); marcarMute();
+    sc.innerHTML = '<p class="fd-vacio">Cargando clips…</p>';
+    cargar(function () { if (!ov.hidden) pintar(); });
     if (global.speechSynthesis) { try { global.speechSynthesis.cancel(); } catch (e) {} }
   }
   function cerrar() { if (!ov) return; if (ctrl) { ctrl.stop(); ctrl = null; } activo = null; ov.hidden = true; document.documentElement.classList.remove('fd-abierto'); }
