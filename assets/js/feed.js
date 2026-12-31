@@ -2,9 +2,9 @@
 (function (global) {
   'use strict';
   var ANIOS = [['CLIPS_9', 'CURSO_9', 'noveno', '9.º grado'], ['CLIPS_1A', 'CURSO_1A', 'primero', '1.er año'], ['CLIPS_2A', 'CURSO_2A', 'segundo', '2.º año'], ['CLIPS_3A', 'CURSO_3A', 'tercero', '3.er año']];
-  var LS = 'p67.clips.v1', ov, sc, filtro = 'todos', ctrl = null, activo = null, muted = false, vistos = {}, items = [];
-  try { var s = JSON.parse(localStorage.getItem(LS) || '{}'); vistos = s.vistos || {}; muted = !!s.muted; } catch (e) {}
-  function guardar() { try { localStorage.setItem(LS, JSON.stringify({ vistos: vistos, muted: muted })); } catch (e) {} }
+  var LS = 'p67.clips.v1', ov, sc, filtro = 'todos', ctrl = null, activo = null, muted = false, vel = 1.03, vistos = {}, items = [];
+  try { var s = JSON.parse(localStorage.getItem(LS) || '{}'); vistos = s.vistos || {}; muted = !!s.muted; vel = s.vel || 1.03; } catch (e) {}
+  function guardar() { try { localStorage.setItem(LS, JSON.stringify({ vistos: vistos, muted: muted, vel: vel })); } catch (e) {} }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
   function reunir() {
@@ -26,7 +26,7 @@
     if (ov) return;
     ov = document.createElement('div'); ov.id = 'feed67'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', 'Para ti: clips de matemática');
     ov.hidden = true;
-    ov.innerHTML = '<div class="fd-top"><button type="button" class="fd-x" data-fd="cerrar">Cerrar</button><div class="fd-chips" role="group" aria-label="Filtrar por año"></div><button type="button" class="fd-mute" data-fd="mute" aria-pressed="false"></button></div><div class="fd-sc" tabindex="-1"></div>';
+    ov.innerHTML = '<div class="fd-top"><button type="button" class="fd-x" data-fd="cerrar">Cerrar</button><div class="fd-chips" role="group" aria-label="Filtrar por año"></div><button type="button" class="fd-vel" data-fd="vel"></button><button type="button" class="fd-mute" data-fd="mute" aria-pressed="false"></button></div><p class="fd-aviso" hidden></p><div class="fd-sc" tabindex="-1"></div>';
     document.body.appendChild(ov); sc = ov.querySelector('.fd-sc');
     var chips = ov.querySelector('.fd-chips');
     [['todos', 'Todos']].concat(ANIOS.map(function (a) { return [a[2], a[3]]; })).forEach(function (c) {
@@ -38,15 +38,16 @@
         var q = a.getAttribute('data-fd');
         if (q === 'cerrar') cerrar();
         else if (q === 'mute') { muted = !muted; guardar(); marcarMute(); if (ctrl) ctrl.mute(muted); }
+        else if (q === 'vel') { vel = vel >= 1.4 ? 0.9 : vel < 1 ? 1.03 : vel < 1.2 ? 1.25 : 1.45; global.Clips.rate = vel; guardar(); marcarMute(); if (ctrl) ctrl.mute(muted); }
         else if (q === 'tema') abrirTema(a.getAttribute('data-sec'), a.getAttribute('data-tid'));
         else if (q === 'sig') sigSlide(a.closest('.fd-slide'));
         return;
       }
-      var card = e.target.closest('.cl-card'); if (card && card.parentNode === (activo && activo.host.parentNode)) { ctrl && ctrl.toggle(); }
+      var card = e.target.closest('.cl-card'); if (card && activo && card === activo.host.parentNode) { ctrl && ctrl.toggle(); }
     });
     document.addEventListener('keydown', function (e) { if (!ov.hidden && e.key === 'Escape') cerrar(); });
   }
-  function marcarMute() { var b = ov.querySelector('.fd-mute'); b.textContent = muted ? 'Sin voz' : 'Con voz'; b.setAttribute('aria-pressed', muted ? 'true' : 'false'); }
+  function marcarMute() { var v = ov.querySelector('.fd-vel'); v.textContent = 'Voz ' + ({ '0.9': '0,9', '1.03': '1', '1.25': '1,25', '1.45': '1,5' }[String(vel)] || '1') + '×'; global.Clips.rate = vel; var b = ov.querySelector('.fd-mute'); b.textContent = muted ? 'Sin voz' : 'Con voz'; b.setAttribute('aria-pressed', muted ? 'true' : 'false'); }
 
   function pintar() {
     if (ctrl) { ctrl.stop(); ctrl = null; } activo = null;
@@ -90,7 +91,7 @@
   function abrir() {
     construir(); ov.hidden = false; document.documentElement.classList.add('fd-abierto'); marcarMute();
     sc.innerHTML = '<p class="fd-vacio">Cargando clips…</p>';
-    cargar(function () { if (!ov.hidden) pintar(); });
+    cargar(function () { if (ov.hidden) return; pintar(); var av = ov.querySelector('.fd-aviso'); var sin = !global.Clips.hayVoz(); av.hidden = !sin || muted; av.textContent = 'Este dispositivo no tiene voz en español. Verás los clips con subtítulos y sin sonido.'; });
     if (global.speechSynthesis) { try { global.speechSynthesis.cancel(); } catch (e) {} }
   }
   function cerrar() { if (!ov) return; if (ctrl) { ctrl.stop(); ctrl = null; } activo = null; ov.hidden = true; document.documentElement.classList.remove('fd-abierto'); }
@@ -101,7 +102,12 @@
     b.addEventListener('click', function () { nav.classList.remove('open'); var tg = document.getElementById('navToggle'); if (tg) tg.setAttribute('aria-expanded', 'false'); abrir(); });
     nav.insertBefore(b, nav.firstChild);
   }
+  function botonPortada() {
+    var h = document.querySelector('.hero-actions'); if (!h || h.querySelector('[data-feed-hero]')) return;
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'btn btn-ghost'; b.setAttribute('data-feed-hero', '1'); b.textContent = 'Ver clips: Para ti';
+    b.addEventListener('click', abrir); h.appendChild(b);
+  }
   global.Feed67 = { abrir: abrir, cerrar: cerrar };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boton); else boton();
-  setTimeout(boton, 1800); // por si el menú se arma después
+  setTimeout(boton, 1800); if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', botonPortada); else botonPortada(); // por si el menú se arma después
 })(window);

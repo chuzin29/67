@@ -22,7 +22,7 @@
     var ss = global.speechSynthesis;
     if (!ss) return null;
     var u = new SpeechSynthesisUtterance(texto);
-    u.lang = voz ? voz.lang : 'es-MX'; if (voz) u.voice = voz; u.rate = 1.03; u.pitch = 1;
+    u.lang = voz ? voz.lang : 'es-MX'; if (voz) u.voice = voz; u.rate = global.Clips.rate || 1.03; u.pitch = 1;
     u.onend = fin; u.onerror = fin;
     ss.speak(u); return u;
   }
@@ -66,5 +66,5 @@
     show(0);
     return api;
   }
-  global.Clips = { play: play, hayVoz: function () { return !!(global.speechSynthesis && voz); } };
+  global.Clips = { rate: 1.03, play: play, hayVoz: function () { return !!(global.speechSynthesis && voz); } };
 })(window);

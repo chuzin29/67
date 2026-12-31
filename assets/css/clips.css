@@ -37,3 +37,10 @@ html.fd-abierto{overflow:hidden}
 
 .cl-l.cl-xl{font-size:clamp(24px,7.2vw,34px);line-height:1.2;font-weight:600}
 .cl-stage .cl-l:first-child:not(.cl-xl){margin-top:0}
+
+.cl-paused::after{content:'En pausa';position:absolute;top:44px;right:14px;font-size:12px;padding:4px 8px;border-radius:6px;background:hsl(var(--foreground));color:hsl(var(--background))}
+.fd-aviso{margin:0;padding:8px 14px;font-size:13px;background:hsl(var(--surface));border-bottom:1px solid hsl(var(--border));color:hsl(var(--muted-foreground))}
+.fd-aviso[hidden]{display:none}
+.fd-top{flex-wrap:wrap}
+.fd-top .fd-x{order:1}.fd-top .fd-vel{order:2;margin-left:auto}.fd-top .fd-mute{order:3}
+.fd-chips{order:4;flex-basis:100%}
