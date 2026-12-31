@@ -128,3 +128,30 @@ html.sin-mov .cl-art-svg *,html.sin-mov .cl-conf i,html.sin-mov .cl-l .math,html
 .cl-art{position:static;flex:1;min-width:0;height:100%;opacity:1;align-items:center;order:2}
 .cl-art-svg{width:100%;height:92%}
 html.fd-abierto #kitAppbar{display:none}
+
+/* fondos de escena */
+.cl-bg{position:absolute;inset:0;z-index:0;overflow:hidden;border-radius:inherit;pointer-events:none}
+.cl-bg-svg{width:100%;height:100%;display:block}
+.cl-bars,.cl-stage,.cl-man,.cl-cap{position:relative;z-index:1}
+.cl-host[data-bg]{background-image:none!important;background-color:transparent!important}
+.cl-host[data-bg=cuaderno]{background-image:none}
+.cl-bg-svg .sol{fill:hsl(var(--accent));opacity:.95}
+.cl-bg-svg .nube ellipse,.cl-bg-svg .nubes ellipse{fill:hsl(0 0% 100%/.85)}
+.cl-bg-svg .nube{animation:cl-nube 40s linear infinite alternate}
+.cl-bg-svg .col1{fill:hsl(var(--primary)/.22)}.cl-bg-svg .col2{fill:hsl(var(--primary)/.36)}
+.cl-bg-svg .ciudad rect{fill:hsl(var(--foreground)/.2)}
+.cl-bg-svg .vent rect{fill:hsl(var(--accent));opacity:.9}
+.cl-bg-svg .est{fill:#fff;animation:cl-titila 2.6s ease-in-out infinite alternate}
+.cl-bg-svg .tiza path,.cl-bg-svg .tiza circle{fill:none;stroke:hsl(0 0% 100%/.28);stroke-width:2;stroke-linecap:round}
+.cl-bg-svg .rejilla path{stroke:hsl(var(--primary)/.14);stroke-width:.8;fill:none}
+.cl-bg-svg .margen{stroke:hsl(var(--primary)/.35);stroke-width:1.2;fill:none}
+.cl-bg-svg .anillas circle{fill:hsl(var(--background));stroke:hsl(var(--foreground)/.35);stroke-width:1.5}
+@keyframes cl-nube{from{transform:translateX(-22px)}to{transform:translateX(34px)}}
+@keyframes cl-titila{from{opacity:.25}to{opacity:1}}
+.cl-host[data-bg=noche],.cl-host[data-bg=pizarra]{--foreground:260 30% 96%;--surface:268 28% 19%;--border:268 20% 36%;--muted-foreground:260 22% 82%;--background:268 30% 10%;--primary:270 88% 76%}
+.cl-host[data-bg=noche] .cl-art-svg .pri,.cl-host[data-bg=pizarra] .cl-art-svg .pri{stroke:hsl(270 88% 78%)}
+.cl-card:has(.cl-host[data-bg=noche]),.cl-card:has(.cl-host[data-bg=pizarra]){border-color:hsl(268 20% 30%)}
+.cl-host[data-bg] .cl-cap{background:linear-gradient(transparent,hsl(var(--background)/.55) 40%)}
+html.sin-mov .cl-bg-svg *{animation:none!important}
+.cl-host{color:hsl(var(--foreground))}
+.cl-bg-svg .sol{opacity:.8}

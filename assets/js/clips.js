@@ -75,7 +75,8 @@
   function play(host, clip, opts) {
     opts = opts || {};
     var ss = global.speechSynthesis, nat = nativo(), i = -1, muted = !!opts.muted, paused = false, dead = false, timers = [], gen = 0;
-    host.innerHTML = '<div class="cl-bars">' + clip.escenas.map(function () { return '<i><b></b></i>'; }).join('') + '</div>' +
+    var fb = global.ClipsGfx ? global.ClipsGfx.fondoDe(clip.id + (opts.contexto || '')) : null; if (fb) host.setAttribute('data-bg', fb); else host.removeAttribute('data-bg');
+    host.innerHTML = (fb ? '<div class="cl-bg">' + global.ClipsGfx.fondoSvg(fb) + '</div>' : '') + '<div class="cl-bars">' + clip.escenas.map(function () { return '<i><b></b></i>'; }).join('') + '</div>' +
       '<div class="cl-stage" aria-live="polite"></div><div class="cl-man">' + manSvg() + '<div class="cl-art"></div></div><div class="cl-cap"></div>';
     var bars = host.querySelectorAll('.cl-bars i b'), stage = host.querySelector('.cl-stage'), cap = host.querySelector('.cl-cap'), art = host.querySelector('.cl-art'), man = host.querySelector('.cl-man'), svg = man.querySelector('svg');
     ponerPose(svg, 'idle');

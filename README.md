@@ -45,6 +45,10 @@ Se agregó un equipo de mascotas que ayudan en los tres años. Cheuscita se mant
 > **Regla del proyecto:** cada vez que alguien (con o sin Claude) cambie algo, debe dejar anotado el cambio en esta sección «Cambios», con fecha, quién lo hizo, qué archivos tocó y qué quedó pendiente. Así el resto del equipo siempre sabe qué hay de nuevo. Las entradas nuevas van arriba.
 
 
+### Cambios del 31/12/2026 (9) · Fondos de escena para los clips (Brandon y Claude)
+- Cinco escenarios dibujados en SVG, uno por clip (fijo según su id): cielo con nubes y colinas, atardecer con ciudad, noche con estrellas y luna, pizarra de tiza con marco de madera y hoja de cuaderno con anillas. En noche y pizarra los colores del clip se invierten para que el texto se lea.
+- Archivos: `clips-gfx.js` (v3), `clips.css` (v11), `clips.js` (v10), `index.html`, `sw.js` (p67-v32).
+
 ### Cambios del 31/12/2026 (8) · Clips más gráficos: dibujos que se trazan, marcador y confeti (Brandon y Claude)
 - Cada clip dibuja una ilustración animada junto al muñeco, elegida por palabras clave del tema (parábola, triángulo, circunferencia, seno, derivada, integral, dados, barras, vectores, matriz, elipse, etc.; si no hay coincidencia, una cuadrícula con curva). Nuevo `clips-gfx.js`.
 - Fondo punteado con 4 paletas que cambian por escena, fórmulas con resaltador animado, notas con ligera inclinación, transición lateral entre escenas y confeti en la escena final.
