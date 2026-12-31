@@ -45,6 +45,10 @@ Se agregó un equipo de mascotas que ayudan en los tres años. Cheuscita se mant
 > **Regla del proyecto:** cada vez que alguien (con o sin Claude) cambie algo, debe dejar anotado el cambio en esta sección «Cambios», con fecha, quién lo hizo, qué archivos tocó y qué quedó pendiente. Así el resto del equipo siempre sabe qué hay de nuevo. Las entradas nuevas van arriba.
 
 
+### Cambios del 31/12/2026 (5) · Acceso a los clips desde cada tema (Brandon y Claude)
+- En la pestaña «Video» de cada tema aparece «Ver clips cortos de este tema», que abre el feed filtrado a ese tema (chip «Este tema»).
+- Archivos: `feed.js` (v5), `index.html`, `sw.js` (p67-v27).
+
 ### Cambios del 31/12/2026 (4) · Feed: velocidad de voz, aviso sin voz, pausa y acceso en portada (Brandon y Claude)
 - Botón «Voz N×» (0,9 / 1 / 1,25 / 1,5) guardado en `localStorage`; aviso si el dispositivo no tiene voz en español; indicador «En pausa»; botón «Ver clips: Para ti» en la portada; barra superior en dos filas para que quepa en móvil.
 - Corregido: tocar la tarjeta no pausaba el clip.

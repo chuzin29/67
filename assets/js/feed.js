@@ -2,7 +2,7 @@
 (function (global) {
   'use strict';
   var ANIOS = [['CLIPS_9', 'CURSO_9', 'noveno', '9.º grado'], ['CLIPS_1A', 'CURSO_1A', 'primero', '1.er año'], ['CLIPS_2A', 'CURSO_2A', 'segundo', '2.º año'], ['CLIPS_3A', 'CURSO_3A', 'tercero', '3.er año']];
-  var LS = 'p67.clips.v1', ov, sc, filtro = 'todos', ctrl = null, activo = null, muted = false, vel = 1.03, vistos = {}, items = [];
+  var ultimo = null, temaSel = null, LS = 'p67.clips.v1', ov, sc, filtro = 'todos', ctrl = null, activo = null, muted = false, vel = 1.03, vistos = {}, items = [];
   try { var s = JSON.parse(localStorage.getItem(LS) || '{}'); vistos = s.vistos || {}; muted = !!s.muted; vel = s.vel || 1.03; } catch (e) {}
   function guardar() { try { localStorage.setItem(LS, JSON.stringify({ vistos: vistos, muted: muted, vel: vel })); } catch (e) {} }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -52,7 +52,11 @@
   function pintar() {
     if (ctrl) { ctrl.stop(); ctrl = null; } activo = null;
     ov.querySelectorAll('.fd-chips button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-f') === filtro); });
-    items = reunir().filter(function (o) { return filtro === 'todos' || o.sec === filtro; });
+    var ch = ov.querySelector('.fd-chips [data-f=tema]'); if (ch) ch.parentNode.removeChild(ch);
+    if (temaSel) { var tb = document.createElement('button'); tb.type = 'button'; tb.setAttribute('data-f', 'tema'); tb.textContent = 'Este tema'; ov.querySelector('.fd-chips').insertBefore(tb, ov.querySelector('.fd-chips').firstChild); }
+    else if (filtro === 'tema') filtro = 'todos';
+    ov.querySelectorAll('.fd-chips button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-f') === filtro); });
+    items = reunir().filter(function (o) { return filtro === 'tema' ? (temaSel && o.sec === temaSel.sec && o.tid === temaSel.tid) : (filtro === 'todos' || o.sec === filtro); });
     if (!items.length) { sc.innerHTML = '<p class="fd-vacio">Aún no hay clips para este año.</p>'; return; }
     sc.innerHTML = items.map(function (o, i) {
       return '<section class="fd-slide" data-i="' + i + '"><div class="cl-card"><div class="cl-host"></div></div>' +
@@ -88,7 +92,8 @@
     if (cargado) return cb(); var n = ARCH.length;
     ARCH.forEach(function (a) { var s = document.createElement('script'); s.src = 'assets/js/' + a + '?v=1'; s.onload = s.onerror = function () { if (--n === 0) { cargado = true; cb(); } }; document.head.appendChild(s); });
   }
-  function abrir() {
+  function abrir(tema) {
+    temaSel = tema && tema.sec ? tema : null; filtro = temaSel ? 'tema' : (filtro === 'tema' ? 'todos' : filtro);
     construir(); ov.hidden = false; document.documentElement.classList.add('fd-abierto'); marcarMute();
     sc.innerHTML = '<p class="fd-vacio">Cargando clips…</p>';
     cargar(function () { if (ov.hidden) return; pintar(); var av = ov.querySelector('.fd-aviso'); var sin = !global.Clips.hayVoz(); av.hidden = !sin || muted; av.textContent = 'Este dispositivo no tiene voz en español. Verás los clips con subtítulos y sin sonido.'; });
@@ -105,7 +110,20 @@
   function botonPortada() {
     var h = document.querySelector('.hero-actions'); if (!h || h.querySelector('[data-feed-hero]')) return;
     var b = document.createElement('button'); b.type = 'button'; b.className = 'btn btn-ghost'; b.setAttribute('data-feed-hero', '1'); b.textContent = 'Ver clips: Para ti';
-    b.addEventListener('click', abrir); h.appendChild(b);
+    b.addEventListener('click', function () { abrir(); }); h.appendChild(b);
+  }
+  document.addEventListener('click', function (e) {
+    var o = e.target.closest && e.target.closest('[data-open]');
+    if (o) { var v = o.closest('section.view'); if (v) ultimo = { sec: v.id, tid: o.getAttribute('data-open') }; }
+    var t = e.target.closest && e.target.closest('[data-tab=video]');
+    if (t) setTimeout(function () { accesoTema(); }, 150);
+  }, true);
+  function accesoTema() {
+    var v = document.querySelector('section.view.active'); if (!v || !ultimo || ultimo.sec !== v.id) return;
+    var panel = v.querySelector('.s2-panel'); if (!panel || panel.querySelector('[data-feed-tema]')) return;
+    var d = document.createElement('div'); d.className = 's2-toolrow'; d.innerHTML = '<button type="button" class="btn btn-primary btn-sm" data-feed-tema="1">Ver clips cortos de este tema</button>';
+    d.firstChild.addEventListener('click', function () { abrir(ultimo); });
+    panel.insertBefore(d, panel.firstChild);
   }
   global.Feed67 = { abrir: abrir, cerrar: cerrar };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boton); else boton();
