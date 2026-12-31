@@ -45,6 +45,12 @@ Se agregó un equipo de mascotas que ayudan en los tres años. Cheuscita se mant
 > **Regla del proyecto:** cada vez que alguien (con o sin Claude) cambie algo, debe dejar anotado el cambio en esta sección «Cambios», con fecha, quién lo hizo, qué archivos tocó y qué quedó pendiente. Así el resto del equipo siempre sabe qué hay de nuevo. Las entradas nuevas van arriba.
 
 
+### Cambios del 31/12/2026 (8) · Clips más gráficos: dibujos que se trazan, marcador y confeti (Brandon y Claude)
+- Cada clip dibuja una ilustración animada junto al muñeco, elegida por palabras clave del tema (parábola, triángulo, circunferencia, seno, derivada, integral, dados, barras, vectores, matriz, elipse, etc.; si no hay coincidencia, una cuadrícula con curva). Nuevo `clips-gfx.js`.
+- Fondo punteado con 4 paletas que cambian por escena, fórmulas con resaltador animado, notas con ligera inclinación, transición lateral entre escenas y confeti en la escena final.
+- La barra inferior se oculta mientras el feed está abierto (tapaba los botones).
+- Archivos: `clips-gfx.js` (nuevo), `clips.js` (v9), `clips.css` (v9), `feed.js` (v6), `index.html`, `sw.js` (p67-v31).
+
 ### Cambios del 31/12/2026 (7) · Barra inferior en el APK, «Para ti» a mano y muñeco que camina (Brandon y Claude)
 - La barra inferior de la app (Inicio, Mi panel, Buscar, Para ti, Más) no salía en el APK porque el WebView de Capacitor no cuenta como «instalada»: ahora se detecta con `Capacitor.isNativePlatform()` y también sale en el celular desde el navegador (≤ 760 px). «Reto» pasó a «Para ti» (el reto sigue en Mi panel/Más). En el APK ya no ofrece «Descargar la app».
 - El muñeco entra caminando en cada escena, parpadea y asiente al hablar.

@@ -66,12 +66,18 @@
     var sm = svg.querySelector('.simb'); sm.textContent = pose === 'pregunta' ? '?' : pose === 'ojo' ? '!' : pose === 'celebra' ? '★' : '';
   }
 
+  function confeti(man, si) {
+    var c = man.querySelector('.cl-conf'); if (c) c.remove(); if (!si) return;
+    c = document.createElement('div'); c.className = 'cl-conf'; var h = '';
+    for (var k = 0; k < 14; k++) h += '<i style="--x:' + (Math.round(Math.random() * 200 - 100)) + 'px;--y:' + (Math.round(Math.random() * 90 + 30)) + 'px;--r:' + Math.round(Math.random() * 360) + 'deg;--d:' + (Math.random() * .25).toFixed(2) + 's;--c:' + (k % 3) + '"></i>';
+    c.innerHTML = h; man.appendChild(c);
+  }
   function play(host, clip, opts) {
     opts = opts || {};
     var ss = global.speechSynthesis, nat = nativo(), i = -1, muted = !!opts.muted, paused = false, dead = false, timers = [], gen = 0;
     host.innerHTML = '<div class="cl-bars">' + clip.escenas.map(function () { return '<i><b></b></i>'; }).join('') + '</div>' +
-      '<div class="cl-stage" aria-live="polite"></div><div class="cl-man">' + manSvg() + '</div><div class="cl-cap"></div>';
-    var bars = host.querySelectorAll('.cl-bars i b'), stage = host.querySelector('.cl-stage'), cap = host.querySelector('.cl-cap'), man = host.querySelector('.cl-man'), svg = man.querySelector('svg');
+      '<div class="cl-stage" aria-live="polite"></div><div class="cl-man">' + manSvg() + '<div class="cl-art"></div></div><div class="cl-cap"></div>';
+    var bars = host.querySelectorAll('.cl-bars i b'), stage = host.querySelector('.cl-stage'), cap = host.querySelector('.cl-cap'), art = host.querySelector('.cl-art'), man = host.querySelector('.cl-man'), svg = man.querySelector('svg');
     ponerPose(svg, 'idle');
     function clear() { timers.forEach(clearTimeout); timers = []; man.classList.remove('habla'); if (nat) { try { nat.stop(); } catch (x) {} } if (ss) ss.cancel(); }
     function show(n) {
@@ -89,6 +95,9 @@
       var ls = stage.querySelectorAll('.cl-l'), step = dur * 0.8 / (ls.length + 0.5);
       Array.prototype.forEach.call(ls, function (el, k) { timers.push(setTimeout(function () { el.classList.add('on'); }, 350 + k * step)); });
       cap.textContent = e.voz;
+      if (global.ClipsGfx) { var kk = global.ClipsGfx.pick(opts.contexto || clip.titulo); if (kk === 'defecto') kk = global.ClipsGfx.pick(e.voz); art.innerHTML = global.ClipsGfx.svg(kk); art.setAttribute('data-n', n % 4); }
+      host.setAttribute('data-pal', n % 4);
+      confeti(man, svg.getAttribute('data-pose') === 'celebra');
       ponerPose(svg, poseDe(e, n, clip.escenas.length)); man.classList.add('habla');
       man.classList.remove('camina'); void man.offsetWidth; man.classList.add('camina'); timers.push(setTimeout(function () { man.classList.remove('camina'); }, 900));
       void bars[n].offsetWidth; bars[n].style.transition = 'width ' + dur + 'ms linear'; bars[n].style.width = '100%';

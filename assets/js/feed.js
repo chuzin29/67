@@ -80,7 +80,7 @@
     if (ctrl) ctrl.stop();
     var o = items[+slide.getAttribute('data-i')], host = slide.querySelector('.cl-host');
     activo = { slide: slide, host: host };
-    ctrl = global.Clips.play(host, o.clip, { muted: muted, onEnd: function () { vistos[o.clip.id + o.sec] = 1; guardar(); sigSlide(slide); } });
+    ctrl = global.Clips.play(host, o.clip, { contexto: o.tema + ' ' + o.clip.titulo, muted: muted, onEnd: function () { vistos[o.clip.id + o.sec] = 1; guardar(); sigSlide(slide); } });
   }
   function abrirTema(sec, tid) {
     cerrar();
