@@ -45,6 +45,11 @@ Se agregó un equipo de mascotas que ayudan en los tres años. Cheuscita se mant
 > **Regla del proyecto:** cada vez que alguien (con o sin Claude) cambie algo, debe dejar anotado el cambio en esta sección «Cambios», con fecha, quién lo hizo, qué archivos tocó y qué quedó pendiente. Así el resto del equipo siempre sabe qué hay de nuevo. Las entradas nuevas van arriba.
 
 
+### Cambios del 31/12/2026 (1) · Clips de 2.º año: ya hay clips en los 84 temas (Brandon y Claude)
+- Se suman 120 clips de 2.º año (24 temas), 4–5 por tema. El feed «Para ti» queda con 416 clips.
+- Archivos: `clips-2a-a.js` … `clips-2a-e.js`, `index.html`, `sw.js` (p67-v23).
+- Pendiente: oír la voz en un celular real; corregir en 3.er año 1.21 el dato (e<sup>−π</sup>+1)/2 ≈ 0.522 (decía 0.524).
+
 ### Cambios del 30/12/2026 (1) · Feed «Para ti» con clips con voz (Brandon y Claude)
 - Clips verticales de ~30 s: escenas animadas narradas con la voz en español del dispositivo (`speechSynthesis`), 4–5 por tema. Hay 302: 9.º (70), 1.er año (92), 3.er año (134) y 2.º año solo el tema 1.17 (6).
 - Feed `Para ti` (botón en el menú): scroll vertical, filtro por año, con/sin voz, «Abrir tema», pasa solo al siguiente y marca los vistos (`localStorage` `p67.clips.v1`).
