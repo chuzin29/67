@@ -34,3 +34,6 @@ html.fd-abierto{overflow:hidden}
 .fd-act button{font:inherit;font-size:13px;min-height:40px;padding:0 12px;border-radius:8px;border:1px solid hsl(var(--border));background:hsl(var(--surface));color:hsl(var(--foreground));cursor:pointer}
 .fd-act button:first-child{background:hsl(var(--primary));color:hsl(var(--primary-foreground));border-color:hsl(var(--primary))}
 .fd-vacio{padding:40px 20px;text-align:center;color:hsl(var(--muted-foreground))}
+
+.cl-l.cl-xl{font-size:clamp(24px,7.2vw,34px);line-height:1.2;font-weight:600}
+.cl-stage .cl-l:first-child:not(.cl-xl){margin-top:0}

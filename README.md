@@ -45,6 +45,10 @@ Se agregó un equipo de mascotas que ayudan en los tres años. Cheuscita se mant
 > **Regla del proyecto:** cada vez que alguien (con o sin Claude) cambie algo, debe dejar anotado el cambio en esta sección «Cambios», con fecha, quién lo hizo, qué archivos tocó y qué quedó pendiente. Así el resto del equipo siempre sabe qué hay de nuevo. Las entradas nuevas van arriba.
 
 
+### Cambios del 31/12/2026 (3) · Escenas de clip con poco texto en grande (Brandon y Claude)
+- Las escenas con 1–2 líneas y sin título grande ahora muestran el texto más grande (`.cl-xl`).
+- Archivos: `clips.js` (v3), `clips.css` (v2), `index.html`, `sw.js` (p67-v25).
+
 ### Cambios del 31/12/2026 (2) · Carga diferida de clips y dato corregido (Brandon y Claude)
 - Los 13 archivos de clips (~400 KB) ya no se cargan al abrir la página: se piden al abrir «Para ti» y quedan en el precache sin conexión.
 - Corregido en 3.er año 1.21: (e<sup>−π</sup> + 1)/2 ≈ 0.522 (decía 0.524).

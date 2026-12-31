@@ -43,7 +43,8 @@
       var e = clip.escenas[n], dur = Math.max(2800, e.voz.length / CPS * 1000 + 500);
       var h = '';
       if (e.enfasis) h += '<div class="cl-big">' + M(e.enfasis) + '</div>';
-      h += (e.lineas || []).map(function (l) { return '<p class="cl-l">' + M(l) + '</p>'; }).join('');
+      var poco = !e.enfasis && (e.lineas || []).length <= 2;
+      h += (e.lineas || []).map(function (l) { return '<p class="cl-l' + (poco ? ' cl-xl' : '') + '">' + M(l) + '</p>'; }).join('');
       stage.innerHTML = h; stage.className = 'cl-stage cl-in';
       var ls = stage.querySelectorAll('.cl-l'), step = dur * 0.8 / (ls.length + 0.5);
       Array.prototype.forEach.call(ls, function (el, k) { timers.push(setTimeout(function () { el.classList.add('on'); }, 350 + k * step)); });
