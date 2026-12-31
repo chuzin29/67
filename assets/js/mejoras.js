@@ -71,6 +71,9 @@
     if (b && sec) actual[sec.id] = b.getAttribute('data-open');
   }, true);
   function navTemas() {
+    /* desactivada: cada año ya trae sus propios botones de tema anterior/siguiente */
+    Array.prototype.forEach.call(document.querySelectorAll('.mj-nav'), function (n) { n.remove(); });
+    return;
     Object.keys(CUR).forEach(function (y) {
       var sec = document.getElementById(y), root = sec && sec.querySelector('.wrap[id$="Root"]');
       if (!root || !root.querySelector('.s2-tabs')) return;

@@ -44,3 +44,22 @@ html.fd-abierto{overflow:hidden}
 .fd-top{flex-wrap:wrap}
 .fd-top .fd-x{order:1}.fd-top .fd-vel{order:2;margin-left:auto}.fd-top .fd-mute{order:3}
 .fd-chips{order:4;flex-basis:100%}
+
+/* muñeco */
+.cl-man{height:clamp(110px,24%,175px);display:flex;justify-content:center;align-items:flex-end;padding:0 12px;flex-shrink:0}
+.cl-svg{height:100%;width:auto;overflow:visible;fill:none;stroke:hsl(var(--foreground));stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round}
+.cl-svg [class^="bz-"][class$="u"],.cl-svg [class^="bz-"][class$="f"]{transition:transform .45s cubic-bezier(.3,1.4,.5,1)}
+.cl-svg .cab{fill:hsl(var(--surface))}
+.cl-svg .ojo{fill:hsl(var(--foreground));stroke:none}
+.cl-svg .boca{fill:hsl(var(--foreground));stroke:none;transform-origin:60px 43px;transform:scaleY(.35)}
+.cl-svg .mano{fill:hsl(var(--surface));stroke-width:3}
+.cl-svg .bufanda{stroke:hsl(var(--primary));stroke-width:6}
+.cl-svg .simb{fill:hsl(var(--primary));stroke:none;font:700 26px var(--font-display,sans-serif)}
+.cl-man.habla .boca{animation:cl-boca .28s ease-in-out infinite alternate}
+.cl-man .bz-all{animation:cl-bob 1.6s ease-in-out infinite;transform-origin:60px 160px}
+@keyframes cl-boca{from{transform:scaleY(.3)}to{transform:scaleY(1.5)}}
+@keyframes cl-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.cl-paused .cl-man .bz-all,.cl-paused .cl-man .boca{animation-play-state:paused}
+html.sin-mov .cl-man .bz-all,html.sin-mov .cl-man .boca{animation:none}
+.cl-man{height:clamp(150px,34%,240px)}
+.cl-svg{stroke-width:5}

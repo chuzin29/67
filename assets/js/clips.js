@@ -18,22 +18,62 @@
   }
   if (global.speechSynthesis) { global.speechSynthesis.onvoiceschanged = function () { voz = elegirVoz(); }; voz = elegirVoz(); }
 
+  function nativo() { try { var C = global.Capacitor; return C && C.isNativePlatform && C.isNativePlatform() && C.Plugins && C.Plugins.TextToSpeech || null; } catch (e) { return null; } }
   function hablar(texto, fin) {
+    var nat = nativo(), t0 = Date.now();
+    if (nat) {
+      nat.speak({ text: texto, lang: 'es-MX', rate: Math.min(global.Clips.rate || 1, 1.4), pitch: 1, volume: 1, category: 'ambient' }).then(function () { fin(false); }).catch(function () { fin(true); });
+      return true;
+    }
     var ss = global.speechSynthesis;
     if (!ss) return null;
     var u = new SpeechSynthesisUtterance(texto);
     u.lang = voz ? voz.lang : 'es-MX'; if (voz) u.voice = voz; u.rate = global.Clips.rate || 1.03; u.pitch = 1;
-    u.onend = fin; u.onerror = fin;
+    u.onend = function () { fin(false); }; u.onerror = function () { fin(Date.now() - t0 < 400); };
     ss.speak(u); return u;
+  }
+
+  /* ---- muñeco (stickman) ---- */
+  var POSES = {
+    idle:     { lu: 14, lf: 0,   ru: -14, rf: 0 },
+    senala:   { lu: 14, lf: 0,   ru: -125, rf: 0 },
+    explica:  { lu: 85, lf: -30, ru: -85, rf: 30 },
+    pregunta: { lu: 14, lf: 0,   ru: -35, rf: -164 },
+    ojo:      { lu: 70, lf: -15, ru: -70, rf: 15 },
+    celebra:  { lu: 152, lf: -10, ru: -152, rf: 10 }
+  };
+  function manSvg() {
+    function arm(c, x) { return '<g class="bz-' + c + 'u" style="transform-origin:' + x + 'px 70px"><line x1="' + x + '" y1="70" x2="' + x + '" y2="100"/><g class="bz-' + c + 'f" style="transform-origin:' + x + 'px 100px"><line x1="' + x + '" y1="100" x2="' + x + '" y2="126"/><circle cx="' + x + '" cy="129" r="3.5" class="mano"/></g></g>'; }
+    return '<svg class="cl-svg" viewBox="0 0 120 170" aria-hidden="true" focusable="false"><g class="bz-all">' +
+      '<line x1="60" y1="108" x2="42" y2="156"/><line x1="60" y1="108" x2="78" y2="156"/><line x1="60" y1="56" x2="60" y2="108"/>' +
+      arm('l', 60).replace('x1="60" y1="70"', 'x1="60" y1="70"') + arm('r', 60) +
+      '<g class="bz-head"><circle cx="60" cy="34" r="19" class="cab"/><circle cx="53" cy="31" r="2.2" class="ojo"/><circle cx="67" cy="31" r="2.2" class="ojo"/><ellipse cx="60" cy="43" rx="5" ry="3" class="boca"/></g>' +
+      '<path d="M46 58 Q60 66 74 58" class="bufanda"/>' +
+      '<text x="94" y="22" class="simb" text-anchor="middle"></text></g></svg>';
+  }
+  function poseDe(e, n, total) {
+    if (e.pose && POSES[e.pose]) return e.pose;
+    if (/error|ojo|cuidado|no olvides|equivoc|trampa|nunca|peligro/i.test(e.voz)) return 'ojo';
+    if (n === total - 1) return 'celebra';
+    if (n === 0) return /¿/.test(e.voz) ? 'pregunta' : 'senala';
+    return n % 2 ? 'explica' : 'senala';
+  }
+  function ponerPose(svg, pose) {
+    var q = POSES[pose] || POSES.idle;
+    function r(c, v) { var el = svg.querySelector('.bz-' + c); if (el) el.style.transform = 'rotate(' + v + 'deg)'; }
+    r('lu', q.lu); r('lf', q.lf); r('ru', q.ru); r('rf', q.rf);
+    svg.setAttribute('data-pose', pose);
+    var sm = svg.querySelector('.simb'); sm.textContent = pose === 'pregunta' ? '?' : pose === 'ojo' ? '!' : pose === 'celebra' ? '★' : '';
   }
 
   function play(host, clip, opts) {
     opts = opts || {};
-    var ss = global.speechSynthesis, i = -1, muted = !!opts.muted, paused = false, dead = false, timers = [], gen = 0;
+    var ss = global.speechSynthesis, nat = nativo(), i = -1, muted = !!opts.muted, paused = false, dead = false, timers = [], gen = 0;
     host.innerHTML = '<div class="cl-bars">' + clip.escenas.map(function () { return '<i><b></b></i>'; }).join('') + '</div>' +
-      '<div class="cl-stage" aria-live="polite"></div><div class="cl-cap"></div>';
-    var bars = host.querySelectorAll('.cl-bars i b'), stage = host.querySelector('.cl-stage'), cap = host.querySelector('.cl-cap');
-    function clear() { timers.forEach(clearTimeout); timers = []; if (ss) ss.cancel(); }
+      '<div class="cl-stage" aria-live="polite"></div><div class="cl-man">' + manSvg() + '</div><div class="cl-cap"></div>';
+    var bars = host.querySelectorAll('.cl-bars i b'), stage = host.querySelector('.cl-stage'), cap = host.querySelector('.cl-cap'), man = host.querySelector('.cl-man'), svg = man.querySelector('svg');
+    ponerPose(svg, 'idle');
+    function clear() { timers.forEach(clearTimeout); timers = []; man.classList.remove('habla'); if (nat) { try { nat.stop(); } catch (x) {} } if (ss) ss.cancel(); }
     function show(n) {
       clear(); gen++; var g = gen;
       if (n >= clip.escenas.length) { if (opts.onEnd) opts.onEnd(); return; }
@@ -49,14 +89,22 @@
       var ls = stage.querySelectorAll('.cl-l'), step = dur * 0.8 / (ls.length + 0.5);
       Array.prototype.forEach.call(ls, function (el, k) { timers.push(setTimeout(function () { el.classList.add('on'); }, 350 + k * step)); });
       cap.textContent = e.voz;
+      ponerPose(svg, poseDe(e, n, clip.escenas.length)); man.classList.add('habla');
       void bars[n].offsetWidth; bars[n].style.transition = 'width ' + dur + 'ms linear'; bars[n].style.width = '100%';
       var done = false;
       function sig() { if (done || dead || g !== gen) return; done = true; show(n + 1); }
-      if (!muted && ss && voz !== undefined) { hablar(e.voz, function () { timers.push(setTimeout(sig, 450)); }); timers.push(setTimeout(sig, dur + 6000)); }
-      else timers.push(setTimeout(sig, dur));
+      if (!muted && (nat || (ss && voz !== undefined))) {
+        var t0 = Date.now();
+        hablar(e.voz, function (fallo) {
+          if (g !== gen) return;
+          var resto = fallo ? Math.max(500, dur - (Date.now() - t0)) : 450;
+          timers.push(setTimeout(sig, resto));
+        });
+        timers.push(setTimeout(sig, dur + 9000));
+      } else timers.push(setTimeout(sig, dur));
     }
     var api = {
-      pause: function () { paused = true; if (ss) ss.pause(); bars[i] && (bars[i].style.transition = 'none'); host.classList.add('cl-paused'); },
+      pause: function () { paused = true; if (nat) { try { nat.stop(); } catch (x) {} } if (ss) ss.pause(); bars[i] && (bars[i].style.transition = 'none'); host.classList.add('cl-paused'); man.classList.remove('habla'); },
       resume: function () { paused = false; if (ss) ss.resume(); host.classList.remove('cl-paused'); show(i); },
       toggle: function () { paused ? api.resume() : api.pause(); },
       next: function () { show(i + 1); }, prev: function () { show(i - 1); },
@@ -66,5 +114,5 @@
     show(0);
     return api;
   }
-  global.Clips = { rate: 1.03, play: play, hayVoz: function () { return !!(global.speechSynthesis && voz); } };
+  global.Clips = { rate: 1.03, play: play, hayVoz: function () { return !!(nativo() || (global.speechSynthesis && voz)); } };
 })(window);

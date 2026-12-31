@@ -45,6 +45,13 @@ Se agregó un equipo de mascotas que ayudan en los tres años. Cheuscita se mant
 > **Regla del proyecto:** cada vez que alguien (con o sin Claude) cambie algo, debe dejar anotado el cambio en esta sección «Cambios», con fecha, quién lo hizo, qué archivos tocó y qué quedó pendiente. Así el resto del equipo siempre sabe qué hay de nuevo. Las entradas nuevas van arriba.
 
 
+### Cambios del 31/12/2026 (6) · Clips con muñeco (stickman), voz nativa en el APK y sin navegación duplicada (Brandon y Claude)
+- Cada clip lleva un muñeco de palitos (con bufanda morada) que cambia de pose según la escena (pregunta, señala, explica, ojo, celebra), mueve la boca al hablar y muestra «?», «!» o «★». Se puede forzar la pose con `pose:` en una escena.
+- Voz: en el APK el WebView no trae `speechSynthesis`, así que se usa el plugin nativo `@capacitor-community/text-to-speech` (añadido a `app/package.json`; el flujo del APK agrega `<queries>` de TTS al manifiesto). Si la voz falla, la escena avanza por tiempo en vez de saltar.
+- Quitada la navegación «Anterior/Siguiente» de `mejoras.js` porque cada año ya trae la suya (salía duplicada).
+- Archivos: `clips.js` (v6), `clips.css` (v6), `mejoras.js` (v7), `app/package.json`, `.github/workflows/apk.yml`, `index.html`, `sw.js` (p67-v28).
+- Pendiente: comprobar la voz en el APK nuevo (no se puede probar sin un Android); el plugin es de la rama 5.x para Capacitor 6.
+
 ### Cambios del 31/12/2026 (5) · Acceso a los clips desde cada tema (Brandon y Claude)
 - En la pestaña «Video» de cada tema aparece «Ver clips cortos de este tema», que abre el feed filtrado a ese tema (chip «Este tema»).
 - Archivos: `feed.js` (v5), `index.html`, `sw.js` (p67-v27).

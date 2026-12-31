@@ -26,6 +26,7 @@ jobs:
           npm install
           npx cap add android
           npx cap sync android
+          grep -q TTS_SERVICE android/app/src/main/AndroidManifest.xml || sed -i 's#<application#<queries><intent><action android:name="android.intent.action.TTS_SERVICE"/></intent></queries>\n    <application#' android/app/src/main/AndroidManifest.xml
       - name: Compilar APK
         working-directory: app/android
         run: ./gradlew assembleDebug --no-daemon
