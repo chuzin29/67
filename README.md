@@ -45,6 +45,12 @@ Se agregó un equipo de mascotas que ayudan en los tres años. Cheuscita se mant
 > **Regla del proyecto:** cada vez que alguien (con o sin Claude) cambie algo, debe dejar anotado el cambio en esta sección «Cambios», con fecha, quién lo hizo, qué archivos tocó y qué quedó pendiente. Así el resto del equipo siempre sabe qué hay de nuevo. Las entradas nuevas van arriba.
 
 
+### Cambios del 31/12/2026 (7) · Barra inferior en el APK, «Para ti» a mano y muñeco que camina (Brandon y Claude)
+- La barra inferior de la app (Inicio, Mi panel, Buscar, Para ti, Más) no salía en el APK porque el WebView de Capacitor no cuenta como «instalada»: ahora se detecta con `Capacitor.isNativePlatform()` y también sale en el celular desde el navegador (≤ 760 px). «Reto» pasó a «Para ti» (el reto sigue en Mi panel/Más). En el APK ya no ofrece «Descargar la app».
+- El muñeco entra caminando en cada escena, parpadea y asiente al hablar.
+- Quitada la línea vertical de cuaderno en PC (salía verde en modo oscuro).
+- Archivos: `herramientas.js`, `clips.js` (v7), `clips.css` (v7), `style.css`, `index.html`, `sw.js` (p67-v30).
+
 ### Cambios del 31/12/2026 (6) · Clips con muñeco (stickman), voz nativa en el APK y sin navegación duplicada (Brandon y Claude)
 - Cada clip lleva un muñeco de palitos (con bufanda morada) que cambia de pose según la escena (pregunta, señala, explica, ojo, celebra), mueve la boca al hablar y muestra «?», «!» o «★». Se puede forzar la pose con `pose:` en una escena.
 - Voz: en el APK el WebView no trae `speechSynthesis`, así que se usa el plugin nativo `@capacitor-community/text-to-speech` (añadido a `app/package.json`; el flujo del APK agrega `<queries>` de TTS al manifiesto). Si la voz falla, la escena avanza por tiempo en vez de saltar.

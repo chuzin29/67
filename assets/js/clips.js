@@ -45,7 +45,7 @@
   function manSvg() {
     function arm(c, x) { return '<g class="bz-' + c + 'u" style="transform-origin:' + x + 'px 70px"><line x1="' + x + '" y1="70" x2="' + x + '" y2="100"/><g class="bz-' + c + 'f" style="transform-origin:' + x + 'px 100px"><line x1="' + x + '" y1="100" x2="' + x + '" y2="126"/><circle cx="' + x + '" cy="129" r="3.5" class="mano"/></g></g>'; }
     return '<svg class="cl-svg" viewBox="0 0 120 170" aria-hidden="true" focusable="false"><g class="bz-all">' +
-      '<line x1="60" y1="108" x2="42" y2="156"/><line x1="60" y1="108" x2="78" y2="156"/><line x1="60" y1="56" x2="60" y2="108"/>' +
+      '<g class="bz-pl" style="transform-origin:60px 108px"><line x1="60" y1="108" x2="42" y2="156"/></g><g class="bz-pr" style="transform-origin:60px 108px"><line x1="60" y1="108" x2="78" y2="156"/></g><line x1="60" y1="56" x2="60" y2="108"/>' +
       arm('l', 60).replace('x1="60" y1="70"', 'x1="60" y1="70"') + arm('r', 60) +
       '<g class="bz-head"><circle cx="60" cy="34" r="19" class="cab"/><circle cx="53" cy="31" r="2.2" class="ojo"/><circle cx="67" cy="31" r="2.2" class="ojo"/><ellipse cx="60" cy="43" rx="5" ry="3" class="boca"/></g>' +
       '<path d="M46 58 Q60 66 74 58" class="bufanda"/>' +
@@ -90,6 +90,7 @@
       Array.prototype.forEach.call(ls, function (el, k) { timers.push(setTimeout(function () { el.classList.add('on'); }, 350 + k * step)); });
       cap.textContent = e.voz;
       ponerPose(svg, poseDe(e, n, clip.escenas.length)); man.classList.add('habla');
+      man.classList.remove('camina'); void man.offsetWidth; man.classList.add('camina'); timers.push(setTimeout(function () { man.classList.remove('camina'); }, 900));
       void bars[n].offsetWidth; bars[n].style.transition = 'width ' + dur + 'ms linear'; bars[n].style.width = '100%';
       var done = false;
       function sig() { if (done || dead || g !== gen) return; done = true; show(n + 1); }

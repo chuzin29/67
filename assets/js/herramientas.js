@@ -627,21 +627,22 @@
   }
 
   function barraApp() {
-    var app = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone || /[?&]app=1/.test(location.search);
+    var app = enApp() || (window.matchMedia && matchMedia('(max-width: 760px)').matches);
     if (!app || document.getElementById('kitAppbar')) return;
     document.documentElement.classList.add('kit-app');
-    var ic = { i: '<path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>', p: '<path d="M12 2c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-6 1-9z"/>', b: '<circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/>', r: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/>', m: '<path d="M4 6h16M4 12h16M4 18h16"/>' };
+    var ic = { i: '<path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>', p: '<path d="M12 2c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-6 1-9z"/>', b: '<circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/>', r: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/>', v: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/>', m: '<path d="M4 6h16M4 12h16M4 18h16"/>' };
     var nav = document.createElement('nav'); nav.id = 'kitAppbar'; nav.className = 'kit-appbar'; nav.setAttribute('aria-label', 'Navegación de la app');
-    nav.innerHTML = [['i', 'Inicio', 'inicio'], ['p', 'Mi panel', 'prog'], ['b', 'Buscar', 'buscar'], ['r', 'Reto', 'reto'], ['m', 'Más', 'ajus']].map(function (x) {
+    nav.innerHTML = [['i', 'Inicio', 'inicio'], ['p', 'Mi panel', 'prog'], ['b', 'Buscar', 'buscar'], ['v', 'Para ti', 'feed'], ['m', 'Más', 'ajus']].map(function (x) {
       return '<button type="button" data-ab="' + x[2] + '"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ic[x[0]] + '</svg><span>' + x[1] + '</span></button>';
     }).join('');
-    nav.onclick = function (e) { var b = e.target.closest('[data-ab]'); if (!b) return; var v = b.getAttribute('data-ab'); if (v === 'inicio') { close(); if (window.showSection) window.showSection('inicio'); window.scrollTo(0, 0); } else abrirKit(v); };
+    nav.onclick = function (e) { var b = e.target.closest('[data-ab]'); if (!b) return; var v = b.getAttribute('data-ab'); if (v === 'inicio') { close(); if (window.showSection) window.showSection('inicio'); window.scrollTo(0, 0); } else if (v === 'feed') { close(); if (window.Feed67) window.Feed67.abrir(); } else abrirKit(v); };
     document.body.appendChild(nav);
   }
   setInterval(chequearAviso, 60000);
   document.addEventListener('visibilitychange', function () { if (!document.hidden) chequearAviso(); });
   /* Accesos visibles desde el navegador: la caja de herramientas y la descarga de la app no dependen de la racha. */
-  function enApp() { return (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone || /[?&]app=1/.test(location.search); }
+  function nativa() { try { return !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()); } catch (e) { return false; } }
+  function enApp() { return nativa() || (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone || /[?&]app=1/.test(location.search); }
   function accesos() {
     var nav = document.getElementById('nav');
     if (nav && !nav.querySelector('[data-kit-ac]')) {

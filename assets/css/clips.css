@@ -63,3 +63,15 @@ html.fd-abierto{overflow:hidden}
 html.sin-mov .cl-man .bz-all,html.sin-mov .cl-man .boca{animation:none}
 .cl-man{height:clamp(150px,34%,240px)}
 .cl-svg{stroke-width:5}
+
+/* entrada caminando, parpadeo y gesto al hablar */
+.cl-man.camina svg{animation:cl-entra .85s cubic-bezier(.25,.8,.35,1) both}
+.cl-man.camina .bz-pl{animation:cl-paso .3s ease-in-out 3 alternate}
+.cl-man.camina .bz-pr{animation:cl-paso .3s ease-in-out 3 alternate-reverse}
+@keyframes cl-entra{from{transform:translateX(-90px);opacity:0}30%{opacity:1}to{transform:none;opacity:1}}
+@keyframes cl-paso{from{transform:rotate(-24deg)}to{transform:rotate(24deg)}}
+.cl-svg .ojo{transform-origin:60px 31px;animation:cl-parpadeo 4s infinite}
+@keyframes cl-parpadeo{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.cl-man.habla .bz-head{animation:cl-asiente .9s ease-in-out infinite alternate;transform-origin:60px 52px}
+@keyframes cl-asiente{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}
+html.sin-mov .cl-man.camina svg,html.sin-mov .cl-man.camina .bz-pl,html.sin-mov .cl-man.camina .bz-pr,html.sin-mov .cl-svg .ojo,html.sin-mov .cl-man.habla .bz-head{animation:none}
