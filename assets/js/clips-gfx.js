@@ -66,5 +66,5 @@
   function hash(t) { var h = 7, i; t = String(t); for (i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) >>> 0; return h; }
   function fondoDe(id) { return NOMBRES[hash(id) % NOMBRES.length]; }
   function fondoSvg(n) { return '<svg class="cl-bg-svg" viewBox="0 0 200 356" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">' + FONDO[n].svg + '</svg>'; }
-  global.ClipsGfx = { pick: pick, svg: svg, ART: ART, fondoDe: fondoDe, fondoSvg: fondoSvg };
+  global.ClipsGfx = { pick: pick, svg: svg, ART: ART, fondoDe: fondoDe, fondoSvg: fondoSvg, hash: hash };
 })(window);

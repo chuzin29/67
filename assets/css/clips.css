@@ -155,3 +155,23 @@ html.fd-abierto #kitAppbar{display:none}
 html.sin-mov .cl-bg-svg *{animation:none!important}
 .cl-host{color:hsl(var(--foreground))}
 .cl-bg-svg .sol{opacity:.8}
+
+/* accesorios, subtítulo palabra a palabra, salto */
+.cl-svg .gaf{fill:hsl(var(--surface)/.5);stroke-width:2.6}
+.cl-svg .birr{fill:hsl(var(--primary));stroke:hsl(var(--foreground));stroke-width:2.5}
+.cl-svg .borla{stroke:hsl(var(--accent));stroke-width:3}
+.cl-svg .gor{fill:hsl(var(--accent));stroke:hsl(var(--foreground));stroke-width:2.5}
+.cl-svg .gor-v{stroke:hsl(var(--foreground));stroke-width:4}
+.cl-cap span{opacity:.5;transition:opacity .2s,color .2s}
+.cl-cap span.on{opacity:1;color:hsl(var(--foreground))}
+.cl-svg[data-pose=celebra] .bz-all{animation:cl-salto .55s ease-in-out infinite}
+@keyframes cl-salto{0%,100%{transform:translateY(0)}45%{transform:translateY(-14px)}}
+html.sin-mov .cl-cap span{opacity:1;transition:none}
+html.sin-mov .cl-svg[data-pose=celebra] .bz-all{animation:none}
+/* botones laterales del feed */
+.fd-rail{position:absolute;right:8px;top:38%;z-index:3;display:flex;flex-direction:column;gap:10px}
+.fd-rail button{width:44px;height:44px;border-radius:50%;border:1px solid hsl(var(--border));background:hsl(var(--surface)/.94);color:hsl(var(--foreground));display:grid;place-items:center;cursor:pointer;padding:0;touch-action:manipulation;transition:transform .15s}
+.fd-rail button:active{transform:scale(.88)}
+.fd-rail svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fd-rail button[aria-pressed=true]{color:hsl(var(--primary-foreground));background:hsl(var(--primary));border-color:hsl(var(--primary))}
+.fd-rail button[aria-pressed=true] svg{fill:currentColor}

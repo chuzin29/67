@@ -2,9 +2,9 @@
 (function (global) {
   'use strict';
   var ANIOS = [['CLIPS_9', 'CURSO_9', 'noveno', '9.º grado'], ['CLIPS_1A', 'CURSO_1A', 'primero', '1.er año'], ['CLIPS_2A', 'CURSO_2A', 'segundo', '2.º año'], ['CLIPS_3A', 'CURSO_3A', 'tercero', '3.er año']];
-  var ultimo = null, temaSel = null, LS = 'p67.clips.v1', ov, sc, filtro = 'todos', ctrl = null, activo = null, muted = false, vel = 1.03, vistos = {}, items = [];
-  try { var s = JSON.parse(localStorage.getItem(LS) || '{}'); vistos = s.vistos || {}; muted = !!s.muted; vel = s.vel || 1.03; } catch (e) {}
-  function guardar() { try { localStorage.setItem(LS, JSON.stringify({ vistos: vistos, muted: muted, vel: vel })); } catch (e) {} }
+  var ultimo = null, temaSel = null, LS = 'p67.clips.v1', ov, sc, filtro = 'todos', ctrl = null, activo = null, muted = false, vel = 1.03, vistos = {}, likes = {}, guardados = {}, irA = null, items = [];
+  try { var s = JSON.parse(localStorage.getItem(LS) || '{}'); vistos = s.vistos || {}; muted = !!s.muted; vel = s.vel || 1.03; likes = s.likes || {}; guardados = s.guardados || {}; } catch (e) {}
+  function guardar() { try { localStorage.setItem(LS, JSON.stringify({ vistos: vistos, muted: muted, vel: vel, likes: likes, guardados: guardados })); } catch (e) {} }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
   function reunir() {
@@ -29,7 +29,7 @@
     ov.innerHTML = '<div class="fd-top"><button type="button" class="fd-x" data-fd="cerrar">Cerrar</button><div class="fd-chips" role="group" aria-label="Filtrar por año"></div><button type="button" class="fd-vel" data-fd="vel"></button><button type="button" class="fd-mute" data-fd="mute" aria-pressed="false"></button></div><p class="fd-aviso" hidden></p><div class="fd-sc" tabindex="-1"></div>';
     document.body.appendChild(ov); sc = ov.querySelector('.fd-sc');
     var chips = ov.querySelector('.fd-chips');
-    [['todos', 'Todos']].concat(ANIOS.map(function (a) { return [a[2], a[3]]; })).forEach(function (c) {
+    [['todos', 'Todos'], ['guardados', 'Guardados']].concat(ANIOS.map(function (a) { return [a[2], a[3]]; })).forEach(function (c) {
       var b = document.createElement('button'); b.type = 'button'; b.setAttribute('data-f', c[0]); b.textContent = c[1]; chips.appendChild(b);
     });
     ov.addEventListener('click', function (e) {
@@ -39,6 +39,8 @@
         if (q === 'cerrar') cerrar();
         else if (q === 'mute') { muted = !muted; guardar(); marcarMute(); if (ctrl) ctrl.mute(muted); }
         else if (q === 'vel') { vel = vel >= 1.4 ? 0.9 : vel < 1 ? 1.03 : vel < 1.2 ? 1.25 : 1.45; global.Clips.rate = vel; guardar(); marcarMute(); if (ctrl) ctrl.mute(muted); }
+        else if (q === 'like' || q === 'save') { var kk = a.getAttribute('data-k'), mapa = q === 'like' ? likes : guardados; if (mapa[kk]) delete mapa[kk]; else mapa[kk] = 1; guardar(); a.setAttribute('aria-pressed', mapa[kk] ? 'true' : 'false'); }
+        else if (q === 'share') compartir(a.getAttribute('data-k'))
         else if (q === 'tema') abrirTema(a.getAttribute('data-sec'), a.getAttribute('data-tid'));
         else if (q === 'sig') sigSlide(a.closest('.fd-slide'));
         return;
@@ -56,14 +58,32 @@
     if (temaSel) { var tb = document.createElement('button'); tb.type = 'button'; tb.setAttribute('data-f', 'tema'); tb.textContent = 'Este tema'; ov.querySelector('.fd-chips').insertBefore(tb, ov.querySelector('.fd-chips').firstChild); }
     else if (filtro === 'tema') filtro = 'todos';
     ov.querySelectorAll('.fd-chips button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-f') === filtro); });
-    items = reunir().filter(function (o) { return filtro === 'tema' ? (temaSel && o.sec === temaSel.sec && o.tid === temaSel.tid) : (filtro === 'todos' || o.sec === filtro); });
-    if (!items.length) { sc.innerHTML = '<p class="fd-vacio">Aún no hay clips para este año.</p>'; return; }
+    items = reunir().filter(function (o) { return filtro === 'tema' ? (temaSel && o.sec === temaSel.sec && o.tid === temaSel.tid) : filtro === 'guardados' ? !!guardados[clave(o)] : (filtro === 'todos' || o.sec === filtro); });
+    if (!items.length) { sc.innerHTML = '<p class="fd-vacio">' + (filtro === 'guardados' ? 'Aún no guardaste clips. Toca el marcador en un clip para verlo aquí.' : 'Aún no hay clips para este año.') + '</p>'; return; }
     sc.innerHTML = items.map(function (o, i) {
-      return '<section class="fd-slide" data-i="' + i + '"><div class="cl-card"><div class="cl-host"></div></div>' +
+      return '<section class="fd-slide" data-i="' + i + '"><div class="cl-card"><div class="cl-host"></div><div class="fd-rail">' + rail(o) + '</div></div>' +
         '<div class="fd-meta"><div><strong>' + esc(o.clip.titulo) + '</strong><small>' + esc(o.anio) + ' · ' + esc(o.tema) + (vistos[o.clip.id + o.sec] ? ' · visto' : '') + '</small></div>' +
         '<div class="fd-act"><button type="button" data-fd="tema" data-sec="' + o.sec + '" data-tid="' + o.tid + '">Abrir tema</button><button type="button" data-fd="sig">Siguiente</button></div></div></section>';
     }).join('');
     sc.scrollTop = 0; observar();
+    if (irA) { var ix = items.map(clave).indexOf(irA); irA = null; if (ix > 0) { var sl = sc.querySelectorAll('.fd-slide')[ix]; if (sl) sl.scrollIntoView(); } }
+  }
+  var IC = {
+    like: '<path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/>',
+    save: '<path d="M6.5 4h11v16.5L12 16.5 6.5 20.5z"/>',
+    share: '<path d="M12 15V4M8 8l4-4 4 4M5 13v6h14v-6"/>'
+  };
+  function clave(o) { return o.sec + '|' + o.clip.id; }
+  function rail(o) {
+    var k = clave(o);
+    function b(q, on, tit) { return '<button type="button" data-fd="' + q + '" data-k="' + k + '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' + tit + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + IC[q] + '</svg></button>'; }
+    return b('like', likes[k], 'Me sirvió') + b('save', guardados[k], 'Guardar clip') + b('share', false, 'Compartir clip');
+  }
+  function compartir(k) {
+    var o = items.filter(function (x) { return clave(x) === k; })[0]; if (!o) return;
+    var url = location.href.split('#')[0] + '#clip=' + encodeURIComponent(k), txt = o.clip.titulo + ' · ' + o.tema + ' (Precálculo)';
+    if (navigator.share) navigator.share({ title: o.clip.titulo, text: txt, url: url }).catch(function () {});
+    else if (navigator.clipboard) navigator.clipboard.writeText(txt + ' ' + url).catch(function () {});
   }
   function sigSlide(s) { var n = s && s.nextElementSibling; if (n) n.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
 
@@ -125,6 +145,11 @@
     d.firstChild.addEventListener('click', function () { abrir(ultimo); });
     panel.insertBefore(d, panel.firstChild);
   }
+  function porEnlace() {
+    var m = /#clip=([^&]+)/.exec(location.hash); if (!m) return;
+    irA = decodeURIComponent(m[1]); filtro = 'todos'; setTimeout(function () { abrir(); }, 1200);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', porEnlace); else porEnlace();
   global.Feed67 = { abrir: abrir, cerrar: cerrar };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boton); else boton();
   setTimeout(boton, 1800); if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', botonPortada); else botonPortada(); // por si el menú se arma después

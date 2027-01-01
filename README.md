@@ -45,6 +45,12 @@ Se agregó un equipo de mascotas que ayudan en los tres años. Cheuscita se mant
 > **Regla del proyecto:** cada vez que alguien (con o sin Claude) cambie algo, debe dejar anotado el cambio en esta sección «Cambios», con fecha, quién lo hizo, qué archivos tocó y qué quedó pendiente. Así el resto del equipo siempre sabe qué hay de nuevo. Las entradas nuevas van arriba.
 
 
+### Cambios del 31/12/2026 (10) · Clips: accesorios, subtítulo animado, me sirvió/guardar/compartir (Brandon y Claude)
+- El muñeco lleva gafas, birrete, gorra o nada (fijo por clip) y salta al celebrar.
+- El subtítulo se ilumina palabra por palabra mientras se habla.
+- Botones laterales en el feed: «Me sirvió», «Guardar» y «Compartir» (enlace `#clip=año|id` que abre el feed en ese clip; usa Web Share o copia al portapapeles). Filtro «Guardados». Todo en `localStorage` `p67.clips.v1`.
+- Archivos: `clips.js` (v11), `clips.css` (v12), `clips-gfx.js` (v4), `feed.js` (v7), `index.html`, `sw.js` (p67-v33).
+
 ### Cambios del 31/12/2026 (9) · Fondos de escena para los clips (Brandon y Claude)
 - Cinco escenarios dibujados en SVG, uno por clip (fijo según su id): cielo con nubes y colinas, atardecer con ciudad, noche con estrellas y luna, pizarra de tiza con marco de madera y hoja de cuaderno con anillas. En noche y pizarra los colores del clip se invierten para que el texto se lea.
 - Archivos: `clips-gfx.js` (v3), `clips.css` (v11), `clips.js` (v10), `index.html`, `sw.js` (p67-v32).

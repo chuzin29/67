@@ -42,7 +42,14 @@
     ojo:      { lu: 70, lf: -15, ru: -70, rf: 15 },
     celebra:  { lu: 152, lf: -10, ru: -152, rf: 10 }
   };
-  function manSvg() {
+  var ACC = {
+    gafas: '<circle cx="53" cy="31" r="6.5" class="gaf"/><circle cx="67" cy="31" r="6.5" class="gaf"/><path d="M59.5 31h1" class="gaf"/>',
+    birrete: '<path d="M36 21L60 10L84 21L60 31Z" class="birr"/><path d="M78 24V38" class="borla"/>',
+    gorra: '<path d="M41 26A19 19 0 0 1 79 26Z" class="gor"/><path d="M62 26H88" class="gor-v"/>',
+    ninguno: ''
+  };
+  function accDe(id) { var k = ['gafas', 'birrete', 'gorra', 'ninguno'], h = global.ClipsGfx ? global.ClipsGfx.hash(id) : 0; return ACC[k[h % 4]]; }
+  function manSvg(acc) {
     function arm(c, x) { return '<g class="bz-' + c + 'u" style="transform-origin:' + x + 'px 70px"><line x1="' + x + '" y1="70" x2="' + x + '" y2="100"/><g class="bz-' + c + 'f" style="transform-origin:' + x + 'px 100px"><line x1="' + x + '" y1="100" x2="' + x + '" y2="126"/><circle cx="' + x + '" cy="129" r="3.5" class="mano"/></g></g>'; }
     return '<svg class="cl-svg" viewBox="0 0 120 170" aria-hidden="true" focusable="false"><g class="bz-all">' +
       '<g class="bz-pl" style="transform-origin:60px 108px"><line x1="60" y1="108" x2="42" y2="156"/></g><g class="bz-pr" style="transform-origin:60px 108px"><line x1="60" y1="108" x2="78" y2="156"/></g><line x1="60" y1="56" x2="60" y2="108"/>' +
@@ -77,7 +84,7 @@
     var ss = global.speechSynthesis, nat = nativo(), i = -1, muted = !!opts.muted, paused = false, dead = false, timers = [], gen = 0;
     var fb = global.ClipsGfx ? global.ClipsGfx.fondoDe(clip.id + (opts.contexto || '')) : null; if (fb) host.setAttribute('data-bg', fb); else host.removeAttribute('data-bg');
     host.innerHTML = (fb ? '<div class="cl-bg">' + global.ClipsGfx.fondoSvg(fb) + '</div>' : '') + '<div class="cl-bars">' + clip.escenas.map(function () { return '<i><b></b></i>'; }).join('') + '</div>' +
-      '<div class="cl-stage" aria-live="polite"></div><div class="cl-man">' + manSvg() + '<div class="cl-art"></div></div><div class="cl-cap"></div>';
+      '<div class="cl-stage" aria-live="polite"></div><div class="cl-man">' + manSvg(accDe(clip.id)) + '<div class="cl-art"></div></div><div class="cl-cap"></div>';
     var bars = host.querySelectorAll('.cl-bars i b'), stage = host.querySelector('.cl-stage'), cap = host.querySelector('.cl-cap'), art = host.querySelector('.cl-art'), man = host.querySelector('.cl-man'), svg = man.querySelector('svg');
     ponerPose(svg, 'idle');
     function clear() { timers.forEach(clearTimeout); timers = []; man.classList.remove('habla'); if (nat) { try { nat.stop(); } catch (x) {} } if (ss) ss.cancel(); }
@@ -95,7 +102,8 @@
       stage.innerHTML = h; stage.className = 'cl-stage cl-in';
       var ls = stage.querySelectorAll('.cl-l'), step = dur * 0.8 / (ls.length + 0.5);
       Array.prototype.forEach.call(ls, function (el, k) { timers.push(setTimeout(function () { el.classList.add('on'); }, 350 + k * step)); });
-      cap.textContent = e.voz;
+      cap.innerHTML = e.voz.split(' ').map(function (w) { return '<span>' + w.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</span>'; }).join(' ');
+      var pals = cap.querySelectorAll('span'); Array.prototype.forEach.call(pals, function (w, k) { timers.push(setTimeout(function () { w.className = 'on'; }, 250 + (k / pals.length) * dur * 0.82 / (global.Clips.rate > 1.1 ? 1.15 : 1))); });
       if (global.ClipsGfx) { var kk = global.ClipsGfx.pick(opts.contexto || clip.titulo); if (kk === 'defecto') kk = global.ClipsGfx.pick(e.voz); art.innerHTML = global.ClipsGfx.svg(kk); art.setAttribute('data-n', n % 4); }
       host.setAttribute('data-pal', n % 4);
       confeti(man, svg.getAttribute('data-pose') === 'celebra');
