@@ -45,6 +45,11 @@ Se agregó un equipo de mascotas que ayudan en los tres años. Cheuscita se mant
 > **Regla del proyecto:** cada vez que alguien (con o sin Claude) cambie algo, debe dejar anotado el cambio en esta sección «Cambios», con fecha, quién lo hizo, qué archivos tocó y qué quedó pendiente. Así el resto del equipo siempre sabe qué hay de nuevo. Las entradas nuevas van arriba.
 
 
+### Cambios del 01/01/2027 (1) · Feed: guía inicial, doble toque y teclado (Brandon y Claude)
+- Primera vez: tarjeta breve que explica deslizar, pausar y doble toque (se guarda en `localStorage`, aparece una sola vez).
+- Doble toque sobre el clip = «me sirvió» con un corazón que sube. En PC: flechas arriba/abajo y Re Pág/Av Pág para cambiar de clip, espacio para pausar.
+- Archivos: `feed.js` (v8), `clips.css` (v13), `index.html`, `sw.js` (p67-v34).
+
 ### Cambios del 31/12/2026 (10) · Clips: accesorios, subtítulo animado, me sirvió/guardar/compartir (Brandon y Claude)
 - El muñeco lleva gafas, birrete, gorra o nada (fijo por clip) y salta al celebrar.
 - El subtítulo se ilumina palabra por palabra mientras se habla.

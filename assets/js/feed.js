@@ -2,9 +2,9 @@
 (function (global) {
   'use strict';
   var ANIOS = [['CLIPS_9', 'CURSO_9', 'noveno', '9.º grado'], ['CLIPS_1A', 'CURSO_1A', 'primero', '1.er año'], ['CLIPS_2A', 'CURSO_2A', 'segundo', '2.º año'], ['CLIPS_3A', 'CURSO_3A', 'tercero', '3.er año']];
-  var ultimo = null, temaSel = null, LS = 'p67.clips.v1', ov, sc, filtro = 'todos', ctrl = null, activo = null, muted = false, vel = 1.03, vistos = {}, likes = {}, guardados = {}, irA = null, items = [];
-  try { var s = JSON.parse(localStorage.getItem(LS) || '{}'); vistos = s.vistos || {}; muted = !!s.muted; vel = s.vel || 1.03; likes = s.likes || {}; guardados = s.guardados || {}; } catch (e) {}
-  function guardar() { try { localStorage.setItem(LS, JSON.stringify({ vistos: vistos, muted: muted, vel: vel, likes: likes, guardados: guardados })); } catch (e) {} }
+  var ultimo = null, temaSel = null, LS = 'p67.clips.v1', ov, sc, filtro = 'todos', ctrl = null, activo = null, muted = false, vel = 1.03, vistos = {}, likes = {}, guardados = {}, hint = false, irA = null, items = [];
+  try { var s = JSON.parse(localStorage.getItem(LS) || '{}'); vistos = s.vistos || {}; muted = !!s.muted; vel = s.vel || 1.03; likes = s.likes || {}; guardados = s.guardados || {}; hint = !!s.hint; } catch (e) {}
+  function guardar() { try { localStorage.setItem(LS, JSON.stringify({ vistos: vistos, muted: muted, vel: vel, likes: likes, guardados: guardados, hint: hint })); } catch (e) {} }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
   function reunir() {
@@ -47,7 +47,19 @@
       }
       var card = e.target.closest('.cl-card'); if (card && activo && card === activo.host.parentNode) { ctrl && ctrl.toggle(); }
     });
-    document.addEventListener('keydown', function (e) { if (!ov.hidden && e.key === 'Escape') cerrar(); });
+    document.addEventListener('keydown', function (e) {
+      if (ov.hidden) return;
+      if (e.key === 'Escape') cerrar();
+      else if (e.key === 'ArrowDown' || e.key === 'PageDown') { e.preventDefault(); if (activo) sigSlide(activo.slide); }
+      else if (e.key === 'ArrowUp' || e.key === 'PageUp') { e.preventDefault(); var p = activo && activo.slide.previousElementSibling; if (p) p.scrollIntoView({ behavior: 'smooth' }); }
+      else if (e.key === ' ' && !/BUTTON|INPUT/.test((document.activeElement || {}).tagName || '')) { e.preventDefault(); ctrl && ctrl.toggle(); }
+    });
+    ov.addEventListener('dblclick', function (e) {
+      var card = e.target.closest('.cl-card'); if (!card || e.target.closest('.fd-rail')) return;
+      var b = card.querySelector('[data-fd=like]'); if (!b) return;
+      if (b.getAttribute('aria-pressed') !== 'true') b.click();
+      var h = document.createElement('div'); h.className = 'fd-corazon'; h.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + IC.like + '</svg>'; card.appendChild(h); setTimeout(function () { h.remove(); }, 900);
+    });
   }
   function marcarMute() { var v = ov.querySelector('.fd-vel'); v.textContent = 'Voz ' + ({ '0.9': '0,9', '1.03': '1', '1.25': '1,25', '1.45': '1,5' }[String(vel)] || '1') + '×'; global.Clips.rate = vel; var b = ov.querySelector('.fd-mute'); b.textContent = muted ? 'Sin voz' : 'Con voz'; b.setAttribute('aria-pressed', muted ? 'true' : 'false'); }
 
@@ -116,7 +128,7 @@
     temaSel = tema && tema.sec ? tema : null; filtro = temaSel ? 'tema' : (filtro === 'tema' ? 'todos' : filtro);
     construir(); ov.hidden = false; document.documentElement.classList.add('fd-abierto'); marcarMute();
     sc.innerHTML = '<p class="fd-vacio">Cargando clips…</p>';
-    cargar(function () { if (ov.hidden) return; pintar(); var av = ov.querySelector('.fd-aviso'); var sin = !global.Clips.hayVoz(); av.hidden = !sin || muted; av.textContent = 'Este dispositivo no tiene voz en español. Verás los clips con subtítulos y sin sonido.'; });
+    cargar(function () { if (ov.hidden) return; pintar(); if (!hint) { hint = true; guardar(); var g = document.createElement('div'); g.className = 'fd-guia'; g.innerHTML = '<p><strong>Desliza hacia arriba</strong> para el siguiente clip.</p><p>Toca la tarjeta para pausar y <strong>dos veces</strong> para dar «me sirvió».</p><button type="button">Entendido</button>'; ov.appendChild(g); g.querySelector('button').onclick = function () { g.remove(); }; setTimeout(function () { g.remove(); }, 9000); } var av = ov.querySelector('.fd-aviso'); var sin = !global.Clips.hayVoz(); av.hidden = !sin || muted; av.textContent = 'Este dispositivo no tiene voz en español. Verás los clips con subtítulos y sin sonido.'; });
     if (global.speechSynthesis) { try { global.speechSynthesis.cancel(); } catch (e) {} }
   }
   function cerrar() { if (!ov) return; if (ctrl) { ctrl.stop(); ctrl = null; } activo = null; ov.hidden = true; document.documentElement.classList.remove('fd-abierto'); }
